@@ -6,6 +6,7 @@ import {
   SOLAS_TABLE_BOOKING_FORM_URL,
   bookCallHref,
   isBusinessWorkshopUpcoming,
+  isNextTableUpcoming,
   isPlaceholderFormUrl,
   learningSessions,
   letters,
@@ -114,5 +115,10 @@ describe("membership public copy", () => {
   it("keeps the 23 November workshop upcoming until it ends in Bali", () => {
     expect(isBusinessWorkshopUpcoming(new Date("2026-11-15T12:00:00Z"))).toBe(true);
     expect(isBusinessWorkshopUpcoming(new Date("2026-11-23T12:30:00Z"))).toBe(false);
+  });
+
+  it("keeps the 10 December table until the end of that day in Makassar", () => {
+    expect(isNextTableUpcoming(new Date("2026-12-10T15:59:00Z"))).toBe(true);
+    expect(isNextTableUpcoming(new Date("2026-12-10T16:00:00Z"))).toBe(false);
   });
 });

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { EmphasisText } from "@/components/practitioners/emphasis";
 import { portraitObjectPosition, type Practitioner } from "@/lib/practitioners";
+import { practitionerCardStatus } from "@/lib/practitioner-status";
 import { cn } from "@/lib/utils";
 
 type PractitionerCardProps = {
@@ -50,9 +52,14 @@ export function PractitionerCard({
         <Heading className="mt-2 font-display text-xl leading-[1.08] text-balance">
           {practitioner.name}
         </Heading>
+        {practitionerCardStatus[practitioner.slug] ? (
+          <p className="mt-3 inline-flex w-fit border border-border px-2 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            {practitionerCardStatus[practitioner.slug]}
+          </p>
+        ) : null}
         {practitioner.summary ? (
           <p className="mt-2.5 min-h-[3.75rem] line-clamp-3 text-sm leading-5 text-muted-foreground">
-            {practitioner.summary}
+            <EmphasisText text={practitioner.summary} />
           </p>
         ) : null}
         <div className="mt-4 min-h-8 border-t border-border/80 pt-3">

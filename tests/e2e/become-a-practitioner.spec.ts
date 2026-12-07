@@ -35,11 +35,13 @@ test("explains practitioner membership", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Access to Solas Tables" })).toBeVisible();
   await expect(page.getByText("A seat at every Solas Table")).toHaveCount(0);
   await expect(page.getByText("Members join every Solas Table free.")).toHaveCount(0);
-  await expect(page.getByText("Venue to be confirmed")).toBeVisible();
+  await expect(page.getByText("Venue to be confirmed")).toHaveCount(0);
   await expect(page.getByText("22 seats")).toHaveCount(0);
+  await expect(page.getByText("Sari Hati School Warung, Sayan, Ubud").first()).toBeVisible();
   await expect(page.getByText("Thursday 10 December 2026").first()).toBeVisible();
-  await expect(page.getByText("In support of Sari Hati School for Special Needs Children.").first()).toBeVisible();
-  await expect(page.getByText("IDR 350k")).toHaveCount(0);
+  await expect(page.getByText("IDR 350k, including a welcome drink and dinner.").first()).toBeVisible();
+  await expect(page.getByText("All proceeds go to Sari Hati School for children with special needs.").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Book your place" }).first()).toHaveAttribute("href", SOLAS_TABLE_BOOKING_FORM_URL);
   await expect(page.getByRole("heading", { name: "The Solas Guide Letter" })).toBeVisible();
   await expect(page.getByText("Our newsletter", { exact: true })).toBeVisible();
   await expect(page.getByText("Edition 01, September 2026, and Edition 02, October 2026, are past newsletter editions.")).toBeVisible();
@@ -67,9 +69,9 @@ test("explains practitioner membership", async ({ page }) => {
   const call = page.getByRole("link", { name: "Book a call with Jitesh" });
   const apply = page.getByRole("link", { name: "Apply now · USD $350 a year" });
   await expect(apply).toHaveCount(2);
-  await expect(page.locator('a[href="https://cal.com/solasguide/solas-discovery-call"]')).toHaveCount(6);
+  await expect(page.locator('a[href="https://cal.com/solasguide/solas-discovery-call"]')).toHaveCount(5);
   await expect(page.locator('a[href="https://cal.com/solassolas/30min-private-conversation"]')).toHaveCount(0);
-  await expect(call).toHaveCount(4);
+  await expect(call).toHaveCount(3);
   for (const link of await call.all()) {
     await expect(link).toHaveAttribute("href", "https://cal.com/solasguide/solas-discovery-call");
     await expect(link).toHaveAttribute("target", "_blank");

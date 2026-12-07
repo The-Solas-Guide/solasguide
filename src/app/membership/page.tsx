@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { TrackedPractitionerLink } from "@/components/analytics/tracked-practitioner-link";
 import { MembershipDisclosure } from "@/components/membership/disclosure";
+import { SolasTableBooking } from "@/components/membership/solas-table-booking";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { buttonVariants } from "@/components/ui/button";
@@ -21,8 +22,9 @@ import {
   membershipSteps,
   membershipTitle,
   learningOffer,
+  isNextTableUpcoming,
   learningSessions,
-  nextTable,
+  nextTableEvent,
   practiseWhatsAppHref,
   proofStats,
   SOLAS_LETTER_SIGNUP_FORM_URL,
@@ -30,6 +32,8 @@ import {
   testimonials,
 } from "@/lib/membership-content";
 import { cn } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: { absolute: membershipTitle },
@@ -58,7 +62,13 @@ export const metadata: Metadata = {
 
 const sectionPad = "px-6 py-16 sm:px-10 md:px-14 md:py-20 lg:px-16";
 
-function MembershipCalls({ appearance }: { appearance: "default" | "inverse" }) {
+function MembershipCalls({
+  appearance,
+  mode = "both",
+}: {
+  appearance: "default" | "inverse";
+  mode?: "both" | "call" | "apply";
+}) {
   const primaryClass =
     appearance === "inverse"
       ? cn(buttonVariants({ size: "lg" }), "w-full border-background bg-background text-foreground hover:bg-background/85 sm:w-auto")
@@ -73,24 +83,28 @@ function MembershipCalls({ appearance }: { appearance: "default" | "inverse" }) 
 
   return (
     <div className={cn("flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap", appearance === "inverse" && "sm:justify-center")}>
-      <TrackedPractitionerLink
-        source="landing"
-        href={bookCallHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={primaryClass}
-      >
-        Book a call with Jitesh <ArrowRight />
-      </TrackedPractitionerLink>
-      <TrackedPractitionerLink
-        source="landing"
-        href={applyHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={secondaryClass}
-      >
-        Apply now · USD $350 a year <ArrowRight />
-      </TrackedPractitionerLink>
+      {mode !== "apply" ? (
+        <TrackedPractitionerLink
+          source="landing"
+          href={bookCallHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={primaryClass}
+        >
+          Book a call with Jitesh <ArrowRight />
+        </TrackedPractitionerLink>
+      ) : null}
+      {mode !== "call" ? (
+        <TrackedPractitionerLink
+          source="landing"
+          href={applyHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={secondaryClass}
+        >
+          Apply now · USD $350 a year <ArrowRight />
+        </TrackedPractitionerLink>
+      ) : null}
     </div>
   );
 }
@@ -134,16 +148,23 @@ function LetterClose() {
       >
         Book a call with Jitesh
       </TrackedPractitionerLink>
-      . The next Solas Table is {nextTable.when}, {nextTable.time.toLowerCase()}.{" "}
-      <a
-        href={SOLAS_TABLE_BOOKING_FORM_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-foreground underline-offset-4 hover:underline"
-      >
-        Book your place
-      </a>
-      .
+      .{" "}
+      {isNextTableUpcoming() ? (
+        <>
+          The next Solas Table is {nextTableEvent.when}, {nextTableEvent.time}, at {nextTableEvent.venue}.{" "}
+          <a
+            href={SOLAS_TABLE_BOOKING_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-foreground underline-offset-4 hover:underline"
+          >
+            Book your place
+          </a>
+          .
+        </>
+      ) : (
+        <>The next Solas Table is coming soon. Tables run every 6 to 8 weeks.</>
+      )}
     </p>
   );
 }
@@ -162,23 +183,17 @@ export default function MembershipPage() {
         <SiteHeader links={membershipNavLinks} />
         <main id="main-content">
           <section className="mt-3 grid overflow-hidden border border-border bg-card lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="flex min-h-[34rem] flex-col justify-end p-7 sm:p-10 md:p-14 lg:min-h-[44rem] lg:p-16">
+            <div className="flex flex-col justify-end p-7 sm:p-10 md:p-14 lg:min-h-[44rem] lg:p-16">
               <p className="review-label text-accent">Practitioner membership · Volume One, Bali</p>
               <h1 className="mt-6 max-w-3xl text-balance font-display text-5xl leading-[0.98] tracking-tight md:text-6xl lg:text-7xl">
                 Your practice, properly recognised in Bali.
               </h1>
               <p className="mt-7 max-w-2xl text-base leading-8 text-muted-foreground">
-                A selective guide and private community for experienced wellness practitioners. A verified editorial profile, consideration for introductions where there&apos;s a fit, help practising in Bali, and access to Solas Tables. Introductions aren&apos;t guaranteed.
+                A selective guide and private community for experienced wellness practitioners. A verified editorial profile, consideration for introductions where there&apos;s a fit, help practising in Bali, and access to Solas Tables.
               </p>
               <div className="mt-9">
-                <MembershipCalls appearance="default" />
+                <MembershipCalls appearance="default" mode="call" />
               </div>
-              <p className="mt-6 max-w-2xl text-sm leading-7 text-foreground">
-                About USD 29 a month. Every claim we publish is verified.
-              </p>
-              <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">
-                The application and verification fee is non-refundable, so please include your training, credentials and any evidence you&apos;d like us to check.
-              </p>
             </div>
             <div className="relative min-h-[24rem] border-t border-border lg:min-h-0 lg:border-t-0 lg:border-l">
               <Image
@@ -218,6 +233,18 @@ export default function MembershipPage() {
               ))}
             </div>
             <p className="mt-8 max-w-3xl text-sm leading-7 text-muted-foreground">{membershipFeeLine}</p>
+            <div id="membership-terms" className="mt-10 max-w-2xl border-t border-border pt-8">
+              <p className="text-base leading-8 text-muted-foreground">Introductions aren&apos;t guaranteed.</p>
+              <p className="mt-4 text-sm leading-7 text-foreground">
+                About USD 29 a month. Every claim we publish is verified.
+              </p>
+              <p className="mt-2 text-sm leading-7 text-muted-foreground">
+                The application and verification fee is non-refundable, so please include your training, credentials and any evidence you&apos;d like us to check.
+              </p>
+              <div className="mt-6">
+                <MembershipCalls appearance="default" mode="apply" />
+              </div>
+            </div>
           </section>
 
           <section id="table" className="scroll-mt-6 grid border-x border-b border-border bg-foreground text-background lg:grid-cols-[1.05fr_0.95fr]">
@@ -243,45 +270,7 @@ export default function MembershipPage() {
               </figure>
             </div>
             <div id="table-booking-form" className={cn(sectionPad, "border-t border-background/15 lg:border-t-0 lg:border-l")}>
-              <p className="review-label text-background/55">Next table</p>
-              <p className="mt-4 font-display text-3xl leading-tight">{nextTable.when}</p>
-              <p className="mt-3 flex flex-wrap gap-x-2 gap-y-1 text-sm leading-6 text-background/75">
-                {[nextTable.time, nextTable.venue].map((item, index) => (
-                  <span key={item} className="whitespace-nowrap">
-                    {index > 0 ? <span aria-hidden="true">· </span> : null}
-                    {item}
-                  </span>
-                ))}
-              </p>
-              <p className="mt-4 max-w-sm text-sm leading-7 text-background/85">{nextTable.support}. {nextTable.proceeds}</p>
-              <div className="mt-8 bg-background p-6 text-foreground md:p-8">
-                <h3 className="font-display text-2xl leading-tight">Book the next Solas Table</h3>
-                <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                  The booking form confirms your place and takes payment. All proceeds go to Sari Hati School for Special Needs Children.
-                </p>
-                <div className="mt-6">
-                  <FormPlaceholderLink
-                    href={SOLAS_TABLE_BOOKING_FORM_URL}
-                    className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}
-                    pendingNote="The booking form is being set up. This button will open it once the form is ready."
-                  >
-                    Book your place
-                  </FormPlaceholderLink>
-                </div>
-                <p className="mt-5 text-sm leading-7 text-muted-foreground">
-                  An intimate gathering every 6–8 weeks.{" "}
-                  <TrackedPractitionerLink
-                    source="landing"
-                    href={bookCallHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-foreground underline-offset-4 hover:underline"
-                  >
-                    Book a call with Jitesh
-                  </TrackedPractitionerLink>{" "}
-                  to find out more.
-                </p>
-              </div>
+              <SolasTableBooking initialUpcoming={isNextTableUpcoming()} />
             </div>
           </section>
 

@@ -1,3 +1,5 @@
+import { solasTableLegalParagraph } from "@/lib/membership-content";
+
 export const legalUpdated = "22 November 2026";
 
 export const legalEmail = "info@solassolas.com";
@@ -184,7 +186,7 @@ export const termsSections: readonly LegalSection[] = [
     id: "events",
     title: "The Solas Table and other events",
     paragraphs: [
-      "The next Solas Table is Thursday 10 December 2026 at 6pm, in support of Sari Hati School for Special Needs Children. All proceeds go to the school. The venue is still to be confirmed. Booking and payment happen on Tally. The price is not shown on this website.",
+      solasTableLegalParagraph(),
       "Solas Tables are an intimate gathering every 6–8 weeks. Sometimes non-members are invited. At other times members contribute towards the cost too. Membership does not promise free attendance at every table.",
       "Nikki Heyder’s Business Sustainability Blueprint on Monday 23 November is listed under Solas Learning. A short note will follow the session. This website is not taking bookings for it.",
     ],
