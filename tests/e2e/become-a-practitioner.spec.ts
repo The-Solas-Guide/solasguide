@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import {
   SOLAS_LETTER_SIGNUP_FORM_URL,
   SOLAS_TABLE_BOOKING_FORM_URL,
+  membershipCommunityLead,
 } from "../../src/lib/membership-content";
 
 test("explains practitioner membership", async ({ page }) => {
@@ -60,7 +61,11 @@ test("explains practitioner membership", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "How it works" })).toHaveCount(0);
   await expect(page.getByRole("contentinfo").getByRole("link", { name: "Working in Bali briefing", exact: true })).toHaveAttribute("href", "/working-in-bali");
   await expect(page.getByRole("link", { name: "Practising in Bali: visas, permits and what practitioners need to know about working in Bali" })).toHaveAttribute("href", "/working-in-bali");
-  await expect(page.getByText("General information, not legal advice. Solas does not provide immigration, legal or permit services.")).toBeVisible();
+  await expect(page.getByText("General information, not legal advice.", { exact: true })).toBeVisible();
+  await expect(page.getByText("Solas does not provide immigration, legal or permit services.")).toHaveCount(1);
+  await expect(page.getByText("Where the work fits, members can host events and retreats and practise through our Indonesian company, PT PMA Lejit Connections Bali. We discuss this on a call.")).toHaveCount(1);
+  await expect(page.getByText("It is not a visa or legal service.")).toHaveCount(0);
+  await expect(page.getByText(membershipCommunityLead)).toBeVisible();
   await expect(page.getByText("Want to practise or host in Bali? Talk to us.")).toBeVisible();
   await expect(page.getByRole("img", { name: "Nikki Heyder" })).toBeVisible();
   await expect(page.getByText("Open briefing · The Solas Guide × Trident Treehouse")).toHaveCount(0);
@@ -119,7 +124,7 @@ test("explains practitioner membership", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "On this page" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "I want to see my own clients" })).toBeVisible();
   await expect(page.getByText("There is no simple freelancer visa.")).toBeVisible();
-  await expect(page.getByText("The Solas Guide does not provide immigration, legal, tax or permit advice").first()).toBeVisible();
+  await expect(page.getByText("The Solas Guide does not provide immigration, legal or permit services.")).toHaveCount(1);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await expect(page.getByText("Trident Treehouse")).toHaveCount(0);
