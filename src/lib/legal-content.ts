@@ -70,7 +70,7 @@ export const privacySections: readonly LegalSection[] = [
     id: "membership",
     title: "Membership and editorial independence",
     paragraphs: [
-      "Practitioner membership is USD 350 a year. You pay only after you've approved your draft profile. If we can't publish a profile you've approved, we refund the fee in full within 7 days. Once your profile is published, the fee for that year is non-refundable. It pays for a profile to be researched, written, and kept up to date, for gatherings and workshops, and for the time it takes to consider introductions.",
+      "Practitioner membership is USD 350 a year. You pay only after you've approved your draft profile. If we can't publish a profile you've approved, we refund the fee in full within 7 days. Once your profile is live, the fee for that year is final, because the checking and writing are done. It pays for a profile to be researched, written, and kept up to date, for gatherings and workshops, and for the time it takes to consider introductions.",
       "The fee never buys a ranking, an endorsement, an introduction, or what we write. We publish only claims we can verify or corroborate.",
     ],
   },
@@ -177,7 +177,7 @@ export const termsSections: readonly LegalSection[] = [
     title: "Practitioner membership",
     paragraphs: [
       "Practitioner membership is USD 350 a year. Applying costs nothing. If we can verify enough of your claims, we write a draft profile and send it to you. You pay only once you've approved it. Payment is taken on Tally, not by a card form on this website. We do not store card numbers here.",
-      "If you've paid and we can't publish the profile you approved, we refund the fee in full within 7 days of telling you. Once your profile is published, the fee for that membership year is non-refundable, because the checking and writing are done.",
+      "If you've paid and we can't publish the profile you approved, we refund the fee in full within 7 days of telling you. Once your profile is live, the fee for that year is final, because the checking and writing are done.",
       "We publish only claims we can verify or corroborate. The fee never buys a ranking, an endorsement, an introduction, or the words we write. We keep editorial independence.",
       "If, six months after your profile is published, you tell us membership hasn't been worth it, Jitesh will spend one hour with you on your practice and introduce you to three members whose work fits yours. This promise does not include a refund.",
       "Travel advisors, retreat organisers, and organisations sometimes ask us for practitioners, speakers, and panellists. Members are considered for those introductions where the fit makes sense. Introductions are not guaranteed.",

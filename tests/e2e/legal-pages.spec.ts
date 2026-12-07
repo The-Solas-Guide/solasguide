@@ -47,5 +47,6 @@ test("footer links connect privacy and website terms", async ({ page }) => {
   await footer.getByRole("link", { name: "Website terms", exact: true }).click();
   await expect(page).toHaveURL(/\/terms$/);
   await expect(page.getByRole("heading", { name: "Website terms of use", exact: true })).toBeVisible();
-  await expect(page.getByText("non-refundable", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText(/non-refundable|nonrefundable|not refundable/i)).toHaveCount(0);
+  await expect(page.getByText("Once your profile is live, the fee for that year is final, because the checking and writing are done.").first()).toBeVisible();
 });

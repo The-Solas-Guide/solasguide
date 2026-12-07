@@ -23,7 +23,6 @@ import {
   membershipFaqs,
   membershipFeeLine,
   membershipNavLinks,
-  membershipPriceNote,
   membershipPromiseClose,
   membershipPromises,
   membershipProofNotes,
@@ -249,7 +248,6 @@ export default function MembershipPage() {
             <div id="membership-terms" className="mt-10 max-w-2xl border-t border-border pt-8">
               <p className="text-sm leading-7 text-muted-foreground">{membershipFeeLine}</p>
               <p className="mt-6 text-base leading-8 text-foreground">USD 350 a year, about USD 29 a month.</p>
-              <p className="mt-3 text-base leading-8 text-muted-foreground">{membershipPriceNote}</p>
               <div className="mt-6">
                 <MembershipCalls appearance="default" mode="apply" />
               </div>

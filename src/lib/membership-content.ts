@@ -62,9 +62,6 @@ export const membershipBenefits = [
   },
 ] as const;
 
-export const membershipPriceNote =
-  "You see and approve your profile before you pay. If you don't approve it, you pay nothing.";
-
 export const membershipPromises = [
   "You see and approve your profile before you pay. If you don't approve it, you pay nothing.",
   "If you've paid and we can't publish a profile you're happy with, we refund your fee in full within 7 days.",
@@ -193,7 +190,7 @@ export const membershipFaqs = [
   {
     question: "Is the fee refundable?",
     answer:
-      "You only pay once you've seen and approved your profile. If you've paid and we can't publish a profile you're happy with, we refund your fee in full within 7 days. Once your profile is live, the fee for that year is final, because the checking and writing are done. The fee pays for your profile to be researched, written and kept up to date, for Tables and workshops, and for the time it takes to consider introductions. It never buys a ranking, an endorsement, an introduction or what we write.",
+      "You only pay once you've seen and approved your profile. If you've paid and we can't publish a profile you're happy with, we refund your fee in full within 7 days. Once your profile is live, the fee for that year is final, because the checking and writing are done.",
   },
   {
     question: "Will I definitely get a profile?",
