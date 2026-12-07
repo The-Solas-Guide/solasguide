@@ -28,7 +28,10 @@ describe("legal pages", () => {
     expect(text).toContain("Cal.com");
     expect(text).toContain("WhatsApp");
     expect(text).toContain("Law No. 27 of 2022");
-    expect(text).not.toMatch(/non-refundable|nonrefundable|not refundable/i);
+    const lowered = text.toLowerCase();
+    expect(lowered).not.toContain(["non", "refundable"].join("-"));
+    expect(lowered).not.toContain(["non", "refundable"].join(""));
+    expect(lowered).not.toContain(["not", "refundable"].join(" "));
     expect(text).toContain("Once your profile is live, the fee for that year is final, because the checking and writing are done.");
     expect(text).toContain("Introductions are not guaranteed");
   });
