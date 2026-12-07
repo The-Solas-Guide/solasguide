@@ -198,9 +198,13 @@ export default function WorkingInBaliPage() {
                   <p className="mt-6 max-w-3xl text-sm leading-7 text-muted-foreground">
                     Speak with a qualified immigration adviser about your own situation. This page does not publish adviser contact details.
                   </p>
-                  <p className="mt-8">
+                  <h3 className="mt-10 font-display text-2xl leading-snug">Working this out alongside other practitioners?</h3>
+                  <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">
+                    Come to a Solas Table, or read about membership.
+                  </p>
+                  <p className="mt-6">
                     <Link href="/membership" className="inline-flex min-h-11 items-center text-sm text-foreground underline-offset-4 hover:underline">
-                      Practitioner membership
+                      About membership
                     </Link>
                   </p>
                 </section>

@@ -104,7 +104,7 @@ test.describe("homepage", () => {
     ).toBeVisible();
     await expect(page.getByRole("heading", { name: "Not sure who to speak to?" })).toBeVisible();
     await expect(page.getByText("Corporate Teams")).toHaveCount(0);
-    await expect(page.locator("footer").getByRole("link", { name: "Practitioners can apply for membership", exact: true })).toHaveAttribute(
+    await expect(page.locator("footer").getByRole("link", { name: "For practitioners: membership", exact: true })).toHaveAttribute(
       "href",
       "/membership",
     );

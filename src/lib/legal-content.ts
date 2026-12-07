@@ -1,6 +1,6 @@
 import { businessWorkshopLegalParagraph, solasTableLegalParagraph } from "@/lib/membership-content";
 
-export const legalUpdated = "22 November 2026";
+export const legalUpdated = "7 December 2026";
 
 export const legalEmail = "info@solassolas.com";
 
@@ -52,7 +52,7 @@ export const privacySections: readonly LegalSection[] = [
       "If you ask for help choosing a practitioner, the enquiry form asks who the support is for, what you would like support with, any preferences about the person or approach, when you would like to connect, anything else you choose to tell us, your name, your email address, and an optional WhatsApp number. You can also say whether you prefer email, phone, or WhatsApp. The form asks you to confirm that we may use these details to respond.",
       "A programme enquiry asks for your name, email address, an optional organisation, what you are planning, when you are thinking of, and what you would like a group to take away. You confirm that we may contact you about that enquiry.",
       "The membership application on this website asks about your practice, where you work, your experience and training, optional website links, your name, your email address, and a phone or WhatsApp number if you ask us to use one. You confirm that we may use these details to review the application. The form asks you not to include medical records or other sensitive personal information.",
-      "The public “Apply now” button and the Solas Table “Book your place” button open forms on Tally (tally.so). The newsletter sign-up for the Solas Guide Letter also opens a form on Tally. Those forms are not stored by this website. The newsletter sign-up collects a first name, last name, primary modality, email address, and WhatsApp number.",
+      "The Solas Table “Book your place” button and the newsletter sign-up for the Solas Guide Letter open forms on Tally (tally.so). Those forms are not stored by this website. The newsletter sign-up collects a first name, last name, primary modality, email address, and WhatsApp number. The membership application on this website is stored here so we can review it. It does not take payment.",
       "If you book a call, you leave this website for Cal.com. If you message us on WhatsApp, that conversation is handled by WhatsApp.",
     ],
   },
@@ -70,8 +70,8 @@ export const privacySections: readonly LegalSection[] = [
     id: "membership",
     title: "Membership and editorial independence",
     paragraphs: [
-      "Practitioner membership is USD 350 a year. The application and verification fee is non-refundable. It pays for a profile to be researched, written, and kept up to date, for gatherings and workshops, and for the time it takes to consider introductions.",
-      "The fee never buys a ranking, an endorsement, an introduction, or what we write. We publish only claims we can verify or corroborate. Paying does not guarantee that a profile will be published.",
+      "Practitioner membership is USD 350 a year. You pay only after you've approved your draft profile. If we can't publish a profile you've approved, we refund the fee in full within 7 days. Once your profile is published, the fee for that year is non-refundable. It pays for a profile to be researched, written, and kept up to date, for gatherings and workshops, and for the time it takes to consider introductions.",
+      "The fee never buys a ranking, an endorsement, an introduction, or what we write. We publish only claims we can verify or corroborate.",
     ],
   },
   {
@@ -89,7 +89,7 @@ export const privacySections: readonly LegalSection[] = [
       "We do not sell personal information. We share it with service providers who process it for us, and with the companies whose pages you open yourself.",
       "Website submissions are stored in Supabase. This website is hosted on Vercel. Confirmation emails to you, and a notification to our team, are sent with MailerSend. A copy of a website enquiry or membership application is also sent to Airtable so the team can follow up, when that connection is configured.",
       "Vercel Web Analytics records page visits and a few events, such as which membership link was clicked. Those events do not include your name, email address, or the answers you typed into a form.",
-      "Tally collects whatever you type into a Tally form, including a membership application and the fee. Cal.com collects the details of a booking. WhatsApp collects the content of a WhatsApp chat. Each of those companies explains its own practices on its website.",
+      "Tally collects whatever you type into a Tally form, including a membership application and, once you've approved your profile, the membership payment. Cal.com collects the details of a booking. WhatsApp collects the content of a WhatsApp chat. Each of those companies explains its own practices on its website.",
     ],
     items: [
       "Supabase, for storing submissions",
@@ -176,10 +176,11 @@ export const termsSections: readonly LegalSection[] = [
     id: "membership",
     title: "Practitioner membership",
     paragraphs: [
-      "Practitioner membership is USD 350 a year. The application and verification fee is non-refundable. The public application and the fee are taken on Tally, not by a card form on this website. We do not store card numbers here.",
-      "Paying does not guarantee that a profile will be published. We publish only claims we can verify or corroborate. The fee never buys a ranking, an endorsement, an introduction, or the words we write. We keep editorial independence.",
+      "Practitioner membership is USD 350 a year. Applying costs nothing. If we can verify enough of your claims, we write a draft profile and send it to you. You pay only once you've approved it. Payment is taken on Tally, not by a card form on this website. We do not store card numbers here.",
+      "If you've paid and we can't publish the profile you approved, we refund the fee in full within 7 days of telling you. Once your profile is published, the fee for that membership year is non-refundable, because the checking and writing are done.",
+      "We publish only claims we can verify or corroborate. The fee never buys a ranking, an endorsement, an introduction, or the words we write. We keep editorial independence.",
+      "If, six months after your profile is published, you tell us membership hasn't been worth it, Jitesh will spend one hour with you on your practice and introduce you to three members whose work fits yours. This promise does not include a refund.",
       "Travel advisors, retreat organisers, and organisations sometimes ask us for practitioners, speakers, and panellists. Members are considered for those introductions where the fit makes sense. Introductions are not guaranteed.",
-      "The website also has a membership application form that stores what you submit so we can review it. That form does not take the fee.",
     ],
   },
   {

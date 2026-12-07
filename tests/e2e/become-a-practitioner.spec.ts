@@ -11,7 +11,7 @@ test("explains practitioner membership", async ({ page }) => {
   await expect(page).toHaveTitle("Practitioner membership · The Solas Guide, Bali");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    "A membership for experienced wellness practitioners in Bali. A verified editorial profile, consideration for introductions where there's a fit, help practising in Bali, and access to Solas Tables. Introductions aren't guaranteed. USD 350 a year.",
+    "A small community of experienced wellness practitioners in Bali. Meet at Solas Tables, be considered for retreat and programme work, and see your profile before you pay. USD 350 a year.",
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://localhost:3000/membership");
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
@@ -19,7 +19,7 @@ test("explains practitioner membership", async ({ page }) => {
     "Practitioner membership · The Solas Guide, Bali",
   );
   await expect(page.getByText("Practitioner membership · Volume One, Bali")).toBeVisible();
-  await expect(page.getByRole("heading", { level: 1, name: "Your practice, properly recognised in Bali." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Be known, connected and considered for work in Bali." })).toBeVisible();
   await expect(page.getByText("59", { exact: true })).toBeVisible();
   await expect(page.getByText("practitioners have joined a Solas Table or signed up for our Bali briefing call")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Solas Learning" })).toBeVisible();
@@ -31,9 +31,10 @@ test("explains practitioner membership", async ({ page }) => {
   await expect(page.getByText("A short note will follow the session.")).toHaveCount(0);
   await expect(page.getByText("We'll add a short write-up after the event.")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Reserve your place" })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Be put forward for work" })).toBeVisible();
-  await expect(page.getByText("Introductions aren't guaranteed.").first()).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Access to Solas Tables" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Be considered for work" })).toBeVisible();
+  await expect(page.getByText("We can't promise introductions.")).toBeVisible();
+  await expect(page.getByText("Introductions aren't guaranteed.")).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Meet the people doing good work here" })).toBeVisible();
   await expect(page.getByText("A seat at every Solas Table")).toHaveCount(0);
   await expect(page.getByText("Members join every Solas Table free.")).toHaveCount(0);
   await expect(page.getByText("Venue to be confirmed")).toHaveCount(0);
@@ -45,7 +46,8 @@ test("explains practitioner membership", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Book your place" }).first()).toHaveAttribute("href", SOLAS_TABLE_BOOKING_FORM_URL);
   await expect(page.getByRole("heading", { name: "The Solas Guide Letter" })).toBeVisible();
   await expect(page.getByText("Our newsletter", { exact: true })).toBeVisible();
-  await expect(page.getByText("Edition 01, September 2026, and Edition 02, October 2026, are past newsletter editions.")).toBeVisible();
+  await expect(page.getByText("Edition 01 (September 2026), Edition 02 (October 2026) and Edition 03 (November 2026) have already gone out to members and non-members.")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Edition 03 · November 2026/ })).toHaveAttribute("href", "https://solas-guide-newsletter-nov26.netlify.app/");
   await expect(page.getByRole("heading", { name: "Future editions." })).toBeVisible();
   await expect(page.getByText("Subscribe for the next edition of the Letter.")).toBeVisible();
   await expect(page.getByText("no newsletter has been sent")).toHaveCount(0);
@@ -73,19 +75,19 @@ test("explains practitioner membership", async ({ page }) => {
 
   const call = page.getByRole("link", { name: "Book a call with Jitesh" });
   const apply = page.getByRole("link", { name: "Apply now", exact: true });
-  await expect(apply).toHaveCount(2);
-  await expect(page.locator('a[href="https://cal.com/solasguide/solas-discovery-call"]')).toHaveCount(7);
+  await expect(apply).toHaveCount(1);
+  await expect(page.locator('a[href="https://cal.com/solasguide/solas-discovery-call"]')).toHaveCount(8);
   await expect(page.locator("header").getByRole("link", { name: "Book a discovery call" })).toHaveAttribute("href", "https://cal.com/solasguide/solas-discovery-call");
   await expect(page.getByRole("contentinfo").getByRole("link", { name: "Book a discovery call" })).toHaveAttribute("href", "https://cal.com/solasguide/solas-discovery-call");
   await expect(page.locator('a[href="https://cal.com/solassolas/30min-private-conversation"]')).toHaveCount(0);
-  await expect(call).toHaveCount(3);
+  await expect(call).toHaveCount(4);
   for (const link of await call.all()) {
     await expect(link).toHaveAttribute("href", "https://cal.com/solasguide/solas-discovery-call");
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", "noopener noreferrer");
   }
-  await expect(apply.first()).toHaveAttribute("href", "https://tally.so/r/XxQvJz");
-  await expect(apply.first()).toHaveAttribute("target", "_blank");
+  await expect(apply).toHaveAttribute("href", "/membership/apply");
+  await expect(apply).not.toHaveAttribute("target", "_blank");
   await expect(page.getByRole("link", { name: "Get in touch on WhatsApp" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "WhatsApp" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "WhatsApp", exact: true })).toBeVisible();
@@ -94,23 +96,26 @@ test("explains practitioner membership", async ({ page }) => {
   expect(membershipHtml).not.toContain("6281330631030");
   expect(membershipHtml).not.toContain("wa.me");
   await expect(page.locator('a[href="https://tally.so/r/bZqJ5o"]')).toHaveCount(0);
-  const book = page.getByRole("link", { name: "Book your place" });
-  await expect(book).toHaveCount(1);
-  await expect(book).toHaveAttribute("href", SOLAS_TABLE_BOOKING_FORM_URL);
-  await expect(book).toHaveAttribute("target", "_blank");
-  await expect(book).toHaveAttribute("rel", "noopener noreferrer");
+  const book = page.getByRole("link", { name: "Book your place", exact: true });
+  await expect(book).toHaveCount(2);
+  for (const link of await book.all()) {
+    await expect(link).toHaveAttribute("href", SOLAS_TABLE_BOOKING_FORM_URL);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
+  await expect(page.getByRole("link", { name: "Book your place at the Table", exact: true })).toHaveAttribute("href", SOLAS_TABLE_BOOKING_FORM_URL);
   await expect(page.getByText("The booking form is being set up.")).toHaveCount(0);
-  const letter = page.getByRole("link", { name: "Subscribe to the newsletter" });
-  await expect(letter).toHaveAttribute("href", SOLAS_LETTER_SIGNUP_FORM_URL);
-  await expect(letter).toHaveAttribute("target", "_blank");
-  await expect(letter).toHaveAttribute("rel", "noopener noreferrer");
+  const letter = page.getByRole("link", { name: "Subscribe to the newsletter", exact: true });
+  await expect(letter).toHaveCount(2);
+  for (const link of await letter.all()) {
+    await expect(link).toHaveAttribute("href", SOLAS_LETTER_SIGNUP_FORM_URL);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
   await expect(page.getByText("The sign-up form for future editions is being set up.")).toHaveCount(0);
 
   await page.getByRole("button", { name: /Past newsletter edition · Edition 02/ }).click();
-  const letterBook = page.getByRole("link", { name: "Book your place" }).nth(1);
-  await expect(letterBook).toHaveAttribute("href", SOLAS_TABLE_BOOKING_FORM_URL);
-  await expect(letterBook).toHaveAttribute("target", "_blank");
-  await expect(letterBook).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(page.getByText("Working out how to practise in Bali? We can help.").first()).toBeVisible();
   await expect(page.getByText("Sent to members and non-members.").first()).toBeVisible();
   await expect(page.getByText("You can't be everything to everyone")).toBeVisible();
 
@@ -146,7 +151,8 @@ test("explains practitioner membership", async ({ page }) => {
 
   await page.goto("/become-a-practitioner/express-interest");
   await expect(page).toHaveURL(/\/membership\/apply$/);
-  await expect(page.getByText("Volume One: Bali, expanding across Southeast Asia")).toBeVisible();
+  await expect(page.getByText("Volume One: Bali", { exact: true })).toBeVisible();
+  await expect(page.getByText("expanding across Southeast Asia")).toHaveCount(0);
 });
 
 test("submits and reviews a practitioner membership application", async ({ page }) => {
@@ -227,7 +233,8 @@ test("submits and reviews a practitioner membership application", async ({ page 
   await page.getByRole("checkbox", { name: /may use these details/ }).check();
   await page.getByRole("button", { name: "Send application" }).click();
 
-  await expect(page.getByRole("heading", { name: "Thank you. Your membership application has been received." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Application received." })).toBeVisible();
+  await expect(page.getByText("There's nothing to pay at this stage.")).toBeVisible();
   expect(submittedBody).toMatchObject({
     fullName: "Alex Morgan",
     email: "alex@example.com",
