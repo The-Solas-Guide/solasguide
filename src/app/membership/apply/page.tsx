@@ -4,7 +4,7 @@ import { PractitionerInterestForm } from "@/components/enquiry/practitioner-inte
 export const metadata: Metadata = {
   title: "Membership application",
   description:
-    "Apply for practitioner membership with The Solas Guide. Volume One: Bali, expanding across Southeast Asia.",
+    "Apply for practitioner membership with The Solas Guide. Volume One: Bali.",
   alternates: { canonical: "/membership/apply" },
 };
 

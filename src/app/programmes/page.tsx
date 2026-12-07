@@ -87,8 +87,8 @@ function PractitionerSectionFrame({ children }: { children: ReactNode }) {
 function PractitionerPreviewFallback() {
   return (
     <PractitionerSectionFrame>
-      <div className={styles.practitionerStatus} role="status" aria-busy="true">
-        <p>Loading practitioner profiles.</p>
+      <div className={styles.practitionerStatus}>
+        <ArrowLink href="/practitioners">See all practitioners in the Guide.</ArrowLink>
       </div>
     </PractitionerSectionFrame>
   );
@@ -163,8 +163,10 @@ export default function ProgrammesPage() {
             <p className={styles.eyebrow}>Recent work</p>
             <ul className={styles.proofList}>
               {programmeProof.map(({ src, alt, line, width, height }) => (
-                <li key={alt}>
-                  <Image src={src} alt={alt} width={width} height={height} className={alt.includes("Ubud") ? styles.proofLogoTall : styles.proofLogo} />
+                <li key={line}>
+                  {src && alt && width && height ? (
+                    <Image src={src} alt={alt} width={width} height={height} className={alt.includes("Ubud") ? styles.proofLogoTall : styles.proofLogo} />
+                  ) : null}
                   <p>{line}</p>
                 </li>
               ))}
@@ -262,6 +264,16 @@ export default function ProgrammesPage() {
               <details>
                 <summary>What happens in the first conversation?</summary>
                 <p>We discuss your group, your plans and the support you need. Then we can agree the programme scope, practitioner selection and any coordination.</p>
+              </details>
+              <details>
+                <summary>Can practitioners legally work on my retreat?</summary>
+                <p>
+                  It depends on what each person will do and how they&apos;re engaged. Our{" "}
+                  <Link href="/working-in-bali" className="underline underline-offset-4">
+                    Working in Bali briefing
+                  </Link>{" "}
+                  sets out the questions to ask. It&apos;s general information, not legal advice.
+                </p>
               </details>
             </div>
           </section>

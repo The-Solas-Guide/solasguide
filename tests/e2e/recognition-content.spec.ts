@@ -25,10 +25,10 @@ test.describe("homepage recognition content", () => {
       ),
     ).toBeVisible();
     const processStatement = recognition.locator("p").filter({
-      hasText: "What we publish cannot be purchased.",
+      hasText: "What we publish can't be bought.",
     });
     await expect(processStatement).toContainText(
-      "What we publish cannot be purchased. Every claim is verified, and our editorial judgement is independent.",
+      "What we publish can't be bought. We publish only the claims we've checked, and our editorial judgement is independent.",
     );
 
     const standards = [
@@ -58,9 +58,9 @@ test.describe("homepage recognition content", () => {
     await expect(page.locator('a[href="/verify"]')).toHaveCount(0);
     const statisticCards = page.locator("#why-solas > div:last-child > div");
     for (const [value, label] of [
-      ["20+", "Founding Practitioners"],
+      ["6", "Practitioners in Volume One"],
       ["8", "Practice Disciplines"],
-      ["100%", "Independently Reviewed"],
+      ["100%", "Reviewed before publication"],
     ] as const) {
       const statistic = statisticCards.filter({ hasText: value }).filter({ hasText: label });
       await expect(statistic).toHaveCount(1);

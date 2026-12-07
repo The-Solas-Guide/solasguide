@@ -13,20 +13,25 @@ import { buttonVariants } from "@/components/ui/button";
 import {
   applyHref,
   bookCallHref,
+  edition03Href,
   isPlaceholderFormUrl,
+  letterArchiveIntro,
   letters,
   membershipBenefits,
+  membershipCommunityLead,
   membershipDescription,
   membershipFaqs,
   membershipFeeLine,
   membershipNavLinks,
+  membershipPromiseClose,
+  membershipPromises,
+  membershipProofNotes,
   membershipSteps,
   membershipTitle,
   learningOffer,
   isNextTableUpcoming,
   learningSessionView,
   learningSessions,
-  nextTableEvent,
   proofStats,
   SOLAS_LETTER_SIGNUP_FORM_URL,
   SOLAS_TABLE_BOOKING_FORM_URL,
@@ -65,10 +70,10 @@ const sectionPad = "px-6 py-16 sm:px-10 md:px-14 md:py-20 lg:px-16";
 
 function MembershipCalls({
   appearance,
-  mode = "both",
+  mode = "call",
 }: {
   appearance: "default" | "inverse";
-  mode?: "both" | "call" | "apply";
+  mode?: "call" | "apply" | "close";
 }) {
   const primaryClass =
     appearance === "inverse"
@@ -81,35 +86,45 @@ function MembershipCalls({
           "w-full border-background/40 bg-transparent text-background hover:bg-background/10 sm:w-auto",
         )
       : cn(buttonVariants({ size: "lg", variant: "outline" }), "w-full sm:w-auto");
+  const tableOpen = isNextTableUpcoming();
 
   return (
     <div className={cn("flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap", appearance === "inverse" && "sm:justify-center")}>
-      {mode !== "apply" ? (
+      {mode === "apply" ? (
+        <TrackedPractitionerLink source="landing" href={applyHref} className={primaryClass}>
+          Apply now <ArrowRight />
+        </TrackedPractitionerLink>
+      ) : null}
+      {mode === "call" || mode === "apply" || mode === "close" ? (
         <TrackedPractitionerLink
           source="landing"
           href={bookCallHref}
           target="_blank"
           rel="noopener noreferrer"
-          className={primaryClass}
+          className={mode === "apply" ? secondaryClass : primaryClass}
         >
           Book a call with Jitesh <ArrowUpRight />
         </TrackedPractitionerLink>
       ) : null}
-      {mode !== "call" ? (
-        <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:items-start">
-          <p className={cn("text-sm leading-6", appearance === "inverse" ? "text-background/70" : "text-muted-foreground")}>
-            USD 350 a year, about USD 29 a month.
-          </p>
-          <TrackedPractitionerLink
-            source="landing"
-            href={applyHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={secondaryClass}
-          >
-            Apply now <ArrowUpRight />
-          </TrackedPractitionerLink>
-        </div>
+      {mode === "close" && tableOpen ? (
+        <a
+          href={SOLAS_TABLE_BOOKING_FORM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={secondaryClass}
+        >
+          Book your place at the Table <ArrowUpRight />
+        </a>
+      ) : null}
+      {mode === "close" && !tableOpen ? (
+        <a
+          href={SOLAS_LETTER_SIGNUP_FORM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={secondaryClass}
+        >
+          Subscribe to the newsletter <ArrowUpRight />
+        </a>
       ) : null}
     </div>
   );
@@ -154,23 +169,7 @@ function LetterClose() {
       >
         Book a call with Jitesh
       </TrackedPractitionerLink>
-      .{" "}
-      {isNextTableUpcoming() ? (
-        <>
-          The next Solas Table is {nextTableEvent.when}, {nextTableEvent.time}, at {nextTableEvent.venue}.{" "}
-          <a
-            href={SOLAS_TABLE_BOOKING_FORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-foreground underline-offset-4 hover:underline"
-          >
-            Book your place
-          </a>
-          .
-        </>
-      ) : (
-        <>The next Solas Table is coming soon. Tables run every 6 to 8 weeks.</>
-      )}
+      .
     </p>
   );
 }
@@ -192,10 +191,10 @@ export default function MembershipPage() {
             <div className="flex flex-col justify-end p-7 sm:p-10 md:p-14 lg:min-h-[44rem] lg:p-16">
               <p className="review-label text-accent">Practitioner membership · Volume One, Bali</p>
               <h1 className="mt-6 max-w-3xl text-balance font-display text-5xl leading-[0.98] tracking-tight md:text-6xl lg:text-7xl">
-                Your practice, properly recognised in Bali.
+                Be known, connected and considered for work in Bali.
               </h1>
               <p className="mt-7 max-w-2xl text-base leading-8 text-muted-foreground">
-                A selective guide and private community for experienced wellness practitioners. A verified editorial profile, consideration for introductions where there&apos;s a fit, help practising in Bali, and access to Solas Tables.
+                A small community of experienced wellness practitioners in Bali. Members meet at Solas Tables, work with each other on programmes and retreats, and have a profile we write and check.
               </p>
               <div className="mt-9">
                 <MembershipCalls appearance="default" mode="call" />
@@ -225,11 +224,19 @@ export default function MembershipPage() {
                 </li>
               ))}
             </ul>
+            <ul className="grid border-t border-background/15 sm:grid-cols-2">
+              {membershipProofNotes.map((note, index) => (
+                <li key={note} className={cn("px-6 py-8 sm:px-10 md:px-14", index === 1 && "border-t border-background/15 sm:border-t-0 sm:border-l")}>
+                  <p className="max-w-sm text-base leading-7 text-background/80">{note}</p>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <section id="benefits" className={cn(sectionPad, "scroll-mt-6 border-x border-b border-border bg-card")}>
             <p className="review-label text-muted-foreground">What membership gives you</p>
             <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight md:text-5xl">More than a listing.</h2>
+            <p className="mt-6 max-w-3xl text-base leading-8 text-foreground">{membershipCommunityLead}</p>
             <div className="mt-10 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2">
               {membershipBenefits.map((benefit) => (
                 <article key={benefit.title} className="bg-muted/40 p-6 md:p-8">
@@ -238,15 +245,21 @@ export default function MembershipPage() {
                 </article>
               ))}
             </div>
-            <p className="mt-8 max-w-3xl text-sm leading-7 text-muted-foreground">{membershipFeeLine}</p>
             <div id="membership-terms" className="mt-10 max-w-2xl border-t border-border pt-8">
-              <p className="text-base leading-8 text-muted-foreground">Introductions aren&apos;t guaranteed.</p>
-              <p className="mt-4 text-sm leading-7 text-muted-foreground">
-                The application and verification fee is non-refundable, so please include your training, credentials and any evidence you&apos;d like us to check.
-              </p>
+              <p className="text-sm leading-7 text-muted-foreground">{membershipFeeLine}</p>
+              <p className="mt-6 text-base leading-8 text-foreground">USD 350 a year, about USD 29 a month.</p>
               <div className="mt-6">
                 <MembershipCalls appearance="default" mode="apply" />
               </div>
+            </div>
+            <div id="promise" className="mt-10 max-w-2xl border-t border-border pt-8">
+              <h3 className="font-display text-3xl leading-tight">Our promise</h3>
+              <ul className="mt-5 space-y-4 border-l border-accent pl-5">
+                {membershipPromises.map((promise) => (
+                  <li key={promise} className="text-sm leading-7 text-muted-foreground">{promise}</li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm leading-7 text-foreground">{membershipPromiseClose}</p>
             </div>
           </section>
 
@@ -346,10 +359,18 @@ export default function MembershipPage() {
               <h2 className="mt-5 max-w-xl text-balance font-display text-4xl leading-tight md:text-5xl">
                 The Solas Guide Letter
               </h2>
-              <p className="mt-6 max-w-2xl text-sm leading-7 text-muted-foreground">
-                Edition 01, September 2026, and Edition 02, October 2026, are past newsletter editions. They have already gone out to members and non-members. Read them here. The newsletter sign-up is for future editions.
+              <p className="mt-6 max-w-2xl text-sm leading-7 text-muted-foreground">{letterArchiveIntro}</p>
+              <p className="mt-6">
+                <a
+                  href={edition03Href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline"
+                >
+                  Past newsletter edition · Edition 03 · November 2026 <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
               </p>
-              <div className="mt-8 border-b border-border">
+              <div className="mt-4 border-b border-border">
                 {letters.map((letter) => (
                   <MembershipDisclosure key={letter.id} title={letter.summary}>
                     <p className="text-foreground">{letter.sent}</p>
@@ -413,6 +434,47 @@ export default function MembershipPage() {
             </div>
           </section>
 
+          <section id="not-ready" className={cn(sectionPad, "border-x border-b border-border bg-card")}>
+            <h2 className="max-w-2xl font-display text-4xl leading-tight md:text-5xl">Not ready to apply?</h2>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground">
+              Come to a Solas Table, read the Working in Bali briefing, or subscribe to the Letter. You don&apos;t need to be a member.
+            </p>
+            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+              {isNextTableUpcoming() ? (
+                <a
+                  href={SOLAS_TABLE_BOOKING_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}
+                >
+                  Book your place <ArrowUpRight />
+                </a>
+              ) : (
+                <a
+                  href={SOLAS_LETTER_SIGNUP_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}
+                >
+                  Subscribe to the newsletter <ArrowUpRight />
+                </a>
+              )}
+              <Link href="/working-in-bali" className={cn(buttonVariants({ size: "lg", variant: "outline" }), "w-full sm:w-auto")}>
+                Working in Bali briefing <ArrowRight />
+              </Link>
+              {isNextTableUpcoming() ? (
+                <a
+                  href={SOLAS_LETTER_SIGNUP_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(buttonVariants({ size: "lg", variant: "outline" }), "w-full sm:w-auto")}
+                >
+                  Subscribe to the newsletter <ArrowUpRight />
+                </a>
+              ) : null}
+            </div>
+          </section>
+
           <section className={cn(sectionPad, "border-x border-b border-border bg-card")}>
             <div className="max-w-3xl">
               <p className="review-label text-muted-foreground">Why I&apos;m building it</p>
@@ -431,11 +493,11 @@ export default function MembershipPage() {
           <section id="join" className={cn(sectionPad, "scroll-mt-6 border-x border-b border-border bg-muted/35")}>
             <div className="max-w-3xl">
               <p className="review-label text-muted-foreground">How membership works</p>
-              <h2 className="mt-5 font-display text-4xl leading-tight md:text-5xl">A clear process.</h2>
+              <h2 className="mt-5 max-w-3xl text-balance font-display text-4xl leading-tight md:text-5xl">A clear process. You pay last.</h2>
             </div>
             <div className="mt-10 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2">
               {membershipSteps.map(([number, title, copy]) => (
-                <article key={number} className="border-t-2 border-t-accent bg-card p-6 md:p-8">
+                <article key={number} className={cn("border-t-2 border-t-accent bg-card p-6 md:p-8", number === "05" && "sm:col-span-2")}>
                   <p className="review-label text-accent">{number}</p>
                   <h3 className="mt-4 font-display text-2xl leading-tight">{title}</h3>
                   <p className="mt-4 text-sm leading-7 text-muted-foreground">{copy}</p>
@@ -455,10 +517,12 @@ export default function MembershipPage() {
             <div className="mx-auto max-w-3xl text-center">
               <h2 className="font-display text-4xl leading-tight md:text-6xl">Start with a conversation.</h2>
               <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-background/70">
-                The application and verification fee is non-refundable.
+                {isNextTableUpcoming()
+                  ? "Book a short call with Jitesh, or come to the next Solas Table. If it fits, we write your profile and you see it before you pay."
+                  : "Book a short call with Jitesh. If it fits, we write your profile and you see it before you pay."}
               </p>
               <div className="mt-8">
-                <MembershipCalls appearance="inverse" />
+                <MembershipCalls appearance="inverse" mode="close" />
               </div>
             </div>
           </section>
