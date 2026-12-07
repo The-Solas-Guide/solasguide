@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
+import { EmphasisText } from "@/components/practitioners/emphasis";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { buttonVariants } from "@/components/ui/button";
@@ -32,7 +33,7 @@ function CredentialList({ items }: { items: readonly string[] }) {
     <ul className="mt-2 divide-y divide-border/70 font-display text-xl leading-8">
       {items.map((item) => (
         <li key={item} className="py-3 first:pt-0 last:pb-0">
-          {item}
+          <EmphasisText text={item} />
         </li>
       ))}
     </ul>
@@ -178,7 +179,7 @@ export function PractitionerProfile({
                 </h1>
                 {practitioner.descriptor ? (
                   <p className={cn(dataValueClassName, "mt-5")}>
-                    {practitioner.descriptor}
+                    <EmphasisText text={practitioner.descriptor} />
                   </p>
                 ) : null}
 
@@ -231,7 +232,7 @@ export function PractitionerProfile({
 
                 {practitioner.summary ? (
                   <p className="mt-6 max-w-xl font-display text-xl leading-8 text-foreground">
-                    {practitioner.summary}
+                    <EmphasisText text={practitioner.summary} />
                   </p>
                 ) : null}
 
@@ -301,7 +302,7 @@ export function PractitionerProfile({
                           About
                         </h2>
                         <p className="mt-6 max-w-[36rem] font-display text-xl leading-8 text-foreground">
-                          {practitioner.about}
+                          <EmphasisText text={practitioner.about} />
                         </p>
                       </section>
                     ) : null}

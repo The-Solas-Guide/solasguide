@@ -1,3 +1,5 @@
+import { businessWorkshopLegalParagraph, solasTableLegalParagraph } from "@/lib/membership-content";
+
 export const legalUpdated = "22 November 2026";
 
 export const legalEmail = "info@solassolas.com";
@@ -68,7 +70,7 @@ export const privacySections: readonly LegalSection[] = [
     id: "membership",
     title: "Membership and editorial independence",
     paragraphs: [
-      "Practitioner membership is USD $350 a year. The application and verification fee is non-refundable. It pays for a profile to be researched, written, and kept up to date, for gatherings and workshops, and for the time it takes to consider introductions.",
+      "Practitioner membership is USD 350 a year. The application and verification fee is non-refundable. It pays for a profile to be researched, written, and kept up to date, for gatherings and workshops, and for the time it takes to consider introductions.",
       "The fee never buys a ranking, an endorsement, an introduction, or what we write. We publish only claims we can verify or corroborate. Paying does not guarantee that a profile will be published.",
     ],
   },
@@ -174,7 +176,7 @@ export const termsSections: readonly LegalSection[] = [
     id: "membership",
     title: "Practitioner membership",
     paragraphs: [
-      "Practitioner membership is USD $350 a year. The application and verification fee is non-refundable. The public application and the fee are taken on Tally, not by a card form on this website. We do not store card numbers here.",
+      "Practitioner membership is USD 350 a year. The application and verification fee is non-refundable. The public application and the fee are taken on Tally, not by a card form on this website. We do not store card numbers here.",
       "Paying does not guarantee that a profile will be published. We publish only claims we can verify or corroborate. The fee never buys a ranking, an endorsement, an introduction, or the words we write. We keep editorial independence.",
       "Travel advisors, retreat organisers, and organisations sometimes ask us for practitioners, speakers, and panellists. Members are considered for those introductions where the fit makes sense. Introductions are not guaranteed.",
       "The website also has a membership application form that stores what you submit so we can review it. That form does not take the fee.",
@@ -184,9 +186,9 @@ export const termsSections: readonly LegalSection[] = [
     id: "events",
     title: "The Solas Table and other events",
     paragraphs: [
-      "The next Solas Table is Thursday 10 December 2026 at 6pm, in support of Sari Hati School for Special Needs Children. All proceeds go to the school. The venue is still to be confirmed. Booking and payment happen on Tally. The price is not shown on this website.",
+      solasTableLegalParagraph(),
       "Solas Tables are an intimate gathering every 6–8 weeks. Sometimes non-members are invited. At other times members contribute towards the cost too. Membership does not promise free attendance at every table.",
-      "Nikki Heyder’s Business Sustainability Blueprint on Monday 23 November is listed under Solas Learning. A short note will follow the session. This website is not taking bookings for it.",
+      businessWorkshopLegalParagraph(),
     ],
   },
   {

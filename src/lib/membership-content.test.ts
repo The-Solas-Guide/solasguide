@@ -6,6 +6,8 @@ import {
   SOLAS_TABLE_BOOKING_FORM_URL,
   bookCallHref,
   isBusinessWorkshopUpcoming,
+  isNextTableUpcoming,
+  learningSessionView,
   isPlaceholderFormUrl,
   learningSessions,
   letters,
@@ -84,7 +86,8 @@ describe("membership public copy", () => {
     expect(membershipBenefits[2].copy).toContain("every 6–8 weeks");
     expect(membershipBenefits[2].copy).not.toMatch(/IDR|USD|free/i);
     expect(JSON.stringify(membershipFaqs)).not.toContain("IDR");
-    expect(membershipDescription).toContain("USD $350 a year");
+    expect(membershipDescription).toContain("USD 350 a year");
+    expect(membershipDescription).not.toContain("USD $");
     expect(testimonials.map((item) => item.attribution)).toEqual([
       "Melanie Midegs, Founding Practitioner",
       "Rajiv Arapurakal, Founding Practitioner",
@@ -114,5 +117,20 @@ describe("membership public copy", () => {
   it("keeps the 23 November workshop upcoming until it ends in Bali", () => {
     expect(isBusinessWorkshopUpcoming(new Date("2026-11-15T12:00:00Z"))).toBe(true);
     expect(isBusinessWorkshopUpcoming(new Date("2026-11-23T12:30:00Z"))).toBe(false);
+    expect(learningSessionView(learningSessions[0], new Date("2026-11-15T12:00:00Z"))).toEqual({
+      label: "This week",
+      date: "Monday 23 November 2026",
+      ended: false,
+    });
+    expect(learningSessionView(learningSessions[0], new Date("2026-12-07T00:00:00+08:00"))).toEqual({
+      label: "Recently",
+      date: undefined,
+      ended: true,
+    });
+  });
+
+  it("keeps the 10 December table until the end of that day in Makassar", () => {
+    expect(isNextTableUpcoming(new Date("2026-12-10T15:59:00Z"))).toBe(true);
+    expect(isNextTableUpcoming(new Date("2026-12-10T16:00:00Z"))).toBe(false);
   });
 });
