@@ -270,7 +270,7 @@ export default function MembershipPage() {
               </figure>
             </div>
             <div id="table-booking-form" className={cn(sectionPad, "border-t border-background/15 lg:border-t-0 lg:border-l")}>
-              <SolasTableBooking initialUpcoming={isNextTableUpcoming()} />
+              <SolasTableBooking />
             </div>
           </section>
 

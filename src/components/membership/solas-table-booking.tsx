@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -10,13 +7,8 @@ import {
 } from "@/lib/membership-content";
 import { cn } from "@/lib/utils";
 
-export function SolasTableBooking({ initialUpcoming }: { initialUpcoming: boolean }) {
-  const [upcoming, setUpcoming] = useState(initialUpcoming);
-  useEffect(() => {
-    setUpcoming(isNextTableUpcoming(new Date()));
-  }, []);
-
-  if (!upcoming) {
+export function SolasTableBooking({ now = new Date() }: { now?: Date }) {
+  if (!isNextTableUpcoming(now)) {
     return (
       <>
         <p className="review-label text-background/55">Next table</p>
