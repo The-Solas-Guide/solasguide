@@ -165,6 +165,34 @@ const profiles: PractitionerRow[] = [
     created_at: timestamp,
     updated_at: timestamp,
   },
+  {
+    id: "e2e-profile-livy",
+    archived_at: null,
+    slug: "livy-von-goh",
+    name: "Livy Von Goh",
+    descriptor: "Sleep & Dream Wellness · Dreamwork",
+    years_active: null,
+    summary: "***Maternity Break***",
+    about:
+      "Livy Von Goh is a sleep and dream guide working across restorative rest, sleep wellbeing and dream exploration.",
+    credentials: ["Sleep & Dream Guide / facilitator"],
+    significant_training: null,
+    offers_in_person: true,
+    offers_online: true,
+    website_url: "https://livyvongoh.space/",
+    instagram_url: "https://www.instagram.com/livyvongoh/",
+    image_path: "e2e/neutral-practitioner.svg",
+    image_alt: "Neutral profile image",
+    image_focal_x: 50,
+    image_focal_y: 50,
+    featured_position: null,
+    status: "published",
+    portrait_approval_required: false,
+    portrait_approved_at: null,
+    published_at: timestamp,
+    created_at: timestamp,
+    updated_at: timestamp,
+  },
 ];
 
 type TermDefinition = readonly [string, string, string, number];
@@ -270,6 +298,13 @@ const linkDefinitions = [
   ],
   [
     "e2e-profile-cherlene",
+    [
+      ["location", "bali"],
+      ["language", "english"],
+    ],
+  ],
+  [
+    "e2e-profile-livy",
     [
       ["location", "bali"],
       ["language", "english"],
