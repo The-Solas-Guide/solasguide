@@ -6,8 +6,6 @@ export const SOLAS_LETTER_SIGNUP_FORM_URL = "https://tally.so/r/J1O22J";
 
 export const bookCallHref = "https://cal.com/solasguide/solas-discovery-call";
 export const applyHref = "https://tally.so/r/XxQvJz";
-export const practiseWhatsAppHref =
-  "https://wa.me/447793050098?text=Hi%20Jitesh%2C%20I%27d%20like%20to%20talk%20about%20practising%20in%20Bali.";
 export const workshopReserveHref = "https://tally.so/r/bZqJ5o";
 
 export const membershipTitle = "Practitioner membership · The Solas Guide, Bali";
@@ -42,7 +40,7 @@ export const membershipBenefits = [
   },
   {
     title: "Be put forward for work",
-    copy: "Travel advisors, retreat organisers and organisations ask us for practitioners, speakers and panellists. Members are considered where the fit makes sense. Introductions aren't guaranteed.",
+    copy: "Travel advisors, retreat organisers and organisations ask us for practitioners, speakers and panellists. Members are considered where the fit makes sense.",
   },
   {
     title: "Access to Solas Tables",
@@ -182,7 +180,7 @@ export const membershipFaqs = [
   {
     question: "Can you help me practise in Bali?",
     answer:
-      "The Working in Bali briefing is general information for practitioners, not personal advice. Solas does not provide immigration, legal or permit services. Where the work fits, members can host events and retreats and practise through our Indonesian company, PT PMA Lejit Connections Bali. We discuss this on a call. It is not a visa or legal service. A call with Jitesh is about membership and your practice.",
+      "The Working in Bali briefing is general information for practitioners, not personal advice. Solas does not provide immigration, legal or permit services. Where the work fits, members can host events and retreats and practise through our Indonesian company, PT PMA Lejit Connections Bali. We discuss this on a call. A call with Jitesh is about membership and your practice.",
   },
   {
     question: "Are events only for members?",

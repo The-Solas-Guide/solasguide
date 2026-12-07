@@ -14,7 +14,6 @@ import {
   membershipBenefits,
   membershipDescription,
   membershipFaqs,
-  practiseWhatsAppHref,
   testimonials,
 } from "@/lib/membership-content";
 
@@ -27,6 +26,8 @@ const forbidden = [
   "USD $200",
   "$200",
   "wa.me/6285939817503",
+  "wa.me",
+  "447793050098",
   "6281330631030",
   "Manu Ashwalayan",
   "jitesh@solassolas.com",
@@ -73,13 +74,10 @@ describe("membership public copy", () => {
     ]);
     expect(letters.every((letter) => letter.sent === "Sent to members and non-members.")).toBe(true);
     expect(bookCallHref).toBe("https://cal.com/solasguide/solas-discovery-call");
-    expect(practiseWhatsAppHref).toBe(
-      "https://wa.me/447793050098?text=Hi%20Jitesh%2C%20I%27d%20like%20to%20talk%20about%20practising%20in%20Bali.",
-    );
     expect(membershipDescription).toContain("Introductions aren't guaranteed");
     expect(membershipBenefits[1]).toEqual({
       title: "Be put forward for work",
-      copy: "Travel advisors, retreat organisers and organisations ask us for practitioners, speakers and panellists. Members are considered where the fit makes sense. Introductions aren't guaranteed.",
+      copy: "Travel advisors, retreat organisers and organisations ask us for practitioners, speakers and panellists. Members are considered where the fit makes sense.",
     });
     expect(membershipBenefits[2].title).toBe("Access to Solas Tables");
     expect(membershipBenefits[2].copy).not.toContain("every 6");
@@ -115,7 +113,7 @@ describe("membership public copy", () => {
       "Solas does not provide immigration, legal or permit services.",
     );
     expect(membershipFaqs.find((item) => item.question === "Can you help me practise in Bali?")?.answer).toContain(
-      "Where the work fits, members can host events and retreats and practise through our Indonesian company, PT PMA Lejit Connections Bali. We discuss this on a call. It is not a visa or legal service.",
+      "Where the work fits, members can host events and retreats and practise through our Indonesian company, PT PMA Lejit Connections Bali. We discuss this on a call.",
     );
   });
 
