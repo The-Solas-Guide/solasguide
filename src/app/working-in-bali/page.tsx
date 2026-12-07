@@ -196,7 +196,7 @@ export default function WorkingInBaliPage() {
                 <section id="advice" className="scroll-mt-6 border-t border-border px-6 py-12 sm:px-10 md:py-16">
                   <h2 className="font-display text-4xl leading-tight">If you need advice.</h2>
                   <p className="mt-6 max-w-3xl text-sm leading-7 text-muted-foreground">
-                    Speak with a qualified immigration adviser about your own situation. The Solas Guide does not provide immigration, legal, tax or permit advice, and this page does not publish adviser contact details.
+                    Speak with a qualified immigration adviser about your own situation. This page does not publish adviser contact details.
                   </p>
                   <p className="mt-8">
                     <Link href="/membership" className="inline-flex min-h-11 items-center text-sm text-foreground underline-offset-4 hover:underline">
@@ -206,7 +206,7 @@ export default function WorkingInBaliPage() {
                 </section>
 
                 <footer className="border-t border-border px-6 py-8 sm:px-10">
-                  <p className="max-w-3xl text-xs leading-5 text-muted-foreground">{workingInBaliDisclaimer}</p>
+                  <p className="max-w-3xl text-xs leading-5 text-muted-foreground">Information updated 28 September 2026.</p>
                 </footer>
               </div>
             </div>

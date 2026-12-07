@@ -32,6 +32,9 @@ export const proofStats = [
   },
 ] as const;
 
+export const membershipCommunityLead =
+  "Members already work with each other on programmes and retreats. Solas Tables bring the community together every 6 to 8 weeks, and members led the Human Library at the Ubud Writers & Readers Festival.";
+
 export const membershipBenefits = [
   {
     title: "Be represented properly",
@@ -39,11 +42,11 @@ export const membershipBenefits = [
   },
   {
     title: "Be put forward for work",
-    copy: "Travel advisors, retreat organisers and organisations already come to Solas looking for practitioners, speakers and panellists. Members are considered for these introductions where the fit makes sense. Introductions aren't guaranteed.",
+    copy: "Travel advisors, retreat organisers and organisations ask us for practitioners, speakers and panellists. Members are considered where the fit makes sense. Introductions aren't guaranteed.",
   },
   {
     title: "Access to Solas Tables",
-    copy: "Members get access to Solas Tables, an intimate gathering every 6–8 weeks. Sometimes non-members are invited; at other times members contribute towards the cost too.",
+    copy: "Members get access to Solas Tables. Sometimes non-members are invited; at other times members contribute towards the cost too.",
   },
   {
     title: "Build the business behind it",
@@ -117,7 +120,7 @@ export const learningSessions: readonly LearningSession[] = [
     label: "Previous",
     title: "Practising in Bali: visas, permits and what practitioners need to know about working in Bali",
     href: "/working-in-bali",
-    disclaimer: "General information, not legal advice. Solas does not provide immigration, legal or permit services.",
+    disclaimer: "General information, not legal advice.",
   },
 ];
 
@@ -179,7 +182,7 @@ export const membershipFaqs = [
   {
     question: "Can you help me practise in Bali?",
     answer:
-      "The Working in Bali briefing is general information for practitioners, not personal advice. Solas does not provide immigration, legal or permit services. A call with Jitesh is about membership and your practice.",
+      "The Working in Bali briefing is general information for practitioners, not personal advice. Solas does not provide immigration, legal or permit services. Where the work fits, members can host events and retreats and practise through our Indonesian company, PT PMA Lejit Connections Bali. We discuss this on a call. It is not a visa or legal service. A call with Jitesh is about membership and your practice.",
   },
   {
     question: "Are events only for members?",
@@ -189,7 +192,7 @@ export const membershipFaqs = [
   {
     question: "Is the Bali briefing legal advice?",
     answer:
-      "No. The Working in Bali briefing is general information only, not personal immigration, legal, tax or professional advice. Solas does not provide those services. For your own situation, speak with a qualified immigration adviser.",
+      "No. The Working in Bali briefing is general information only, not personal advice. For your own situation, speak with a qualified immigration adviser.",
   },
 ] as const;
 
@@ -333,7 +336,7 @@ export const letters: readonly {
           "Bali already has something that's very difficult to recreate elsewhere: nature, culture, traditions of care, hospitality, community and some brilliant practitioners. What people want from wellness is changing.",
           "Which changes make sense here? What new skills will they require? Can regulation keep up? And how do we move forward without losing the things that make Bali, Bali?",
           "Kathryn put it another way: “How does Bali grow without becoming a wellness theme park?” And she finished with: “The opportunity isn't to create more wellness. It's to create better wellness businesses.” I agree. So what does better look like here?",
-          "Since this edition went out, those notes have been published separately as general information. They are not legal advice, and Solas does not provide immigration or permit services.",
+          "Since this edition went out, those notes have been published separately as general information. They are not legal advice.",
         ],
       },
     ],

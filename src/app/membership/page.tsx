@@ -15,6 +15,7 @@ import {
   isPlaceholderFormUrl,
   letters,
   membershipBenefits,
+  membershipCommunityLead,
   membershipDescription,
   membershipFaqs,
   membershipFeeLine,
@@ -230,6 +231,7 @@ export default function MembershipPage() {
           <section id="benefits" className={cn(sectionPad, "scroll-mt-6 border-x border-b border-border bg-card")}>
             <p className="review-label text-muted-foreground">What membership gives you</p>
             <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight md:text-5xl">More than a listing.</h2>
+            <p className="mt-6 max-w-3xl text-base leading-8 text-foreground">{membershipCommunityLead}</p>
             <div className="mt-10 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2">
               {membershipBenefits.map((benefit) => (
                 <article key={benefit.title} className="bg-muted/40 p-6 md:p-8">
