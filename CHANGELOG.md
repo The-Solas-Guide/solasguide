@@ -42,3 +42,4 @@ This file records pull requests merged into `main`. Entries are added automatica
 - 2026-11-22 — Rebuild the practitioner membership page ([#79](https://github.com/The-Solas-Guide/solasguide/pull/79)) — `b30b5580138c87fdd18a66e9ea1984ec6e425d48`
 - 2026-11-22 — Open the Solas Letter sign-up on Tally ([#80](https://github.com/The-Solas-Guide/solasguide/pull/80)) — `ad94a7e4f0f46aa5e219fa2130423bf31d356036`
 - 2026-12-07 — Confirm the December Solas Table and membership terms ([#83](https://github.com/The-Solas-Guide/solasguide/pull/83)) — `6bbc6ece5630597a3b46904b9979c71a6c9bae09`
+- 2026-12-07 — Position the homepage around practitioners and programmes ([#82](https://github.com/The-Solas-Guide/solasguide/pull/82)) — `1bbfac3ffa283091bd77e19099ffe7a86bb35578`
