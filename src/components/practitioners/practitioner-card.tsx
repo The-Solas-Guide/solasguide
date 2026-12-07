@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { EmphasisText } from "@/components/practitioners/emphasis";
 import { portraitObjectPosition, type Practitioner } from "@/lib/practitioners";
-import { practitionerCardStatus } from "@/lib/practitioner-status";
+import { isBreakNote, practitionerCardStatus } from "@/lib/practitioner-status";
 import { cn } from "@/lib/utils";
 
 type PractitionerCardProps = {
@@ -57,7 +57,8 @@ export function PractitionerCard({
             {practitionerCardStatus[practitioner.slug]}
           </p>
         ) : null}
-        {practitioner.summary ? (
+        {practitioner.summary &&
+        !(practitionerCardStatus[practitioner.slug] && isBreakNote(practitioner.summary)) ? (
           <p className="mt-2.5 min-h-[3.75rem] line-clamp-3 text-sm leading-5 text-muted-foreground">
             <EmphasisText text={practitioner.summary} />
           </p>

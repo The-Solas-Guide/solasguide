@@ -23,6 +23,7 @@ import {
   membershipTitle,
   learningOffer,
   isNextTableUpcoming,
+  learningSessionView,
   learningSessions,
   nextTableEvent,
   practiseWhatsAppHref,
@@ -95,15 +96,20 @@ function MembershipCalls({
         </TrackedPractitionerLink>
       ) : null}
       {mode !== "call" ? (
-        <TrackedPractitionerLink
-          source="landing"
-          href={applyHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={secondaryClass}
-        >
-          Apply now · USD $350 a year <ArrowRight />
-        </TrackedPractitionerLink>
+        <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:items-start">
+          <p className={cn("text-sm leading-6", appearance === "inverse" ? "text-background/70" : "text-muted-foreground")}>
+            USD 350 a year
+          </p>
+          <TrackedPractitionerLink
+            source="landing"
+            href={applyHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={secondaryClass}
+          >
+            Apply now <ArrowRight />
+          </TrackedPractitionerLink>
+        </div>
       ) : null}
     </div>
   );
@@ -235,8 +241,8 @@ export default function MembershipPage() {
             <p className="mt-8 max-w-3xl text-sm leading-7 text-muted-foreground">{membershipFeeLine}</p>
             <div id="membership-terms" className="mt-10 max-w-2xl border-t border-border pt-8">
               <p className="text-base leading-8 text-muted-foreground">Introductions aren&apos;t guaranteed.</p>
-              <p className="mt-4 text-sm leading-7 text-foreground">
-                About USD 29 a month. Every claim we publish is verified.
+              <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                About USD 29 a month.
               </p>
               <p className="mt-2 text-sm leading-7 text-muted-foreground">
                 The application and verification fee is non-refundable, so please include your training, credentials and any evidence you&apos;d like us to check.
@@ -280,12 +286,14 @@ export default function MembershipPage() {
             </h2>
             <div className="mt-8 border-t border-border">
               {learningSessions.map((session, index) => {
-                const showLabel = index === 0 || learningSessions[index - 1]?.label !== session.label;
+                const view = learningSessionView(session);
+                const previous = index > 0 ? learningSessionView(learningSessions[index - 1]) : null;
+                const showLabel = previous?.label !== view.label;
                 return (
                   <article key={session.id} className="border-b border-border py-8 md:py-10">
-                    {showLabel ? <p className="review-label text-muted-foreground">{session.label}</p> : null}
-                    {session.date ? <p className={cn("text-sm text-muted-foreground", showLabel && "mt-3")}>{session.date}</p> : null}
-                    <div className={cn((showLabel || session.date) && "mt-4", session.image && "grid grid-cols-[6.75rem_minmax(0,1fr)] items-start gap-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8")}>
+                    {showLabel ? <p className="review-label text-muted-foreground">{view.label}</p> : null}
+                    {view.date ? <p className={cn("text-sm text-muted-foreground", showLabel && "mt-3")}>{view.date}</p> : null}
+                    <div className={cn((showLabel || view.date) && "mt-4", session.image && "grid grid-cols-[6.75rem_minmax(0,1fr)] items-start gap-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8")}>
                       {session.image ? (
                         <div className="relative aspect-[4/5] overflow-hidden bg-muted">
                           <Image
@@ -455,7 +463,7 @@ export default function MembershipPage() {
             <div className="mx-auto max-w-3xl text-center">
               <h2 className="font-display text-4xl leading-tight md:text-6xl">Start with a conversation.</h2>
               <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-background/70">
-                USD $350 a year, about USD 29 a month. Every claim we publish is verified. The application and verification fee is non-refundable.
+                About USD 29 a month. The application and verification fee is non-refundable.
               </p>
               <div className="mt-8">
                 <MembershipCalls appearance="inverse" />

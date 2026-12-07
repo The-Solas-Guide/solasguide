@@ -11,7 +11,7 @@ test("explains practitioner membership", async ({ page }) => {
   await expect(page).toHaveTitle("Practitioner membership · The Solas Guide, Bali");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    "A membership for experienced wellness practitioners in Bali. A verified editorial profile, consideration for introductions where there's a fit, help practising in Bali, and access to Solas Tables. Introductions aren't guaranteed. USD $350 a year.",
+    "A membership for experienced wellness practitioners in Bali. A verified editorial profile, consideration for introductions where there's a fit, help practising in Bali, and access to Solas Tables. Introductions aren't guaranteed. USD 350 a year.",
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://localhost:3000/membership");
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
@@ -24,9 +24,10 @@ test("explains practitioner membership", async ({ page }) => {
   await expect(page.getByText("practitioners have joined a Solas Table or signed up for our Bali briefing call")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Solas Learning" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "We can help you practise in Bali." })).toHaveCount(0);
-  await expect(page.getByText("This week")).toBeVisible();
+  await expect(page.getByText("This week")).toHaveCount(0);
+  await expect(page.getByText("Recently").first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Business Sustainability Blueprint" })).toBeVisible();
-  await expect(page.getByText("Monday 23 November 2026")).toBeVisible();
+  await expect(page.getByText("Monday 23 November 2026")).toHaveCount(0);
   await expect(page.getByText("A short note will follow the session.")).toBeVisible();
   await expect(page.getByText("We'll add a short write-up after the event.")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Reserve your place" })).toHaveCount(0);
@@ -67,7 +68,7 @@ test("explains practitioner membership", async ({ page }) => {
   await expect(page.getByText("Trident Treehouse")).toHaveCount(0);
 
   const call = page.getByRole("link", { name: "Book a call with Jitesh" });
-  const apply = page.getByRole("link", { name: "Apply now · USD $350 a year" });
+  const apply = page.getByRole("link", { name: "Apply now", exact: true });
   await expect(apply).toHaveCount(2);
   await expect(page.locator('a[href="https://cal.com/solasguide/solas-discovery-call"]')).toHaveCount(5);
   await expect(page.locator('a[href="https://cal.com/solassolas/30min-private-conversation"]')).toHaveCount(0);

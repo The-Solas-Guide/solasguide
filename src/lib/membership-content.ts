@@ -12,7 +12,7 @@ export const workshopReserveHref = "https://tally.so/r/bZqJ5o";
 
 export const membershipTitle = "Practitioner membership · The Solas Guide, Bali";
 export const membershipDescription =
-  "A membership for experienced wellness practitioners in Bali. A verified editorial profile, consideration for introductions where there's a fit, help practising in Bali, and access to Solas Tables. Introductions aren't guaranteed. USD $350 a year.";
+  "A membership for experienced wellness practitioners in Bali. A verified editorial profile, consideration for introductions where there's a fit, help practising in Bali, and access to Solas Tables. Introductions aren't guaranteed. USD 350 a year.";
 
 export const membershipNavLinks = [
   { label: "Why Solas", href: "/#why-solas" },
@@ -82,7 +82,9 @@ export function solasTableLegalParagraph(now = new Date()) {
 
 export type LearningSession = {
   id: string;
-  label: "This week" | "Previous";
+  label: "This week" | "Previous" | "Recently";
+  /** When this instant has passed in Asia/Makassar, the session is no longer "This week". */
+  endsAt?: string;
   date?: string;
   title: string;
   host?: string;
@@ -98,6 +100,7 @@ export const learningSessions: readonly LearningSession[] = [
   {
     id: "business-sustainability-blueprint",
     label: "This week",
+    endsAt: "2026-11-23T20:00:00+08:00",
     date: "Monday 23 November 2026",
     title: "Business Sustainability Blueprint",
     host: "Nikki Heyder",
@@ -148,14 +151,14 @@ export const testimonials = [
 
 export const membershipSteps = [
   ["01", "Call with Jitesh", "Start with a conversation about your work."],
-  ["02", "Application and payment", "Apply and pay USD $350 a year. The application and verification fee is non-refundable."],
+  ["02", "Application and payment", "Apply and pay USD 350 a year. The application and verification fee is non-refundable."],
   ["03", "Verify claims", "We check the training, credentials and evidence you share."],
   ["04", "Publish verified claims only", "We publish your profile with the claims we can verify."],
 ] as const;
 
 export const membershipFaqs = [
   {
-    question: "What's included for USD $350 a year?",
+    question: "What's included for USD 350 a year?",
     answer:
       "A verified editorial profile, consideration for introductions where the fit makes sense, access to Solas Tables, workshops, the Solas Guide Letter (our newsletter), and help working out how to practise in Bali. Introductions aren't guaranteed. Solas Tables are an intimate gathering every 6–8 weeks. About USD 29 a month.",
   },
@@ -196,6 +199,22 @@ export const workshopSchedule =
 
 export function isBusinessWorkshopUpcoming(now = new Date()) {
   return now.getTime() < new Date(workshopEndsAt).getTime();
+}
+
+export function learningSessionView(session: LearningSession, now = new Date()) {
+  const ended = session.endsAt != null && now.getTime() >= new Date(session.endsAt).getTime();
+  if (!ended) return { label: session.label, date: session.date };
+  return {
+    label: session.label === "This week" ? ("Recently" as const) : session.label,
+    date: undefined,
+  };
+}
+
+export function businessWorkshopLegalParagraph(now = new Date()) {
+  if (isBusinessWorkshopUpcoming(now)) {
+    return "Nikki Heyder’s Business Sustainability Blueprint on Monday 23 November is listed under Solas Learning. A short note will follow the session. This website is not taking bookings for it.";
+  }
+  return "Nikki Heyder’s Business Sustainability Blueprint is listed under Solas Learning as a recent session. A short note will follow the session. This website is not taking bookings for it.";
 }
 
 export const workshopTakeaways = [
