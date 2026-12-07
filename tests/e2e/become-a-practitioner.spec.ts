@@ -28,7 +28,7 @@ test("explains practitioner membership", async ({ page }) => {
   await expect(page.getByText("Recently").first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Business Sustainability Blueprint" })).toBeVisible();
   await expect(page.getByText("Monday 23 November 2026")).toHaveCount(0);
-  await expect(page.getByText("A short note will follow the session.")).toBeVisible();
+  await expect(page.getByText("A short note will follow the session.")).toHaveCount(0);
   await expect(page.getByText("We'll add a short write-up after the event.")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Reserve your place" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Be put forward for work" })).toBeVisible();

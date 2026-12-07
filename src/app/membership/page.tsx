@@ -98,7 +98,7 @@ function MembershipCalls({
       {mode !== "call" ? (
         <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:items-start">
           <p className={cn("text-sm leading-6", appearance === "inverse" ? "text-background/70" : "text-muted-foreground")}>
-            USD 350 a year
+            USD 350 a year, about USD 29 a month.
           </p>
           <TrackedPractitionerLink
             source="landing"
@@ -242,9 +242,6 @@ export default function MembershipPage() {
             <div id="membership-terms" className="mt-10 max-w-2xl border-t border-border pt-8">
               <p className="text-base leading-8 text-muted-foreground">Introductions aren&apos;t guaranteed.</p>
               <p className="mt-4 text-sm leading-7 text-muted-foreground">
-                About USD 29 a month.
-              </p>
-              <p className="mt-2 text-sm leading-7 text-muted-foreground">
                 The application and verification fee is non-refundable, so please include your training, credentials and any evidence you&apos;d like us to check.
               </p>
               <div className="mt-6">
@@ -317,7 +314,7 @@ export default function MembershipPage() {
                         </h3>
                         {session.host ? <p className="mt-2 text-sm">with {session.host}</p> : null}
                         {session.summary ? <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground">{session.summary}</p> : null}
-                        {session.followUp ? <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">{session.followUp}</p> : null}
+                        {!view.ended && session.followUp ? <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">{session.followUp}</p> : null}
                         {session.disclaimer ? <p className="mt-3 max-w-xl text-xs leading-5 text-muted-foreground">{session.disclaimer}</p> : null}
                       </div>
                     </div>
@@ -463,7 +460,7 @@ export default function MembershipPage() {
             <div className="mx-auto max-w-3xl text-center">
               <h2 className="font-display text-4xl leading-tight md:text-6xl">Start with a conversation.</h2>
               <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-background/70">
-                About USD 29 a month. The application and verification fee is non-refundable.
+                The application and verification fee is non-refundable.
               </p>
               <div className="mt-8">
                 <MembershipCalls appearance="inverse" />

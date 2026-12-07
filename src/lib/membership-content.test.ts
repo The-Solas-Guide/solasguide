@@ -120,10 +120,12 @@ describe("membership public copy", () => {
     expect(learningSessionView(learningSessions[0], new Date("2026-11-15T12:00:00Z"))).toEqual({
       label: "This week",
       date: "Monday 23 November 2026",
+      ended: false,
     });
     expect(learningSessionView(learningSessions[0], new Date("2026-12-07T00:00:00+08:00"))).toEqual({
       label: "Recently",
       date: undefined,
+      ended: true,
     });
   });
 

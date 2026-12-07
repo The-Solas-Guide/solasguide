@@ -203,10 +203,11 @@ export function isBusinessWorkshopUpcoming(now = new Date()) {
 
 export function learningSessionView(session: LearningSession, now = new Date()) {
   const ended = session.endsAt != null && now.getTime() >= new Date(session.endsAt).getTime();
-  if (!ended) return { label: session.label, date: session.date };
+  if (!ended) return { label: session.label, date: session.date, ended: false };
   return {
     label: session.label === "This week" ? ("Recently" as const) : session.label,
     date: undefined,
+    ended: true,
   };
 }
 
@@ -214,7 +215,7 @@ export function businessWorkshopLegalParagraph(now = new Date()) {
   if (isBusinessWorkshopUpcoming(now)) {
     return "Nikki Heyder’s Business Sustainability Blueprint on Monday 23 November is listed under Solas Learning. A short note will follow the session. This website is not taking bookings for it.";
   }
-  return "Nikki Heyder’s Business Sustainability Blueprint is listed under Solas Learning as a recent session. A short note will follow the session. This website is not taking bookings for it.";
+  return "Nikki Heyder’s Business Sustainability Blueprint is listed under Solas Learning as a recent session. This website is not taking bookings for it.";
 }
 
 export const workshopTakeaways = [
