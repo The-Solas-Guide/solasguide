@@ -23,6 +23,15 @@ const profileImageRemotePatterns = (() => {
 })();
 
 const nextConfig: NextConfig = {
+  async headers() {
+    if (process.env.VERCEL_ENV !== "preview") return [];
+    return [
+      {
+        source: "/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       {
