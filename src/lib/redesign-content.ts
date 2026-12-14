@@ -1,8 +1,8 @@
 import { bookCallHref, SOLAS_LETTER_SIGNUP_FORM_URL } from "@/lib/membership-content";
 import { guideEmail } from "@/lib/public-journeys";
 
-/** Phase 1 stand-in for the planned /enquire page. */
-export const discussProgrammeHref = "/programmes#contact";
+/** Programme conversations start on the enquiry page, which uses the existing programmes enquiry API. */
+export const discussProgrammeHref = "/enquire";
 
 export const redesignInstagramHref = "https://www.instagram.com/solasguide/";
 
@@ -89,12 +89,12 @@ export const homepageImages = {
   },
   h06: {
     reference: "H06",
-    subject: "No photograph of the YPO retreat. Photographs of that group cannot be shared.",
-    composition: "If an image is used later, only a setting or a detail, with no faces and nothing that identifies a participant.",
-    mood: "Neutral and unobtrusive.",
+    subject: "No photograph. YPO photographs cannot be shared.",
+    composition: "This card uses the YPO logo, not a photograph.",
+    mood: "Neutral.",
     orientation: "Landscape",
     aspect: "4:3",
-    crop: "No faces. No name badges, lanyards, or other identifying details.",
+    crop: "Do not add faces or identifying details.",
     authentic: "This card uses no photo.",
   },
   h07: {
@@ -128,6 +128,12 @@ export const homepageImages = {
     authentic: "Authentic photograph required.",
   },
 } as const satisfies Record<string, ImageBrief>;
+
+export const selectedWorkPageNotes = {
+  ypo: "[PLACEHOLDER: case study not yet written]",
+  greenSchool: "[PLACEHOLDER: case study not yet written]",
+  ubud: "[PLACEHOLDER: case study not yet written. No photograph is available yet.]",
+} as const;
 
 export const redesignContact = {
   email: guideEmail,

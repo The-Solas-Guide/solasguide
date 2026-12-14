@@ -24,31 +24,18 @@ for (const width of [1440, 390]) {
       });
     });
     await page.goto("/programmes");
-    await expect(page.getByRole("heading", { level: 1, name: "Wellness programmes, designed and delivered." })).toBeVisible();
-    await expect(page).toHaveTitle(/Wellness programmes, designed and delivered/);
+    await expect(page.getByRole("heading", { level: 1, name: "Designed around your group." })).toBeVisible();
+    await expect(page).toHaveTitle(/Bespoke programmes/);
     expect(await page.title()).not.toMatch(/Bali/i);
     expect(await page.locator('meta[name="description"]').getAttribute("content")).not.toMatch(/Bali/i);
-    await expect(page.getByText("YPO leadership retreat: workshop facilitation and practitioner sourcing")).toBeVisible();
-    const sessionLeads = page.locator("#practitioner-heading").locator("xpath=ancestor::section[1]").getByRole("heading", { level: 3 });
-    await expect(sessionLeads).toHaveText([
-      "Sandra Echemendia",
-      "Rajiv Arapurakal",
-      "Cherlene Wilson",
-    ]);
+    await expect(page.getByText("Jitesh-led workshop facilitation and practitioner sourcing for a YPO leadership retreat.")).toBeVisible();
     await expect(page.getByText("December 2024")).toHaveCount(0);
-    await expect(page.getByRole("heading", { name: "Start with the guest, not the activity." })).toBeVisible();
-    await expect(page.getByText("Programme directions we often develop")).toHaveCount(0);
-    await expect(page.getByText("Audience", { exact: true })).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "How a three-day programme unfolds" })).toHaveCount(0);
     await expect(page.getByText("Sample timetable")).toHaveCount(0);
-    await expect(page.getByText("Organiser's own time")).toHaveCount(0);
     await expect(page.locator("#method")).toBeVisible();
-    await expect(page.getByText("Finding practitioners is only part of the job")).toHaveCount(0);
-    await expect(page.getByRole("link", { name: "Group programmes" })).toHaveAttribute("href", "https://cal.com/solasguide/solas-discovery-call");
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("main")).toHaveCount(1);
     await expect(page.getByRole("link", { name: "Begin your enquiry" })).toHaveCount(0);
-    await expect(page.locator("#contact").getByRole("link", { name: "Book a discovery call" })).toHaveAttribute("href", "https://cal.com/solasguide/solas-discovery-call");
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await expect(page.getByRole("link", { name: "Tell us about your plans", exact: true })).toHaveAttribute("href", "#contact");
@@ -106,8 +93,7 @@ test("programmes is discoverable and keeps its font scoped", async ({ page }) =>
   const homeFont = await page.getByRole("heading", { level: 1 }).evaluate((heading) => getComputedStyle(heading).fontFamily);
   await page.getByRole("navigation", { name: "Primary navigation", exact: true }).getByRole("link", { name: "Programmes", exact: true }).click();
   await expect(page).toHaveURL(/\/programmes$/);
+  await expect.poll(() => page.getByRole("heading", { level: 1 }).evaluate((heading) => getComputedStyle(heading).fontFamily)).toBe(homeFont);
+  await page.goto("/practitioners/sandra-echemendia");
   await expect.poll(() => page.getByRole("heading", { level: 1 }).evaluate((heading) => getComputedStyle(heading).fontFamily)).toContain("Fraunces");
-  await page.locator("header").getByRole("link", { name: "The Solas Guide", exact: true }).click();
-  await expect(page).toHaveURL(/\/$/);
-  expect(await page.getByRole("heading", { level: 1 }).evaluate((heading) => getComputedStyle(heading).fontFamily)).toBe(homeFont);
 });

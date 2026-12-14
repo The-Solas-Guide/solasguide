@@ -76,7 +76,7 @@ export function RedesignFooter() {
         </div>
       </div>
       <div className="rd-frame rd-footer-meta">
-        <p style={{ margin: 0 }}>Bali · Southeast Asia</p>
+        <p style={{ margin: 0 }}>Volume I · Bali</p>
       </div>
     </footer>
   );

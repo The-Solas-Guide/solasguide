@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ImagePlaceholder } from "@/components/redesign/image-placeholder";
 import { RedesignShell } from "@/components/redesign/shell";
+import { SiteSlot } from "@/components/redesign/site-slot";
 import { discussProgrammeHref, homepageImages, redesignDescription } from "@/lib/redesign-content";
+import { getSiteImageMap, siteSlot } from "@/lib/site-images";
 import { getAbsoluteUrl } from "@/lib/site-config";
 import { selectProgrammeSessionLeads } from "@/lib/programme-practitioners";
 import { getPublishedPractitioners, portraitObjectPosition, type Practitioner } from "@/lib/practitioners";
@@ -11,32 +12,34 @@ const work = [
   {
     title: "YPO",
     copy: "Jitesh-led workshop facilitation and practitioner sourcing for a YPO leadership retreat.",
-    href: "/selected-work#ypo",
+    href: "/selected-work/ypo",
     image: homepageImages.h06,
+    logo: { src: "/brand/proof/ypo.png", alt: "YPO" },
   },
   {
     title: "Green School",
     copy: "Jitesh-led workshop facilitation for Green School parents and staff.",
-    href: "/selected-work#green-school",
+    href: "/selected-work/green-school",
     image: homepageImages.h07,
+    logo: { src: "/brand/proof/green-school.png", alt: "Green School" },
   },
   {
     title: "Ubud Writers & Readers Festival",
     copy: "The Solas Guide hosted the Human Library, with members Kartika Alexandra and Ibu Ida Resi Alit.",
-    href: "/selected-work#ubud-writers-festival",
+    href: "/selected-work/ubud-writers-festival",
     image: homepageImages.h08,
+    logo: { src: "/brand/proof/ubud-writers-festival-wordmark.png", alt: "Ubud Writers & Readers Festival" },
   },
 ] as const;
 
-/** Kept for the selected-work page. Not shown on the homepage. */
-export const selectedWorkPageNotes = {
-  ypo: "[PLACEHOLDER: case study not yet written]",
-  greenSchool: "[PLACEHOLDER: case study not yet written]",
-  ubud: "[PLACEHOLDER: case study not yet written. No photograph is available yet.]",
-} as const;
+function slot(id: string, images: Awaited<ReturnType<typeof getSiteImageMap>>) {
+  const defined = siteSlot(id);
+  if (!defined) return null;
+  return <SiteSlot slot={defined} image={images[id]} />;
+}
 
 export async function HomeRedesign() {
-  const result = await getPublishedPractitioners();
+  const [result, images] = await Promise.all([getPublishedPractitioners(), getSiteImageMap()]);
   const featured = result.error ? [] : selectProgrammeSessionLeads(result.data);
 
   return (
@@ -57,7 +60,7 @@ export async function HomeRedesign() {
       <main id="main-content">
         <section className="rd-frame rd-hero" aria-labelledby="hero-heading">
           <div>
-            <p className="rd-eyebrow">Bali · Southeast Asia</p>
+            <p className="rd-eyebrow">Volume I · Bali</p>
             <h1 id="hero-heading" className="rd-display">
               Trusted practitioners.
               <br />
@@ -75,26 +78,7 @@ export async function HomeRedesign() {
               </Link>
             </div>
           </div>
-          <ImagePlaceholder image={homepageImages.h01} />
-        </section>
-
-        <section className="rd-frame rd-proof" aria-label="Selected work and collaborations">
-          <h2>
-            Selected work and collaborations
-          </h2>
-          <ul>
-            <li className="rd-wordmark">YPO</li>
-            <li>
-              <Image
-                src="/brand/proof/green-school.png"
-                alt="Green School"
-                width={196}
-                height={96}
-                style={{ height: "1.25rem", width: "auto" }}
-              />
-            </li>
-            <li className="rd-wordmark">Ubud Writers & Readers Festival</li>
-          </ul>
+          {slot("H01", images)}
         </section>
 
         <section className="rd-frame rd-section" aria-labelledby="what-we-do">
@@ -107,7 +91,7 @@ export async function HomeRedesign() {
           </p>
           <div className="rd-features" style={{ marginTop: "2.5rem" }}>
             <article className="rd-feature">
-              <ImagePlaceholder image={homepageImages.h02} />
+              {slot("H02", images)}
               <h3 className="rd-display">Leadership & professional groups</h3>
               <p>Bespoke experiences for leadership teams, YPO chapters, forums and professional communities looking to connect, reflect and learn together.</p>
               <p style={{ marginTop: "1rem" }}>
@@ -115,7 +99,7 @@ export async function HomeRedesign() {
               </p>
             </article>
             <article className="rd-feature">
-              <ImagePlaceholder image={homepageImages.h03} />
+              {slot("H03", images)}
               <h3 className="rd-display">Retreat organisers & travel partners</h3>
               <p>Trusted practitioners, distinctive experiences and programme support for organisers bringing groups to Bali.</p>
               <p style={{ marginTop: "1rem" }}>
@@ -123,7 +107,7 @@ export async function HomeRedesign() {
               </p>
             </article>
             <article className="rd-feature">
-              <ImagePlaceholder image={homepageImages.h04} />
+              {slot("H04", images)}
               <h3 className="rd-display">The practitioner guide</h3>
               <p>Discover practitioners whose experience, training and approach we have taken the time to review.</p>
               <p style={{ marginTop: "1rem" }}>
@@ -157,7 +141,7 @@ export async function HomeRedesign() {
                 </Link>
               </p>
             </div>
-            <ImagePlaceholder image={homepageImages.h05} />
+            {slot("H05", images)}
           </div>
         </section>
 
@@ -172,7 +156,14 @@ export async function HomeRedesign() {
           <div className="rd-work" style={{ marginTop: "2.5rem" }}>
             {work.map((item) => (
               <article key={item.title}>
-                <ImagePlaceholder image={item.image} />
+                {item.image.reference === "H06" ? (
+                  <Image src={item.logo.src} alt={item.logo.alt} width={253} height={96} className="h-10 w-auto object-contain grayscale" />
+                ) : (
+                  <>
+                    {slot(item.image.reference, images)}
+                    <Image src={item.logo.src} alt={item.logo.alt} width={196} height={96} className="mt-4 h-8 w-auto object-contain grayscale" />
+                  </>
+                )}
                 <h3 className="rd-display">{item.title}</h3>
                 <p>{item.copy}</p>
                 <p style={{ marginTop: "1rem" }}>
@@ -187,7 +178,7 @@ export async function HomeRedesign() {
 
         <section className="rd-frame rd-section" aria-labelledby="community-heading">
           <div className="rd-split-inner">
-            <ImagePlaceholder image={homepageImages.h09} />
+            {slot("H09", images)}
             <div>
               <p className="rd-eyebrow">Our practitioner community</p>
               <h2 id="community-heading" className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>

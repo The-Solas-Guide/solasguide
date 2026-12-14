@@ -9,14 +9,12 @@ const profileImageRemotePatterns = (() => {
     const url = new URL(configuredUrl);
     if (url.protocol !== "http:" && url.protocol !== "https:") return [];
 
-    return [
-      {
-        protocol: url.protocol.slice(0, -1) as "http" | "https",
-        hostname: url.hostname,
-        port: url.port,
-        pathname: "/storage/v1/object/public/profile-images/**",
-      },
-    ];
+    return ["profile-images", "site-images"].map((bucket) => ({
+      protocol: url.protocol.slice(0, -1) as "http" | "https",
+      hostname: url.hostname,
+      port: url.port,
+      pathname: `/storage/v1/object/public/${bucket}/**`,
+    }));
   } catch {
     return [];
   }

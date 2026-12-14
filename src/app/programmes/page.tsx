@@ -1,315 +1,115 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { Fraunces } from "next/font/google";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { Suspense, type ReactNode } from "react";
-import { BrandWordmark } from "@/components/brand/brand-wordmark";
-import { WhatsAppMessage } from "@/components/contact/whatsapp-message";
 import { ProgrammeEnquiryForm } from "@/components/enquiry/programme-enquiry-form";
-import { SiteHeader } from "@/components/layout/site-header";
-import { PractitionerCard } from "@/components/practitioners/practitioner-card";
-import { Button } from "@/components/ui/button";
-import { selectProgrammeSessionLeads } from "@/lib/programme-practitioners";
-import { programmeOffers, programmeProof } from "@/lib/programme-proof";
-import { discoveryCall } from "@/lib/public-journeys";
-import { getPublishedPractitioners } from "@/lib/practitioners";
-import { cn } from "@/lib/utils";
-import styles from "./page.module.css";
-
-const fraunces = Fraunces({
-  variable: "--font-programmes-display",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
+import { Closing, PageHero, SectionTitle } from "@/components/redesign/blocks";
+import { RedesignShell } from "@/components/redesign/shell";
+import { SiteSlot } from "@/components/redesign/site-slot";
+import { getSiteImageMap, siteSlot } from "@/lib/site-images";
 
 export const metadata: Metadata = {
-  title: "Wellness programmes, designed and delivered",
-  description:
-    "We design, staff and deliver wellness programmes for retreats, venues, travel advisors and professional groups.",
+  title: "Bespoke programmes",
+  description: "Programmes that bring together practitioners and facilitators for leadership groups, organisations and retreat organisers.",
+  alternates: { canonical: "/programmes" },
 };
 
 export const dynamic = "force-dynamic";
 
-const guestQuestions = [
-  "Who is this for?",
-  "What are they looking for?",
-  "Why would they choose this programme?",
-  "What should feel different by the time they leave?",
-] as const;
-
-const navLinks = [
-  { label: "Why Solas", href: "#approach" },
-  { label: "What we do", href: "#offer" },
-  { label: "How to get started", href: "#process" },
-  { label: "The Guide", href: "/practitioners" },
-] as const;
-
-function DiscoveryCallButton({ className }: { className?: string }) {
+export default async function ProgrammesPage() {
+  const images = await getSiteImageMap();
+  const picture = (id: string) => {
+    const slot = siteSlot(id);
+    return slot ? <SiteSlot slot={slot} image={images[id]} /> : null;
+  };
   return (
-    <Button asChild size="lg" className={cn(styles.substantialButton, styles.discoveryButton, className)}>
-      <a href={discoveryCall.href} target="_blank" rel="noopener noreferrer">
-        Book a discovery call <ArrowUpRight aria-hidden="true" />
-      </a>
-    </Button>
-  );
-}
-
-function ArrowLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link href={href} className={styles.textLink}>
-      {children}
-      <ArrowRight aria-hidden="true" />
-    </Link>
-  );
-}
-
-function PractitionerSectionFrame({ children }: { children: ReactNode }) {
-  return (
-    <section className={cn(styles.section, styles.practitionerSection)} aria-labelledby="practitioner-heading">
-      <div className={styles.practitionerIntro}>
-        <div>
-          <p className={styles.eyebrow}>The Solas Guide</p>
-          <h2 id="practitioner-heading" className={styles.displayHeading}>
-            Who could lead your sessions.
-          </h2>
-        </div>
-        <p>
-          Explore practitioners who offer in-person work. We discuss suitability and availability for your programme.
-        </p>
-      </div>
-      {children}
-      <ArrowLink href="/practitioners">Explore the Guide</ArrowLink>
-    </section>
-  );
-}
-
-function PractitionerPreviewFallback() {
-  return (
-    <PractitionerSectionFrame>
-      <div className={styles.practitionerStatus}>
-        <ArrowLink href="/practitioners">See all practitioners in the Guide.</ArrowLink>
-      </div>
-    </PractitionerSectionFrame>
-  );
-}
-
-async function PractitionerPreview() {
-  const practitionerResult = await getPublishedPractitioners();
-  const practitioners = selectProgrammeSessionLeads(practitionerResult.data);
-
-  return (
-    <PractitionerSectionFrame>
-      {practitionerResult.error ? (
-        <div className={styles.practitionerStatus} role="status">
-          <p>Practitioner profiles are unavailable at the moment.</p>
-          <ArrowLink href="#contact">Start a conversation about your programme</ArrowLink>
-        </div>
-      ) : practitioners.length === 0 ? (
-        <div className={styles.practitionerStatus}>
-          <p>Talk to us about practitioners for your group.</p>
-          <ArrowLink href="#contact">Start a conversation about your programme</ArrowLink>
-        </div>
-      ) : (
-        <div className={styles.practitionerGrid}>
-          {practitioners.map((practitioner) => (
-            <PractitionerCard key={practitioner.id} practitioner={practitioner} variant="registry" />
-          ))}
-        </div>
-      )}
-    </PractitionerSectionFrame>
-  );
-}
-
-export default function ProgrammesPage() {
-  return (
-    <>
-      <a href="#main-content" className={styles.skipLink}>
-        Skip to main content
-      </a>
-      <div className={cn(styles.page, fraunces.variable)}>
-        <SiteHeader
-          links={navLinks}
-          cta={{ href: "#contact", label: "Start a conversation" }}
-        />
-
-        <main id="main-content">
-          <section className={styles.hero} aria-labelledby="hero-heading">
-            <Image
-              src="/images/programmes/hero.webp"
-              alt="An open pavilion surrounded by lush greenery"
-              fill
-              preload
-              className={styles.heroImage}
-              sizes="100vw"
-            />
-            <div className={styles.heroOverlay} aria-hidden="true" />
-            <div className={styles.heroCopy}>
-              <p className={styles.eyebrow}>For retreats, venues and professional groups</p>
-              <h1 id="hero-heading" className={styles.heroHeading}>
-                Wellness programmes, designed and delivered.
-              </h1>
-              <p className={styles.heroIntro}>
-                We plan the sessions, select the practitioners, and coordinate the programme.
-              </p>
-              <div className={styles.heroActions}>
-                <DiscoveryCallButton className={styles.heroButton} />
-                <ArrowLink href="#contact">Tell us about your plans</ArrowLink>
-              </div>
-            </div>
-          </section>
-
-          <section id="approach" className={cn(styles.section, styles.proof)} aria-label="Recent work">
-            <p className={styles.eyebrow}>Recent work</p>
-            <ul className={styles.proofList}>
-              {programmeProof.map(({ src, alt, line, width, height }) => (
-                <li key={line}>
-                  {src && alt && width && height ? (
-                    <Image src={src} alt={alt} width={width} height={height} className={alt.includes("Ubud") ? styles.proofLogoTall : styles.proofLogo} />
-                  ) : null}
-                  <p>{line}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section id="offer" className={cn(styles.section, styles.offer)} aria-labelledby="offer-heading">
-            <div className={styles.sectionHead}>
-              <div>
-                <p className={styles.eyebrow}>What we do</p>
-                <h2 id="offer-heading" className={styles.displayHeading}>
-                  The work we take on.
-                </h2>
-              </div>
-            </div>
-            <ul className={styles.offerCards}>
-              {programmeOffers.map(([title, line]) => (
-                <li key={title}>
-                  <a href={discoveryCall.href} target="_blank" rel="noopener noreferrer" className={styles.offerCard}>
-                    <span className={styles.offerTitle}>{title}</span>
-                    <span className={styles.offerLine}>{line}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section id="method" className={cn(styles.section, styles.method)} aria-labelledby="method-heading">
-            <p className={styles.eyebrow}>Our approach</p>
-            <h2 id="method-heading" className={styles.displayHeading}>Start with the guest, not the activity.</h2>
-            <p className={styles.methodLead}>
-              Most retreats begin with a list of activities. We begin with the people: who they are, what they need, and what should feel different when they leave. Only then do we choose the sessions and the practitioners.
-            </p>
-            <ul className={styles.questionList}>
-              {guestQuestions.map((question) => (
-                <li key={question}>{question}</li>
-              ))}
-            </ul>
-          </section>
-
-          <Suspense fallback={<PractitionerPreviewFallback />}>
-            <PractitionerPreview />
-          </Suspense>
-
-          <section id="process" className={cn(styles.section, styles.process)} aria-labelledby="process-heading">
-            <div className={styles.processHeading}>
-              <p className={styles.eyebrow}>How to get started</p>
-              <h2 id="process-heading" className={styles.displayHeading}>
-                Start with a conversation about your plans.
-              </h2>
-              <ArrowLink href="#contact">Start a conversation</ArrowLink>
-            </div>
-            <ol className={styles.processSteps}>
-              <li>
-                <span className={styles.stepNumber} aria-hidden="true">01</span>
-                <div>
-                  <h3>Tell us what you’re organising.</h3>
-                  <p>Send us your group size, possible dates and what you want participants to get from the experience.</p>
-                </div>
+    <RedesignShell>
+      <main id="main-content">
+        <PageHero eyebrow="Bespoke programmes" title="Designed around your group." imageId="P01" images={images}>
+          <p>We design programmes that bring together the right people, practices and experiences around your group’s needs.</p>
+          <p>From a single facilitated session to a multi-day retreat, we help shape the programme, select the right practitioners and bring it together.</p>
+        </PageHero>
+        <section className="rd-frame rd-section">
+          <SectionTitle title="Different groups. Different needs.">
+            <p>Every group comes with its own objectives, expectations and dynamics. We start there.</p>
+          </SectionTitle>
+          <div className="rd-features" style={{ marginTop: "2.5rem" }}>
+            <article>
+              {picture("P02")}
+              <h3 className="rd-display">Leadership and professional groups</h3>
+              <p>For YPO chapters, forums, leadership teams and professional communities. Programmes that create space for reflection, connection and conversations that are difficult to make time for in everyday life.</p>
+              <p><Link className="rd-text-link" href="/leadership-programmes">Explore leadership programmes</Link></p>
+            </article>
+            <article>
+              {picture("P03")}
+              <h3 className="rd-display">Retreat organisers</h3>
+              <p>For organisers developing a retreat with experienced practitioners and a coherent programme. We can contribute to selected elements or support the wider design.</p>
+              <p><Link className="rd-text-link" href="/retreat-organisers">Explore retreat support</Link></p>
+            </article>
+            <article>
+              {picture("P04")}
+              <h3 className="rd-display">Travel and hospitality partners</h3>
+              <p>For travel advisors and hospitality teams seeking private wellness and personal development experiences suited to their guests.</p>
+              <p><Link className="rd-text-link" href="/enquire">Discuss a collaboration</Link></p>
+            </article>
+          </div>
+        </section>
+        <section className="rd-frame rd-section" id="method">
+          <SectionTitle eyebrow="How we work" title="From the brief to delivery." />
+          <ol className="rd-features" style={{ marginTop: "2rem", listStyle: "none", padding: 0 }}>
+            {[
+              ["01", "Understand", "We start with a conversation about your group, what you are planning and what you want the experience to achieve."],
+              ["02", "Design", "We shape a programme around your objectives, considering the structure, pace, experiences and people involved."],
+              ["03", "Select", "We identify practitioners and facilitators whose expertise and approach are appropriate to the group."],
+              ["04", "Bring it together", "We brief the practitioners, coordinate agreed elements and provide the level of support required."],
+            ].map(([number, title, copy]) => (
+              <li key={number}>
+                <p className="rd-eyebrow">{number}</p>
+                <h3 className="rd-display">{title}</h3>
+                <p>{copy}</p>
               </li>
-              <li>
-                <span className={styles.stepNumber} aria-hidden="true">02</span>
-                <div>
-                  <h3>Discuss the programme with us.</h3>
-                  <p>We start with a complimentary 30-minute conversation about your group and the support you need.</p>
-                </div>
-              </li>
-              <li>
-                <span className={styles.stepNumber} aria-hidden="true">03</span>
-                <div>
-                  <h3>Agree on the work before we begin.</h3>
-                  <p>Together, we agree on the programme scope, practitioner selection and any coordination or on-site support.</p>
-                </div>
-              </li>
-            </ol>
-          </section>
-
-          <section className={cn(styles.section, styles.faq)} aria-labelledby="faq-heading">
-            <div className={styles.faqIntro}>
-              <p className={styles.eyebrow}>Before you enquire</p>
-              <h2 id="faq-heading" className={styles.displayHeading}>
-                A few useful details.
-              </h2>
-              <p>Bring the outline you have. We will help you work through the rest.</p>
+            ))}
+          </ol>
+        </section>
+        <section className="rd-frame rd-section">
+          <SectionTitle eyebrow="How a programme can be shaped" title="What could a programme look like?">
+            <p>A leadership gathering might move through three themes. This is not a timetable and not a fixed package. Each programme is shaped around the group.</p>
+          </SectionTitle>
+          <div className="rd-features" style={{ marginTop: "2rem" }}>
+            <article><h3 className="rd-display">Arrive and connect</h3><p>Settle, reconnect and agree why the group is together.</p></article>
+            <article><h3 className="rd-display">Explore and develop</h3><p>New perspectives, self-awareness and the questions the group actually faces.</p></article>
+            <article><h3 className="rd-display">Reflect and integrate</h3><p>What to carry back into ordinary life.</p></article>
+          </div>
+          <div style={{ marginTop: "1.5rem" }}>{picture("P05")}</div>
+        </section>
+        <section className="rd-frame rd-section">
+          <div className="rd-split-inner">
+            <div>
+              <SectionTitle title="The quality of the people matters.">
+                <p>A well-designed programme depends on the people delivering it. Our work with the Guide gives us a deeper understanding of practitioners and how they work, so recommendations are considered rather than whoever happens to be available.</p>
+              </SectionTitle>
+              <p><Link className="rd-button rd-button-secondary" href="/practitioners">Meet our practitioners</Link></p>
             </div>
-            <div className={styles.faqList}>
-              <details>
-                <summary>Do I need a finished programme?</summary>
-                <p>Not at all. Share what you know about your group, possible dates and plans. We can discuss the rest in the first conversation.</p>
-              </details>
-              <details>
-                <summary>Can Solas coordinate the programme?</summary>
-                <p>Yes. Coordination is optional. We can discuss practitioner briefs, schedule coordination and on-site direction as part of the work.</p>
-              </details>
-              <details>
-                <summary>What happens in the first conversation?</summary>
-                <p>We discuss your group, your plans and the support you need. Then we can agree the programme scope, practitioner selection and any coordination.</p>
-              </details>
-              <details>
-                <summary>Can practitioners legally work on my retreat?</summary>
-                <p>
-                  It depends on what each person will do and how they&apos;re engaged. Our{" "}
-                  <Link href="/working-in-bali" className="underline underline-offset-4">
-                    Working in Bali briefing
-                  </Link>{" "}
-                  sets out the questions to ask. It&apos;s general information, not legal advice.
-                </p>
-              </details>
-            </div>
-          </section>
-
-          <section id="contact" className={cn(styles.section, styles.contact)} aria-labelledby="contact-heading">
-            <div className={styles.contactCopy}>
-              <p className={styles.eyebrow}>Enquire about a programme</p>
-              <h2 id="contact-heading" className={styles.displayHeading}>Tell us about your retreat or group.</h2>
-              <p>Share your group size, possible dates and what you want to achieve. You don’t need a finished plan.</p>
-              <div className={styles.next}>
-                <p className={styles.eyebrow}>What happens next</p>
-                <p>We’ll contact you to arrange a conversation about your programme and how we can help.</p>
-              </div>
-              <div className={styles.quietActions}>
-                <a href={discoveryCall.href} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
-                  Book a discovery call <ArrowUpRight aria-hidden="true" />
-                </a>
-                <WhatsAppMessage className={styles.textLink}>
-                  Message us on WhatsApp <ArrowUpRight aria-hidden="true" />
-                </WhatsAppMessage>
-              </div>
-            </div>
-            <div className={styles.contactForm} id="programme-enquiry">
-              <ProgrammeEnquiryForm />
-            </div>
-          </section>
-        </main>
-
-        <footer className={styles.footer}>
-          <BrandWordmark caption="For retreats, venues and professional groups" className={styles.footerBrand} />
-          <nav aria-label="Legal" className={styles.footerLinks}>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Website terms</Link>
-          </nav>
-        </footer>
-      </div>
-    </>
+            {picture("P06")}
+          </div>
+        </section>
+        <section className="rd-frame rd-section">
+          <SectionTitle title="Experience informs our approach.">
+            <p>Jitesh-led workshop facilitation and practitioner sourcing for a YPO leadership retreat. Jitesh-led workshop facilitation for Green School parents and staff. The Solas Guide hosted the Human Library with Kartika Alexandra and Ibu Ida Resi Alit.</p>
+          </SectionTitle>
+          <p><Link className="rd-text-link" href="/selected-work">Explore selected work</Link></p>
+        </section>
+        <section id="contact" className="rd-frame rd-section">
+          <p><Link href="#contact">Tell us about your plans</Link></p>
+          <SectionTitle eyebrow="Enquire about a programme" title="Tell us about your retreat or group.">
+            <p>Share your group size, possible dates and what you want to achieve. You don’t need a finished plan.</p>
+          </SectionTitle>
+          <div id="programme-enquiry" style={{ marginTop: "1.5rem", maxWidth: "40rem" }}>
+            <ProgrammeEnquiryForm />
+          </div>
+        </section>
+        <Closing title="Ready when you are.">
+          <p>Whether you have a clear brief or are still exploring ideas, we would be happy to discuss what might work for your group.</p>
+        </Closing>
+      </main>
+    </RedesignShell>
   );
 }
