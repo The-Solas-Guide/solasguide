@@ -33,7 +33,6 @@ export const metadata: Metadata = {
 
 export default async function MembershipPage() {
   const images = await getSiteImageMap();
-  const hero = siteSlot("M01");
   return (
     <RedesignShell>
       <main id="main-content">
@@ -45,9 +44,8 @@ export default async function MembershipPage() {
           primary={{ href: "#membership-terms", label: "Explore membership" }}
         >
           <p>{membershipCommunityLead}</p>
-          <p>You see and approve your profile before you pay. Introductions are considered, not guaranteed.</p>
+          <p>You see and approve your profile before you pay.</p>
         </PageHero>
-        {hero ? null : null}
         <section className="rd-frame rd-section">
           <SectionTitle title="More than a listing." />
           <div className="rd-features" style={{ marginTop: "2rem" }}>
@@ -61,19 +59,29 @@ export default async function MembershipPage() {
         </section>
         <section className="rd-frame rd-section" id="membership-terms">
           <p className="rd-body">{membershipFeeLine}</p>
-          <p className="rd-display" style={{ fontSize: "1.75rem" }}>USD 350 a year, about USD 29 a month.</p>
-          <h2 className="rd-display" style={{ fontSize: "2rem" }}>Our promise</h2>
-          <ul>
-            {membershipPromises.map((promise) => <li key={promise}>{promise}</li>)}
-          </ul>
-          <p>{membershipPromiseClose}</p>
-          <p><Link className="rd-button rd-button-primary" href={applyHref}>Apply now</Link></p>
+          <div style={{ marginTop: "2.75rem" }}>
+            <p className="rd-display" style={{ margin: 0, fontSize: "1.75rem" }}>USD 350 a year, about USD 29 a month.</p>
+          </div>
+          <div style={{ marginTop: "2.75rem" }}>
+            <h2 className="rd-display" style={{ margin: 0, fontSize: "2rem" }}>Our promise</h2>
+            <ul style={{ marginTop: "1rem", paddingLeft: "1.1rem" }}>
+              {membershipPromises.map((promise) => <li key={promise} style={{ marginTop: "0.75rem" }}>{promise}</li>)}
+            </ul>
+            <p style={{ marginTop: "1.25rem" }}>{membershipPromiseClose}</p>
+            <p style={{ marginTop: "1.5rem" }}><Link className="rd-button rd-button-primary" href={applyHref}>Apply now</Link></p>
+          </div>
         </section>
-        <section className="rd-frame rd-section" style={{ background: "var(--foreground)", color: "var(--background)" }}>
-          <SectionTitle title="A space for practitioners to connect.">
-            <p>The Solas Table brings practitioners together over a meal. There is no regular table price on this page.</p>
-          </SectionTitle>
-          <SolasTableBooking />
+        <section className="rd-band">
+          <div className="rd-frame rd-section">
+            <SectionTitle title="A space for practitioners to connect.">
+              <p>The Solas Table brings practitioners together over a meal. There is no regular table price on this page.</p>
+            </SectionTitle>
+            <div style={{ marginTop: "1.5rem" }}>
+              <SolasTableBooking />
+            </div>
+          </div>
+        </section>
+        <section className="rd-frame rd-section">
           {siteSlot("M02") ? <SiteSlot slot={siteSlot("M02")!} image={images.M02} /> : null}
         </section>
         <section className="rd-frame rd-section" id="join">
@@ -89,10 +97,10 @@ export default async function MembershipPage() {
             ))}
           </div>
           <p>{learningOffer} <Link href="/working-in-bali">Working in Bali briefing</Link></p>
-          <p>
+          <div className="rd-actions">
             <a className="rd-button rd-button-secondary" href={bookCallHref} target="_blank" rel="noopener noreferrer">Book a call with Jitesh</a>
-            <WhatsAppMessage>WhatsApp</WhatsAppMessage>
-          </p>
+            <WhatsAppMessage className="rd-button rd-button-secondary">WhatsApp</WhatsAppMessage>
+          </div>
         </section>
       </main>
     </RedesignShell>

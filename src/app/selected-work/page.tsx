@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Closing, SectionTitle } from "@/components/redesign/blocks";
+import { Closing } from "@/components/redesign/blocks";
 import { RedesignShell } from "@/components/redesign/shell";
 import { selectedWorkPageNotes } from "@/lib/redesign-content";
 
@@ -31,6 +31,7 @@ const studies = [
     title: "Ubud Writers & Readers Festival",
     copy: "The Solas Guide hosted the Human Library, with members Kartika Alexandra and Ibu Ida Resi Alit.",
     logo: "/brand/proof/ubud-writers-festival-wordmark.png",
+    stack: true,
     note: selectedWorkPageNotes.ubud,
   },
 ] as const;
@@ -45,8 +46,9 @@ export default function SelectedWorkPage() {
         <div className="rd-features" style={{ marginTop: "2.5rem" }}>
           {studies.map((study) => (
             <article key={study.href}>
-              <Image src={study.logo} alt="" width={196} height={96} className="h-10 w-auto object-contain grayscale" />
-              <h2 className="rd-display">{study.title}</h2>
+              <span className={`rd-org-logo${"stack" in study && study.stack ? " rd-org-logo-stack" : ""}`}>
+                <Image src={study.logo} alt={study.title} width={240} height={120} />
+              </span>
               <p>{study.copy}</p>
               <p className="rd-note">{study.note}</p>
               <p><Link className="rd-text-link" href={study.href}>Read case study</Link></p>

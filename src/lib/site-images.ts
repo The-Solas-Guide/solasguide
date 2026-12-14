@@ -124,7 +124,7 @@ export async function saveSiteImage(slotId: string, file: File, focal: Focal) {
   if (!allowedTypes.has(file.type)) return { error: "Use a JPG, PNG, or WebP image." };
   if (file.size <= 0 || file.size > MAX_BYTES) return { error: "Images must be under 10MB." };
   const client = adminClient();
-  if (!client) return { error: "Image storage is not configured on this preview. Apply the site-images migration and set the Supabase service role for the preview." };
+  if (!client) return { error: "Image storage is not configured. The preview needs NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY, and the site-images bucket." };
   const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
   const manifest = await readManifest(client);
   const previous = manifest[slotId];

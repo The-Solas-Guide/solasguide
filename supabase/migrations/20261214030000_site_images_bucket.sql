@@ -12,6 +12,9 @@ set public = excluded.public,
     file_size_limit = excluded.file_size_limit,
     allowed_mime_types = excluded.allowed_mime_types;
 
+drop policy if exists site_images_public_read on storage.objects;
+drop policy if exists site_images_service_role_manage on storage.objects;
+
 create policy site_images_public_read
 on storage.objects
 for select

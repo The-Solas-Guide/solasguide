@@ -28,7 +28,7 @@ for (const width of [1440, 390]) {
     await expect(page).toHaveTitle(/Bespoke programmes/);
     expect(await page.title()).not.toMatch(/Bali/i);
     expect(await page.locator('meta[name="description"]').getAttribute("content")).not.toMatch(/Bali/i);
-    await expect(page.getByText("Jitesh-led workshop facilitation and practitioner sourcing for a YPO leadership retreat.")).toBeVisible();
+    await expect(page.getByText("Workshop facilitation and practitioner sourcing for a YPO leadership retreat, a workshop for Green School parents and staff, and the Human Library at the Ubud Writers & Readers Festival with members Kartika Alexandra and Ibu Ida Resi Alit.")).toBeVisible();
     await expect(page.getByText("December 2024")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "How a three-day programme unfolds" })).toHaveCount(0);
     await expect(page.getByText("Sample timetable")).toHaveCount(0);
@@ -38,8 +38,7 @@ for (const width of [1440, 390]) {
     await expect(page.getByRole("link", { name: "Begin your enquiry" })).toHaveCount(0);
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    await expect(page.getByRole("link", { name: "Tell us about your plans", exact: true })).toHaveAttribute("href", "#contact");
-    await page.getByRole("link", { name: "Tell us about your plans", exact: true }).click();
+    await page.locator("#contact").scrollIntoViewIfNeeded();
     await expect(page.getByRole("form", { name: "Programme enquiry" })).toBeInViewport();
     const programmeHtml = await page.content();
     expect(programmeHtml).not.toContain("447793050098");

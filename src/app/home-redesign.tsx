@@ -28,7 +28,7 @@ const work = [
     copy: "The Solas Guide hosted the Human Library, with members Kartika Alexandra and Ibu Ida Resi Alit.",
     href: "/selected-work/ubud-writers-festival",
     image: homepageImages.h08,
-    logo: { src: "/brand/proof/ubud-writers-festival-wordmark.png", alt: "Ubud Writers & Readers Festival" },
+    logo: { src: "/brand/proof/ubud-writers-festival-wordmark.png", alt: "Ubud Writers & Readers Festival", stack: true },
   },
 ] as const;
 
@@ -157,11 +157,15 @@ export async function HomeRedesign() {
             {work.map((item) => (
               <article key={item.title}>
                 {item.image.reference === "H06" ? (
-                  <Image src={item.logo.src} alt={item.logo.alt} width={253} height={96} className="h-10 w-auto object-contain grayscale" />
+                  <span className="rd-org-logo">
+                    <Image src={item.logo.src} alt={item.logo.alt} width={253} height={96} />
+                  </span>
                 ) : (
                   <>
                     {slot(item.image.reference, images)}
-                    <Image src={item.logo.src} alt={item.logo.alt} width={196} height={96} className="mt-4 h-8 w-auto object-contain grayscale" />
+                    <span className={`rd-org-logo rd-org-logo-mark${"stack" in item.logo && item.logo.stack ? " rd-org-logo-stack" : ""}`} style={{ marginTop: "1rem" }}>
+                      <Image src={item.logo.src} alt="" width={220} height={120} />
+                    </span>
                   </>
                 )}
                 <h3 className="rd-display">{item.title}</h3>

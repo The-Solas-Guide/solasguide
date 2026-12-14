@@ -3,14 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Closing } from "@/components/redesign/blocks";
 import { RedesignShell } from "@/components/redesign/shell";
-import { discussProgrammeHref } from "@/lib/redesign-content";
 
 const studies = {
   ypo: {
     title: "YPO leadership retreat",
     category: "Leadership and professional groups",
     summary: "Jitesh-led workshop facilitation and practitioner sourcing for a YPO leadership retreat.",
-    role: "Jitesh facilitated a workshop and sourced practitioners. This was his work with the group, not a membership benefit and not the whole retreat.",
+    role: "Jitesh facilitated a workshop and sourced practitioners for the retreat.",
     photo: "No YPO photographs will be published.",
   },
   "green-school": {
@@ -72,7 +71,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </section>
         ))}
         <p style={{ marginTop: "2rem" }}><Link className="rd-text-link" href="/selected-work">All selected work</Link></p>
-        <p><Link className="rd-button rd-button-primary" href={discussProgrammeHref}>Discuss your programme</Link></p>
       </main>
       <Closing title="Planning something for your group?">
         <p>We would be happy to explore how we can help.</p>

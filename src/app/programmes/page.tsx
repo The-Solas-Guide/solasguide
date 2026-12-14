@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProgrammeEnquiryForm } from "@/components/enquiry/programme-enquiry-form";
-import { Closing, PageHero, SectionTitle } from "@/components/redesign/blocks";
+import { PageHero, SectionTitle } from "@/components/redesign/blocks";
 import { RedesignShell } from "@/components/redesign/shell";
 import { SiteSlot } from "@/components/redesign/site-slot";
 import { getSiteImageMap, siteSlot } from "@/lib/site-images";
@@ -93,12 +93,11 @@ export default async function ProgrammesPage() {
         </section>
         <section className="rd-frame rd-section">
           <SectionTitle title="Experience informs our approach.">
-            <p>Jitesh-led workshop facilitation and practitioner sourcing for a YPO leadership retreat. Jitesh-led workshop facilitation for Green School parents and staff. The Solas Guide hosted the Human Library with Kartika Alexandra and Ibu Ida Resi Alit.</p>
+            <p>Workshop facilitation and practitioner sourcing for a YPO leadership retreat, a workshop for Green School parents and staff, and the Human Library at the Ubud Writers &amp; Readers Festival with members Kartika Alexandra and Ibu Ida Resi Alit.</p>
           </SectionTitle>
           <p><Link className="rd-text-link" href="/selected-work">Explore selected work</Link></p>
         </section>
         <section id="contact" className="rd-frame rd-section">
-          <p><Link href="#contact">Tell us about your plans</Link></p>
           <SectionTitle eyebrow="Enquire about a programme" title="Tell us about your retreat or group.">
             <p>Share your group size, possible dates and what you want to achieve. You don’t need a finished plan.</p>
           </SectionTitle>
@@ -106,9 +105,6 @@ export default async function ProgrammesPage() {
             <ProgrammeEnquiryForm />
           </div>
         </section>
-        <Closing title="Ready when you are.">
-          <p>Whether you have a clear brief or are still exploring ideas, we would be happy to discuss what might work for your group.</p>
-        </Closing>
       </main>
     </RedesignShell>
   );
