@@ -89,13 +89,13 @@ export const homepageImages = {
   },
   h06: {
     reference: "H06",
-    subject: "The YPO leadership retreat: participants in discussion, a facilitated session, or an approved group photograph.",
-    composition: "The actual engagement, not a generic meeting.",
-    mood: "Professional and personal.",
+    subject: "No photograph of the YPO retreat. Photographs of that group cannot be shared.",
+    composition: "If an image is used later, only a setting or a detail, with no faces and nothing that identifies a participant.",
+    mood: "Neutral and unobtrusive.",
     orientation: "Landscape",
     aspect: "4:3",
-    crop: "Use an approved frame only.",
-    authentic: "Authentic photograph required. No photo is available for this preview.",
+    crop: "No faces. No name badges, lanyards, or other identifying details.",
+    authentic: "This card uses no photo.",
   },
   h07: {
     reference: "H07",

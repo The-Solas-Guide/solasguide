@@ -10,26 +10,30 @@ import { getPublishedPractitioners, portraitObjectPosition, type Practitioner } 
 const work = [
   {
     title: "YPO",
-    copy: "Jitesh led workshop facilitation and practitioner sourcing for a YPO leadership retreat. This was founder-led work, not a membership placement.",
+    copy: "Jitesh-led workshop facilitation and practitioner sourcing for a YPO leadership retreat.",
     href: "/selected-work#ypo",
     image: homepageImages.h06,
-    placeholder: "[PLACEHOLDER: case study not yet written]",
   },
   {
     title: "Green School",
-    copy: "Jitesh led workshop facilitation for Green School parents and staff.",
+    copy: "Jitesh-led workshop facilitation for Green School parents and staff.",
     href: "/selected-work#green-school",
     image: homepageImages.h07,
-    placeholder: "[PLACEHOLDER: case study not yet written]",
   },
   {
     title: "Ubud Writers & Readers Festival",
     copy: "The Solas Guide hosted the Human Library, with members Kartika Alexandra and Ibu Ida Resi Alit.",
     href: "/selected-work#ubud-writers-festival",
     image: homepageImages.h08,
-    placeholder: "[PLACEHOLDER: case study not yet written. No photograph is available yet.]",
   },
 ] as const;
+
+/** Kept for the selected-work page. Not shown on the homepage. */
+export const selectedWorkPageNotes = {
+  ypo: "[PLACEHOLDER: case study not yet written]",
+  greenSchool: "[PLACEHOLDER: case study not yet written]",
+  ubud: "[PLACEHOLDER: case study not yet written. No photograph is available yet.]",
+} as const;
 
 export async function HomeRedesign() {
   const result = await getPublishedPractitioners();
@@ -75,7 +79,7 @@ export async function HomeRedesign() {
         </section>
 
         <section className="rd-frame rd-proof" aria-label="Selected work and collaborations">
-          <h2 className="rd-display" style={{ margin: 0, fontSize: "1.35rem" }}>
+          <h2>
             Selected work and collaborations
           </h2>
           <ul>
@@ -86,7 +90,7 @@ export async function HomeRedesign() {
                 alt="Green School"
                 width={196}
                 height={96}
-                style={{ height: "2rem", width: "auto" }}
+                style={{ height: "1.25rem", width: "auto" }}
               />
             </li>
             <li className="rd-wordmark">Ubud Writers & Readers Festival</li>
@@ -171,7 +175,6 @@ export async function HomeRedesign() {
                 <ImagePlaceholder image={item.image} />
                 <h3 className="rd-display">{item.title}</h3>
                 <p>{item.copy}</p>
-                <p className="rd-note">{item.placeholder}</p>
                 <p style={{ marginTop: "1rem" }}>
                   <Link className="rd-text-link" href={item.href}>Read about our work</Link>
                 </p>
@@ -249,17 +252,18 @@ function Featured({
           {featured.map((practitioner) => (
             <article key={practitioner.slug}>
               <Link href={`/practitioners/${practitioner.slug}`} style={{ display: "block" }}>
-                <div style={{ position: "relative", aspectRatio: "4 / 5", background: "var(--muted)", overflow: "hidden" }}>
+                <div className="relative aspect-[4/5] overflow-hidden bg-muted">
                   {practitioner.image ? (
                     <Image
                       src={practitioner.image}
                       alt={practitioner.imageAlt ?? ""}
                       fill
-                      sizes="(max-width: 900px) 100vw, 30vw"
+                      priority
+                      className="object-cover"
                       style={{
-                        objectFit: "cover",
                         objectPosition: portraitObjectPosition(practitioner.imageFocalX, practitioner.imageFocalY),
                       }}
+                      sizes="(max-width: 767px) 100vw, 25vw"
                     />
                   ) : (
                     <p className="rd-note">[PLACEHOLDER: existing portrait not available]</p>

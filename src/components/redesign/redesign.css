@@ -289,25 +289,45 @@
 }
 
 .rd-proof {
-  display: grid;
-  gap: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
   border-block: 1px solid var(--border);
-  padding-block: 1.5rem;
+  padding-block: 0.85rem;
+}
+
+.rd-proof h2 {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--rd-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
 }
 
 .rd-proof ul {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 1.25rem 2rem;
+  gap: 0.85rem 1.15rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+@media (max-width: 359px) {
+  .rd-proof ul {
+    flex-wrap: wrap;
+  }
+}
+
 .rd-wordmark {
-  font-family: var(--rd-display);
-  font-size: 1.05rem;
+  color: var(--muted-foreground);
+  font-family: var(--rd-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
   line-height: 1.3;
 }
 
