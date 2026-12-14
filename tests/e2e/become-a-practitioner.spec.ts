@@ -2,7 +2,10 @@ import { expect, test } from "@playwright/test";
 import {
   SOLAS_LETTER_SIGNUP_FORM_URL,
   SOLAS_TABLE_BOOKING_FORM_URL,
+  isNextTableUpcoming,
   membershipCommunityLead,
+  nextTableComingSoonDetail,
+  nextTableComingSoonTitle,
 } from "../../src/lib/membership-content";
 
 test("explains practitioner membership", async ({ page }) => {
@@ -39,11 +42,17 @@ test("explains practitioner membership", async ({ page }) => {
   await expect(page.getByText("Members join every Solas Table free.")).toHaveCount(0);
   await expect(page.getByText("Venue to be confirmed")).toHaveCount(0);
   await expect(page.getByText("22 seats")).toHaveCount(0);
-  await expect(page.getByText("Sari Hati School Warung, Sayan, Ubud").first()).toBeVisible();
-  await expect(page.getByText("Thursday 10 December 2026").first()).toBeVisible();
-  await expect(page.getByText("IDR 350k, including a welcome drink and dinner.").first()).toBeVisible();
-  await expect(page.getByText("All proceeds go to Sari Hati School for children with special needs.").first()).toBeVisible();
-  await expect(page.getByRole("link", { name: "Book your place" }).first()).toHaveAttribute("href", SOLAS_TABLE_BOOKING_FORM_URL);
+  if (isNextTableUpcoming()) {
+    await expect(page.getByText("Sari Hati School Warung, Sayan, Ubud").first()).toBeVisible();
+    await expect(page.getByText("Thursday 10 December 2026").first()).toBeVisible();
+    await expect(page.getByText("IDR 350k, including a welcome drink and dinner.").first()).toBeVisible();
+    await expect(page.getByText("All proceeds go to Sari Hati School for children with special needs.").first()).toBeVisible();
+  } else {
+    await expect(page.getByRole("heading", { name: nextTableComingSoonTitle })).toBeVisible();
+    await expect(page.getByText(nextTableComingSoonDetail)).toBeVisible();
+    await expect(page.getByText("Sari Hati School Warung, Sayan, Ubud")).toHaveCount(0);
+    await expect(page.getByText("IDR 350k, including a welcome drink and dinner.")).toHaveCount(0);
+  }
   await expect(page.getByRole("heading", { name: "The Solas Guide Letter" })).toBeVisible();
   await expect(page.getByText("Our newsletter", { exact: true })).toBeVisible();
   await expect(page.getByText("Edition 01 (September 2026), Edition 02 (October 2026) and Edition 03 (November 2026) have already gone out to members and non-members.")).toBeVisible();
@@ -97,16 +106,22 @@ test("explains practitioner membership", async ({ page }) => {
   expect(membershipHtml).not.toContain("wa.me");
   await expect(page.locator('a[href="https://tally.so/r/bZqJ5o"]')).toHaveCount(0);
   const book = page.getByRole("link", { name: "Book your place", exact: true });
-  await expect(book).toHaveCount(2);
-  for (const link of await book.all()) {
-    await expect(link).toHaveAttribute("href", SOLAS_TABLE_BOOKING_FORM_URL);
-    await expect(link).toHaveAttribute("target", "_blank");
-    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  const tableButton = page.getByRole("link", { name: "Book your place at the Table", exact: true });
+  if (isNextTableUpcoming()) {
+    await expect(book).toHaveCount(2);
+    for (const link of await book.all()) {
+      await expect(link).toHaveAttribute("href", SOLAS_TABLE_BOOKING_FORM_URL);
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+    await expect(tableButton).toHaveAttribute("href", SOLAS_TABLE_BOOKING_FORM_URL);
+  } else {
+    await expect(book).toHaveCount(0);
+    await expect(tableButton).toHaveCount(0);
   }
-  await expect(page.getByRole("link", { name: "Book your place at the Table", exact: true })).toHaveAttribute("href", SOLAS_TABLE_BOOKING_FORM_URL);
   await expect(page.getByText("The booking form is being set up.")).toHaveCount(0);
   const letter = page.getByRole("link", { name: "Subscribe to the newsletter", exact: true });
-  await expect(letter).toHaveCount(2);
+  await expect(letter).toHaveCount(isNextTableUpcoming() ? 2 : 4);
   for (const link of await letter.all()) {
     await expect(link).toHaveAttribute("href", SOLAS_LETTER_SIGNUP_FORM_URL);
     await expect(link).toHaveAttribute("target", "_blank");
