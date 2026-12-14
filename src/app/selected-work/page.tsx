@@ -15,14 +15,14 @@ const studies = [
   {
     href: "/selected-work/ypo",
     title: "YPO",
-    copy: "Jitesh-led workshop facilitation and practitioner sourcing for a YPO leadership retreat.",
+    copy: "Workshop facilitation and practitioner sourcing for a YPO leadership retreat.",
     logo: "/brand/proof/ypo.png",
     note: selectedWorkPageNotes.ypo,
   },
   {
     href: "/selected-work/green-school",
     title: "Green School",
-    copy: "Jitesh-led workshop facilitation for Green School parents and staff.",
+    copy: "Workshop facilitation for Green School parents and staff.",
     logo: "/brand/proof/green-school.png",
     note: selectedWorkPageNotes.greenSchool,
   },

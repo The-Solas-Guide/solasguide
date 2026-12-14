@@ -71,7 +71,7 @@ export default async function LeadershipPage() {
         </section>
         <section className="rd-frame rd-section">
           <SectionTitle eyebrow="Selected work" title="Working with professional groups.">
-            <p>Jitesh-led workshop facilitation and practitioner sourcing for a YPO leadership retreat. [PLACEHOLDER: the brief, the group and any approved participant comment are not yet written. No YPO photographs will be used.]</p>
+            <p>Workshop facilitation and practitioner sourcing for a YPO leadership retreat. [PLACEHOLDER: the brief, the group and any approved participant comment are not yet written. No YPO photographs will be used.]</p>
           </SectionTitle>
           <p><Link className="rd-text-link" href="/selected-work/ypo">Read the case study</Link></p>
         </section>

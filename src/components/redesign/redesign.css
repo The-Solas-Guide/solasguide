@@ -6,12 +6,36 @@
 }
 
 .solas-redesign {
+  --brand-ivory: #f9f8f7;
+  --brand-oat: #e0d0c9;
+  --brand-dusk: #d1b9b3;
+  --brand-fern: #99997b;
+  --brand-olive: #716d64;
+  --brand-pebble: #444444;
+  --background: var(--brand-ivory);
+  --foreground: var(--brand-pebble);
+  --card: var(--brand-ivory);
+  --card-foreground: var(--brand-pebble);
+  --popover: var(--brand-ivory);
+  --popover-foreground: var(--brand-pebble);
+  --primary: var(--brand-pebble);
+  --primary-foreground: var(--brand-ivory);
+  --secondary: var(--brand-oat);
+  --secondary-foreground: var(--brand-pebble);
+  --muted: var(--brand-oat);
+  --muted-foreground: var(--brand-olive);
+  --accent: var(--brand-olive);
+  --accent-foreground: var(--brand-ivory);
+  --border: var(--brand-dusk);
+  --input: var(--brand-olive);
+  --ring: var(--brand-pebble);
+  --destructive: var(--brand-pebble);
   --rd-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --rd-sans: var(--font-admin), system-ui, sans-serif;
   --rd-measure: 38rem;
   --rd-space: clamp(2.5rem, 6vw, 6.5rem);
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--brand-ivory);
+  color: var(--brand-pebble);
   font-family: var(--rd-sans);
   font-size: 1rem;
   line-height: 1.6;
@@ -44,8 +68,15 @@
 }
 
 .solas-redesign :focus-visible {
-  outline: 2px solid var(--ring);
+  outline: 2px solid var(--brand-pebble);
   outline-offset: 3px;
+}
+
+.rd-on-dark :focus-visible,
+.rd-band :focus-visible,
+.rd-split :focus-visible,
+.rd-footer :focus-visible {
+  outline-color: var(--brand-ivory);
 }
 
 .rd-frame {
@@ -73,7 +104,7 @@
 }
 
 .rd-eyebrow {
-  color: var(--accent);
+  color: var(--brand-olive);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -119,8 +150,9 @@
 }
 
 .rd-button-primary:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--brand-olive);
+  border-color: var(--brand-olive);
+  color: var(--brand-ivory);
 }
 
 .rd-button-secondary {
@@ -134,9 +166,15 @@
 }
 
 .rd-button-on-dark {
-  border: 1px solid var(--primary-foreground);
-  background: var(--primary-foreground);
-  color: var(--primary);
+  border: 1px solid var(--brand-ivory);
+  background: var(--brand-ivory);
+  color: var(--brand-pebble);
+}
+
+.rd-button-on-dark:hover {
+  border-color: var(--brand-oat);
+  background: var(--brand-oat);
+  color: var(--brand-pebble);
 }
 
 .rd-header {
@@ -413,18 +451,20 @@
 .rd-split {
   display: grid;
   gap: 1.75rem;
-  background: var(--accent);
-  color: var(--accent-foreground);
+  background: var(--brand-olive);
+  color: var(--brand-ivory);
 }
 
 .rd-split .rd-eyebrow,
-.rd-on-dark .rd-eyebrow {
-  color: var(--accent-foreground);
+.rd-on-dark .rd-eyebrow,
+.rd-band .rd-eyebrow {
+  color: var(--brand-ivory);
 }
 
 .rd-split .rd-body,
-.rd-on-dark .rd-body {
-  color: var(--accent-foreground);
+.rd-on-dark .rd-body,
+.rd-band .rd-body {
+  color: var(--brand-ivory);
 }
 
 .rd-split-inner {
@@ -441,24 +481,27 @@
 }
 
 .rd-on-dark {
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: var(--brand-pebble);
+  color: var(--brand-ivory);
   text-align: center;
 }
 
 .rd-band {
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: var(--brand-pebble);
+  color: var(--brand-ivory);
   text-align: left;
-}
-
-.rd-band .rd-eyebrow,
-.rd-band .rd-body {
-  color: var(--accent-foreground);
 }
 
 .rd-band .rd-body {
   margin-inline: 0;
+}
+
+.rd-label-on-dark {
+  color: var(--brand-dusk);
+}
+
+.rd-copy-on-dark {
+  color: var(--brand-ivory);
 }
 
 .rd-on-dark .rd-body {
@@ -500,9 +543,9 @@
 }
 
 .rd-footer {
-  border-top: 1px solid var(--border);
-  background: var(--foreground);
-  color: var(--background);
+  border-top: 1px solid var(--brand-dusk);
+  background: var(--brand-pebble);
+  color: var(--brand-ivory);
   padding-block: 2.5rem 1.5rem;
 }
 
@@ -523,6 +566,7 @@
 
 .rd-footer h2 {
   margin: 0 0 0.75rem;
+  color: var(--brand-dusk);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -550,7 +594,64 @@
 
 .rd-footer-meta {
   margin-top: 2rem;
-  border-top: 1px solid color-mix(in srgb, var(--background) 25%, transparent);
+  border-top: 1px solid var(--brand-fern);
   padding-top: 1rem;
   font-size: 0.875rem;
+}
+
+.rd-logo-on-dark {
+  display: block;
+  width: 8.25rem;
+  height: calc(8.25rem * 606 / 1600);
+  background: var(--brand-ivory);
+  -webkit-mask: url("/brand/solas-logo-4-pebble.png") left center / contain no-repeat;
+  mask: url("/brand/solas-logo-4-pebble.png") left center / contain no-repeat;
+}
+
+@media (min-width: 768px) {
+  .rd-logo-on-dark {
+    width: 9.75rem;
+    height: calc(9.75rem * 606 / 1600);
+  }
+}
+
+.solas-redesign .bg-muted\/60 {
+  background-color: var(--brand-oat);
+}
+
+.solas-redesign .bg-muted\/60 .text-muted-foreground {
+  color: var(--brand-pebble);
+}
+
+.solas-redesign .bg-primary:hover {
+  background-color: var(--brand-olive);
+  border-color: var(--brand-olive);
+  color: var(--brand-ivory);
+}
+
+.solas-redesign .text-destructive {
+  color: var(--brand-pebble);
+}
+
+.solas-redesign .border-destructive\/40 {
+  border-color: var(--brand-pebble);
+}
+
+.solas-redesign .bg-destructive\/5 {
+  background-color: var(--brand-oat);
+}
+
+.solas-redesign :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+  border-color: var(--brand-olive);
+  background-color: var(--brand-ivory);
+  color: var(--brand-pebble);
+}
+
+.solas-redesign :is(input, textarea, select)::placeholder {
+  color: var(--brand-olive);
+  opacity: 1;
+}
+
+.solas-redesign input[type="checkbox"] {
+  accent-color: var(--brand-pebble);
 }

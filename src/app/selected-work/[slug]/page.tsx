@@ -8,22 +8,22 @@ const studies = {
   ypo: {
     title: "YPO leadership retreat",
     category: "Leadership and professional groups",
-    summary: "Jitesh-led workshop facilitation and practitioner sourcing for a YPO leadership retreat.",
-    role: "Jitesh facilitated a workshop and sourced practitioners for the retreat.",
+    summary: "Workshop facilitation and practitioner sourcing for a YPO leadership retreat.",
+    role: "We facilitated a workshop and sourced practitioners for the retreat.",
     photo: "No YPO photographs will be published.",
   },
   "green-school": {
     title: "Green School workshop",
     category: "Workshop facilitation",
-    summary: "Jitesh-led workshop facilitation for Green School parents and staff.",
-    role: "Jitesh facilitated a workshop for parents and staff.",
+    summary: "Workshop facilitation for Green School parents and staff.",
+    role: "We facilitated a workshop for parents and staff.",
     photo: "[PLACEHOLDER: an approved photograph of the workshop or venue is not on file.]",
   },
   "ubud-writers-festival": {
     title: "Human Library",
     category: "Ubud Writers & Readers Festival",
     summary: "The Solas Guide hosted the Human Library, with members Kartika Alexandra and Ibu Ida Resi Alit.",
-    role: "The Guide hosted the Human Library. Kartika Alexandra and Ibu Ida Resi Alit took part as members.",
+    role: "We hosted the Human Library. Kartika Alexandra and Ibu Ida Resi Alit took part as members.",
     photo: "[PLACEHOLDER: no photograph of the Human Library is available yet.]",
   },
 } as const;

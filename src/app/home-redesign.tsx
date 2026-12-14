@@ -11,14 +11,14 @@ import { getPublishedPractitioners, portraitObjectPosition, type Practitioner } 
 const work = [
   {
     title: "YPO",
-    copy: "Jitesh-led workshop facilitation and practitioner sourcing for a YPO leadership retreat.",
+    copy: "Workshop facilitation and practitioner sourcing for a YPO leadership retreat.",
     href: "/selected-work/ypo",
     image: homepageImages.h06,
     logo: { src: "/brand/proof/ypo.png", alt: "YPO" },
   },
   {
     title: "Green School",
-    copy: "Jitesh-led workshop facilitation for Green School parents and staff.",
+    copy: "Workshop facilitation for Green School parents and staff.",
     href: "/selected-work/green-school",
     image: homepageImages.h07,
     logo: { src: "/brand/proof/green-school.png", alt: "Green School" },

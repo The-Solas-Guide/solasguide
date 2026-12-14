@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { WhatsAppMessage } from "@/components/contact/whatsapp-message";
 import { discussProgrammeHref, programmeLinks, redesignContact, redesignInstagramHref } from "@/lib/redesign-content";
@@ -8,13 +7,7 @@ export function RedesignFooter() {
     <footer className="rd-footer">
       <div className="rd-frame rd-footer-grid">
         <div>
-          <Image
-            src="/brand/solas-logo-4-pebble.png"
-            alt="The Solas Guide"
-            width={1600}
-            height={606}
-            className="rd-logo brightness-0 invert"
-          />
+          <span className="rd-logo-on-dark" role="img" aria-label="The Solas Guide" />
           <p className="rd-body" style={{ marginTop: "1rem", color: "inherit" }}>
             An independent guide to trusted practitioners and thoughtfully designed programmes.
           </p>

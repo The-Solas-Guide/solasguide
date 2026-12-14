@@ -1,25 +1,58 @@
-# Redesign preview: design system (homepage)
+# Redesign preview: design system
 
-Phase 1 covers the homepage and the shell around it. Practitioner profiles and the directory keep the existing Fraunces and Inter styles.
-
-Official brand guidelines were not found in the repository. Colours below are the existing Aman tokens in `src/app/globals.css`. No new colours were added.
+The redesigned pages use the official Solas palette. Typography stays Newsreader for headlines and Manrope for text, navigation and buttons. The brand guidelines’ type section is not applied. Practitioner profiles and `/practitioners` keep the Aman theme in `src/app/globals.css`.
 
 ## Colour
 
-| Role | Token | Value |
-| --- | --- | --- |
-| Background | `--background` | `#f7f4ee` |
-| Surface | `--card` | `#fcfaf6` |
-| Ink | `--foreground` / `--primary` | `#1c1a17` |
-| Inverse text | `--primary-foreground` | `#f7f4ee` |
-| Secondary surface | `--secondary` | `#ede8de` |
-| Placeholder ground | `--muted` | `#efeae1` |
-| Accent | `--accent` | `#2e4238` |
-| Accent text | `--accent-foreground` | `#f5f2ea` |
-| Border | `--border` | `#ddd6c8` |
-| Focus | `--ring` | `#2e4238` |
+Source of truth: The Solas Guide Brand Identity. Only these six colours are used on redesigned pages. Pure white is not used.
 
-Muted ink `#6e675c` is not used for redesigned body text. It sits too close to the contrast limit on the cream background.
+| Name | Token | Hex |
+| --- | --- | --- |
+| Ivory | `--brand-ivory` | `#F9F8F7` |
+| Oat | `--brand-oat` | `#E0D0C9` |
+| Dusk | `--brand-dusk` | `#D1B9B3` |
+| Fern | `--brand-fern` | `#99997B` |
+| Olive | `--brand-olive` | `#716D64` |
+| Pebble | `--brand-pebble` | `#444444` |
+
+Tokens are set on `.solas-redesign` only.
+
+| Role | Mapping |
+| --- | --- |
+| Page background | Ivory |
+| Alternate surface, placeholders, notes, the programme enquiry panel | Oat |
+| Headings and body | Pebble |
+| Muted text and eyebrows on Ivory | Olive |
+| Muted text on Oat | Pebble. Olive on Oat is below AA for small text |
+| Primary button | Pebble ground, Ivory text. Hover: Olive ground, Ivory text |
+| Secondary button | Pebble outline. Hover ground: Oat |
+| Our approach band | Olive ground, Ivory text |
+| Closing band, table band and footer | Pebble ground, Ivory text |
+| Small labels on Pebble | Dusk |
+| Borders and dividers on Ivory | Dusk |
+| Form field borders | Olive, so the control meets non-text contrast |
+| Focus ring on light | Pebble. On Olive or Pebble bands: Ivory |
+| Footer rule | Fern. Fern is not used for text |
+| Logo | Pebble on Ivory. Ivory on Pebble |
+
+Fern fails AA for text on Ivory, Oat, Dusk and Olive. On Pebble it only passes for large text, so it is limited to the footer rule.
+
+### Contrast
+
+| Pair | Ratio | Use |
+| --- | --- | --- |
+| Pebble on Ivory | 9.18:1 | Body, headings, primary button text |
+| Pebble on Oat | 6.51:1 | Text on placeholders, notes and the enquiry panel |
+| Pebble on Dusk | 5.24:1 | Text if a Dusk ground is used |
+| Olive on Ivory | 4.86:1 | Eyebrows and muted text. Passes AA for small text |
+| Ivory on Olive | 4.86:1 | Approach band and primary-button hover |
+| Ivory on Pebble | 9.18:1 | Closing band, footer, table band |
+| Dusk on Pebble | 5.24:1 | Footer and table labels |
+| Oat on Pebble | 6.51:1 | Available for labels. Dusk is the one in use |
+| Olive on Oat | 3.45:1 | Fails AA for small text. Not used |
+| Fern on Ivory | 2.75:1 | Fails AA. Not used for text |
+| Fern on Pebble | 3.34:1 | Large text or a non-text rule only |
+| Dusk on Ivory | 1.75:1 | Hairline dividers, not text |
 
 ## Type
 
@@ -53,7 +86,7 @@ Body line height is 1.6. Headlines use weight 500. Two families only.
 
 ## Buttons
 
-Primary: ink background, cream text. Secondary: ink outline on cream. On the green and ink sections, the button is cream with ink text. Sentence case. No extra shadow.
+Primary: Pebble ground, Ivory text. Hover moves the ground to Olive and keeps Ivory text. Secondary: Pebble outline on Ivory, with an Oat ground on hover. On Olive and Pebble sections the button is Ivory with Pebble text, and the hover ground is Oat. Sentence case. No extra shadow.
 
 ## Images
 

@@ -18,8 +18,8 @@ Copy follows the master brief, with these decisions:
 
 - The illustrative programme is three themes, not a timed schedule.
 - No organiser price ranges. Enquiry has an optional free-text budget note.
-- YPO: Jitesh-led workshop facilitation and practitioner sourcing. No photographs. No rating. No date.
-- Green School: Jitesh-led workshop facilitation for parents and staff.
+- YPO: workshop facilitation and practitioner sourcing. No photographs. No rating. No date. The public pages do not name Jitesh on this work.
+- Green School: workshop facilitation for parents and staff. Never couples. The public pages do not name Jitesh on this work.
 - Ubud Writers & Readers Festival: the Guide hosted the Human Library with Kartika Alexandra and Ibu Ida Resi Alit.
 
 ## Membership
