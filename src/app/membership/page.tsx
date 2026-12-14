@@ -90,7 +90,7 @@ export default async function MembershipPage() {
           </div>
           <p>{learningOffer} <Link href="/working-in-bali">Working in Bali briefing</Link></p>
           <p>
-            <a href={bookCallHref} target="_blank" rel="noopener noreferrer">Book a call with Jitesh</a>
+            <a className="rd-button rd-button-secondary" href={bookCallHref} target="_blank" rel="noopener noreferrer">Book a call with Jitesh</a>
             <WhatsAppMessage>WhatsApp</WhatsAppMessage>
           </p>
         </section>
