@@ -1,81 +1,101 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero, SectionTitle } from "@/components/redesign/blocks";
+import { PageHero } from "@/components/redesign/blocks";
 import { RedesignShell } from "@/components/redesign/shell";
 import { SiteSlot } from "@/components/redesign/site-slot";
 import { getSiteImageMap, siteSlot } from "@/lib/site-images";
 
-export const metadata: Metadata = {
-  title: "About The Solas Guide",
-  description: "Why The Solas Guide exists, and how independent review works.",
-  alternates: { canonical: "/about" },
-};
+const title = "About The Solas Guide | Independent Editorial Standards";
+const description =
+  "Why The Solas Guide exists, how we review practitioners, and the professional background of founder Jitesh Patel.";
 
 export const dynamic = "force-dynamic";
 
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: "/about" },
+  openGraph: { title, description, url: "/about" },
+};
+
 const standards = [
   ["Considered selection", "We consider practitioners individually, taking into account their professional experience, training and approach."],
-  ["Professional verification", "We review relevant claims and credentials and seek supporting evidence where appropriate. This is not a guarantee of individual outcomes."],
-  ["Editorial independence", "The Solas Guide retains responsibility for what it publishes. Membership fees do not purchase favourable coverage or guarantee publication."],
-  ["Appropriate introductions", "When considering practitioners for programmes, we take into account the group, the practitioner’s experience and the suitability of their approach. Introductions are considered, not guaranteed."],
-  ["Transparency", "The review is meant to give useful information and greater confidence. It is not a substitute for appropriate professional advice."],
+  ["Professional verification", "We review relevant claims and credentials and seek supporting evidence where appropriate."],
+  ["Editorial independence", "The Solas Guide retains responsibility for the editorial content it publishes. Membership fees do not purchase favourable coverage or guarantee publication."],
+  ["Appropriate introductions", "When considering practitioners for programmes, we take into account the group's needs and the suitability of the practitioner's experience and approach."],
+] as const;
+
+const credentials = [
+  "Over 20 years of business and organisational change experience.",
+  "Certified Gottman Seven Principles Leader.",
+  "Selected previous professional experience: Chanel, Freshfields Bruckhaus Deringer, Norton Rose Fulbright and NHS England.",
 ] as const;
 
 export default async function AboutPage() {
   const images = await getSiteImageMap();
-  const picture = (id: string) => {
-    const slot = siteSlot(id);
-    return slot ? <SiteSlot slot={slot} image={images[id]} /> : null;
-  };
+  const portrait = siteSlot("10");
   return (
     <RedesignShell>
       <main id="main-content">
-        <PageHero eyebrow="About The Solas Guide" title="Wellness has grown. Trust needs to keep pace." imageId="A01" images={images} primary={{ href: "/practitioners", label: "Explore the Guide" }}>
-          <p>The Solas Guide was created to recognise people doing good work and make their expertise easier to discover.</p>
-          <p>We believe the quality of the person delivering an experience matters as much as the experience itself.</p>
+        <PageHero
+          eyebrow="About The Solas Guide"
+          title={<>Wellness has grown.<br />Trust needs to keep pace.</>}
+          imageId="03"
+          images={images}
+          primary={null}
+        >
+          <p>Finding a practitioner has become increasingly easy. Understanding their experience, training and suitability can be much more difficult.</p>
+          <p>The Solas Guide was created to make it easier to find people doing good work.</p>
+          <p>We take the time to understand practitioners, review their professional experience and verify relevant credentials.</p>
+          <p>The knowledge and relationships we develop also inform the programmes we create for organisations and groups.</p>
         </PageHero>
-        <section className="rd-frame rd-section">
-          <SectionTitle title="Knowing who to trust.">
-            <p>Finding a practitioner has become increasingly easy. Understanding their experience, training and suitability can be much more difficult. We take the time to get to know practitioners and review the professional information they share. That knowledge also informs the programmes we create.</p>
-          </SectionTitle>
-        </section>
-        <section id="standards" className="rd-frame rd-section">
-          <SectionTitle title="Our approach to independent review." />
+
+        <section id="editorial-standards" className="rd-frame rd-section">
+          <span id="standards" />
+          <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Our approach to independent review.</h2>
           <div className="rd-features" style={{ marginTop: "2rem" }}>
-            {standards.map(([title, copy]) => (
-              <article key={title}><h3 className="rd-display">{title}</h3><p>{copy}</p></article>
+            {standards.map(([heading, copy]) => (
+              <article key={heading}>
+                <h3 className="rd-display">{heading}</h3>
+                <p>{copy}</p>
+              </article>
             ))}
           </div>
+          <p className="rd-body" style={{ marginTop: "1.5rem" }}>
+            Our editorial review provides useful information and greater confidence. It does not guarantee individual outcomes or replace appropriate professional advice.
+          </p>
         </section>
+
         <section className="rd-frame rd-section">
           <div className="rd-split-inner">
+            {portrait ? <SiteSlot slot={portrait} image={images["10"]} /> : null}
             <div>
               <p className="rd-eyebrow">The founder</p>
               <h2 className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Jitesh Patel</h2>
-              <div className="rd-body">
-                <p>Originally from London and now based in Bali, Jitesh founded The Solas Guide to bring together people whose work he believes deserves to be better understood.</p>
-                <p>His professional experience spans organisational change, facilitation and the development of experiences that bring people together. He works directly with practitioners, organisers and professional groups.</p>
-                <p>[PLACEHOLDER: expand only from Jitesh’s approved biography. No qualifications have been added here.]</p>
-              </div>
+              <p>Founder, The Solas Guide</p>
+              <p>Originally from London and now based in Bali, Jitesh brings over 20 years of experience in business and organisational change, having worked with organisations including Chanel, Freshfields Bruckhaus Deringer, Norton Rose Fulbright and NHS England.</p>
+              <p>His work has centred on the people side of change, helping individuals, teams and organisations navigate new ways of working.</p>
+              <p>A certified Gottman Seven Principles Leader, Jitesh also designs and facilitates programmes focused on relationships, connection and personal development. His experience includes working with YPO, Green School Bali and the Ubud Writers &amp; Readers Festival.</p>
+              <p>He founded The Solas Guide to make trusted wellness expertise easier to discover and to bring experienced practitioners together through a professional community.</p>
+              <p>Today, he combines his corporate background, facilitation experience and practitioner relationships to design bespoke programmes for leadership groups, professional communities and retreat organisers.</p>
+              <p>Based in Bali. Available internationally.</p>
+              <ul className="rd-plain-list">
+                {credentials.map((item) => <li key={item}>{item}</li>)}
+              </ul>
             </div>
-            {picture("A02")}
           </div>
         </section>
-        <section className="rd-frame rd-section">
-          <SectionTitle title="Rooted in Bali. International in outlook.">
-            <p>Bali is home to a remarkable community of practitioners and is the starting point for The Solas Guide. As the Guide develops, we intend to extend that approach beyond Bali. That is an intention, not current coverage.</p>
-          </SectionTitle>
-        </section>
+
         <section className="rd-frame rd-section">
           <div className="rd-features">
             <article>
-              <h2 className="rd-display">Explore our practitioners</h2>
-              <p>Meet the people behind The Solas Guide.</p>
+              <h2 className="rd-display">Explore the Guide</h2>
+              <p>Meet the practitioners behind The Solas Guide.</p>
               <p><Link className="rd-button rd-button-primary" href="/practitioners">Explore the Guide</Link></p>
             </article>
             <article>
-              <h2 className="rd-display">Work with Solas</h2>
-              <p>Discover how we design programmes around your group.</p>
+              <h2 className="rd-display">Explore programmes</h2>
+              <p>Discover how we can work with your group.</p>
               <p><Link className="rd-button rd-button-secondary" href="/programmes">Explore programmes</Link></p>
             </article>
           </div>

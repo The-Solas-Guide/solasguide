@@ -1,14 +1,14 @@
 import { bookCallHref, SOLAS_LETTER_SIGNUP_FORM_URL } from "@/lib/membership-content";
 import { guideEmail } from "@/lib/public-journeys";
 
-/** Programme conversations start on the enquiry page, which uses the existing programmes enquiry API. */
-export const discussProgrammeHref = "/enquire";
+/** Programme conversations use the enquiry section on the programmes page. */
+export const discussProgrammeHref = "/programmes#enquire";
 
 export const redesignInstagramHref = "https://www.instagram.com/solasguide/";
 
-export const redesignTitle = "The Solas Guide | Trusted wellness practitioners and bespoke programmes";
+export const redesignTitle = "The Solas Guide | Trusted Wellness Practitioners & Bespoke Programmes";
 export const redesignDescription =
-  "Independently reviewed wellness practitioners, and bespoke programmes for leadership groups, organisations and retreat organisers.";
+  "The Solas Guide independently reviews wellness practitioners and brings their expertise together to design bespoke programmes for leadership teams, professional groups and retreat organisers.";
 
 export const plannedRoutes = [
   { href: "/leadership-programmes", label: "Leadership & professional groups" },

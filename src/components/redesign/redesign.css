@@ -599,6 +599,93 @@
   font-size: 0.875rem;
 }
 
+.rd-edition {
+  margin: 0;
+  color: var(--brand-olive);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.rd-logo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  margin-top: 1.5rem;
+}
+
+.rd-logo-strip .rd-org-logo {
+  width: 7.5rem;
+  height: 2.75rem;
+}
+
+.rd-logo-strip .rd-org-logo-stack {
+  width: 4.75rem;
+  height: 4.75rem;
+}
+
+.rd-quote {
+  margin: 1.75rem 0 0;
+}
+
+.rd-quote p {
+  margin: 0;
+  font-family: var(--rd-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  line-height: 1.35;
+}
+
+.rd-quote figcaption {
+  margin-top: 0.75rem;
+  color: var(--brand-olive);
+}
+
+.rd-verify {
+  margin: 0.65rem 0 0;
+  color: var(--brand-olive);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.rd-steps {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 800px) {
+  .rd-steps-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .rd-steps-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.rd-steps li {
+  border-top: 1px solid var(--brand-dusk);
+  padding-top: 0.85rem;
+}
+
+.rd-plain-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rd-plain-list li {
+  border-top: 1px solid var(--brand-dusk);
+  padding: 0.7rem 0;
+}
+
 .rd-logo-on-dark {
   display: block;
   width: 8.25rem;

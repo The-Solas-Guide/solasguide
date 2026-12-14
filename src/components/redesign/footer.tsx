@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { WhatsAppMessage } from "@/components/contact/whatsapp-message";
-import { discussProgrammeHref, programmeLinks, redesignContact, redesignInstagramHref } from "@/lib/redesign-content";
+import { discussProgrammeHref, redesignContact, redesignInstagramHref } from "@/lib/redesign-content";
 
 export function RedesignFooter() {
   return (
@@ -15,24 +15,10 @@ export function RedesignFooter() {
         <div>
           <h2>Explore</h2>
           <ul>
-            {programmeLinks.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href === "/programmes" ? "/programmes" : link.href}>
-                  {link.label === "Overview" ? "Programmes" : link.label === "Retreat organisers & travel partners" ? "Retreat organisers" : link.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/practitioners">The Guide</Link>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h2>The Solas Guide</h2>
-          <ul>
+            <li><Link href="/programmes">Programmes</Link></li>
+            <li><Link href="/practitioners">The Guide</Link></li>
             <li><Link href="/membership">Membership</Link></li>
             <li><Link href="/about">About</Link></li>
-            <li><Link href="/about#standards">Editorial standards</Link></li>
             <li><Link href={discussProgrammeHref}>Contact</Link></li>
           </ul>
         </div>
@@ -40,28 +26,24 @@ export function RedesignFooter() {
           <h2>Connect</h2>
           <ul>
             <li>
-              <a href={redesignInstagramHref} target="_blank" rel="noopener noreferrer">
-                Instagram
-              </a>
+              <a href={redesignInstagramHref} target="_blank" rel="noopener noreferrer">Instagram</a>
             </li>
             <li>
-              <a href={redesignContact.newsletter} target="_blank" rel="noopener noreferrer">
-                Newsletter
-              </a>
+              <a href={redesignContact.newsletter} target="_blank" rel="noopener noreferrer">Newsletter</a>
             </li>
             <li>
               <a href={`mailto:${redesignContact.email}`}>{redesignContact.email}</a>
             </li>
             <li>
-              <a href={redesignContact.call} target="_blank" rel="noopener noreferrer">
-                Book a call
-              </a>
+              <a href={redesignContact.call} target="_blank" rel="noopener noreferrer">Book a call</a>
             </li>
             <li>
               <WhatsAppMessage>Message us on WhatsApp</WhatsAppMessage>
             </li>
           </ul>
-          <h2 style={{ marginTop: "1.5rem" }}>Legal</h2>
+        </div>
+        <div>
+          <h2>Legal</h2>
           <ul>
             <li><Link href="/privacy">Privacy policy</Link></li>
             <li><Link href="/terms">Website terms</Link></li>
@@ -69,7 +51,7 @@ export function RedesignFooter() {
         </div>
       </div>
       <div className="rd-frame rd-footer-meta">
-        <p style={{ margin: 0 }}>Volume I · Bali</p>
+        <p style={{ margin: 0 }}>Bali · Southeast Asia</p>
       </div>
     </footer>
   );

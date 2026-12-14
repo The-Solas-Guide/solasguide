@@ -1,46 +1,36 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Closing } from "@/components/redesign/blocks";
 import { RedesignShell } from "@/components/redesign/shell";
 import { SiteSlot } from "@/components/redesign/site-slot";
-import { discussProgrammeHref, homepageImages, redesignDescription } from "@/lib/redesign-content";
-import { getSiteImageMap, siteSlot } from "@/lib/site-images";
+import { discussProgrammeHref, redesignDescription } from "@/lib/redesign-content";
 import { getAbsoluteUrl } from "@/lib/site-config";
+import { getSiteImageMap, previewImagesAllowed, siteSlot } from "@/lib/site-images";
 import { selectProgrammeSessionLeads } from "@/lib/programme-practitioners";
 import { getPublishedPractitioners, portraitObjectPosition, type Practitioner } from "@/lib/practitioners";
 
-const work = [
-  {
-    title: "YPO",
-    copy: "Workshop facilitation and practitioner sourcing for a YPO leadership retreat.",
-    href: "/selected-work/ypo",
-    image: homepageImages.h06,
-    logo: { src: "/brand/proof/ypo.png", alt: "YPO" },
-  },
-  {
-    title: "Green School",
-    copy: "Workshop facilitation for Green School parents and staff.",
-    href: "/selected-work/green-school",
-    image: homepageImages.h07,
-    logo: { src: "/brand/proof/green-school.png", alt: "Green School" },
-  },
-  {
-    title: "Ubud Writers & Readers Festival",
-    copy: "The Solas Guide hosted the Human Library, with members Kartika Alexandra and Ibu Ida Resi Alit.",
-    href: "/selected-work/ubud-writers-festival",
-    image: homepageImages.h08,
-    logo: { src: "/brand/proof/ubud-writers-festival-wordmark.png", alt: "Ubud Writers & Readers Festival", stack: true },
-  },
-] as const;
-
-function slot(id: string, images: Awaited<ReturnType<typeof getSiteImageMap>>) {
+function picture(id: string, images: Awaited<ReturnType<typeof getSiteImageMap>>) {
   const defined = siteSlot(id);
   if (!defined) return null;
   return <SiteSlot slot={defined} image={images[id]} />;
 }
 
+function YpoQuote({ quote }: { quote: string }) {
+  return (
+    <figure className="rd-quote" data-verification="pending">
+      <blockquote>
+        <p>{quote}</p>
+      </blockquote>
+      <figcaption>— YPO Retreat Leadership Team</figcaption>
+      {previewImagesAllowed() ? <p className="rd-verify">Publication permission pending</p> : null}
+    </figure>
+  );
+}
+
 export async function HomeRedesign() {
-  const [result, images] = await Promise.all([getPublishedPractitioners(), getSiteImageMap()]);
-  const featured = result.error ? [] : selectProgrammeSessionLeads(result.data);
+  const images = await getSiteImageMap();
+  const result = await getPublishedPractitioners();
+  const featured = result.data ? selectProgrammeSessionLeads(result.data) : [];
 
   return (
     <RedesignShell>
@@ -60,121 +50,76 @@ export async function HomeRedesign() {
       <main id="main-content">
         <section className="rd-frame rd-hero" aria-labelledby="hero-heading">
           <div>
-            <p className="rd-eyebrow">Volume I · Bali</p>
+            <p className="rd-edition">Volume 1 | Bali</p>
             <h1 id="hero-heading" className="rd-display">
               Trusted practitioners.
               <br />
               Thoughtfully designed programmes.
             </h1>
             <p className="rd-body" style={{ marginTop: "1.25rem" }}>
-              The Solas Guide brings together independently reviewed wellness practitioners and designs bespoke programmes for leadership groups, organisations and retreat organisers.
+              The Solas Guide independently reviews wellness practitioners and brings their expertise together to design bespoke programmes for leadership teams, professional groups and retreat organisers.
             </p>
             <div className="rd-actions">
-              <Link className="rd-button rd-button-primary" href={discussProgrammeHref}>
-                Discuss your programme
-              </Link>
-              <Link className="rd-button rd-button-secondary" href="/practitioners">
-                Explore the Guide
-              </Link>
+              <Link className="rd-button rd-button-primary" href={discussProgrammeHref}>Discuss your programme</Link>
+              <Link className="rd-button rd-button-secondary" href="/practitioners">Explore the Guide</Link>
             </div>
           </div>
-          {slot("H01", images)}
+          {picture("01", images)}
         </section>
 
-        <section className="rd-frame rd-section" aria-labelledby="what-we-do">
-          <p className="rd-eyebrow">What we do</p>
-          <h2 id="what-we-do" className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>
+        <section className="rd-frame rd-section" aria-labelledby="experience-heading">
+          <h2 id="experience-heading" className="rd-eyebrow" style={{ margin: 0 }}>
+            Selected experience
+          </h2>
+          <div className="rd-logo-strip">
+            <span className="rd-org-logo">
+              <Image src="/brand/proof/ypo.png" alt="YPO" width={253} height={96} />
+            </span>
+            <span className="rd-org-logo">
+              <Image src="/brand/proof/green-school.png" alt="Green School Bali" width={196} height={96} />
+            </span>
+            <span className="rd-org-logo rd-org-logo-stack">
+              <Image src="/brand/proof/ubud-writers-festival-wordmark.png" alt="Ubud Writers & Readers Festival" width={127} height={122} />
+            </span>
+          </div>
+          <YpoQuote quote="“Two of the best sessions we’ve ever had in YPO.”" />
+        </section>
+
+        <section className="rd-frame rd-section" aria-labelledby="propositions-heading">
+          <h2 id="propositions-heading" className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>
             The right people. The right experience.
           </h2>
-          <p className="rd-body" style={{ marginTop: "1rem" }}>
-            Finding the right people can make all the difference to a programme. We bring together experienced practitioners and facilitators, selecting those best suited to your group and what you want to achieve.
-          </p>
-          <div className="rd-features" style={{ marginTop: "2.5rem" }}>
-            <article className="rd-feature">
-              {slot("H02", images)}
-              <h3 className="rd-display">Leadership & professional groups</h3>
-              <p>Bespoke experiences for leadership teams, YPO chapters, forums and professional communities looking to connect, reflect and learn together.</p>
-              <p style={{ marginTop: "1rem" }}>
-                <Link className="rd-text-link" href="/leadership-programmes">Explore leadership programmes</Link>
-              </p>
+          <div className="rd-features" style={{ marginTop: "2rem" }}>
+            <article>
+              {picture("02", images)}
+              <h3 className="rd-display">Bespoke programmes</h3>
+              <p>We design programmes for leadership teams, corporate groups and retreat organisers, selecting practitioners and experiences suited to your group&apos;s needs.</p>
+              <p><Link className="rd-text-link" href="/programmes">Explore programmes</Link></p>
             </article>
-            <article className="rd-feature">
-              {slot("H03", images)}
-              <h3 className="rd-display">Retreat organisers & travel partners</h3>
-              <p>Trusted practitioners, distinctive experiences and programme support for organisers bringing groups to Bali.</p>
-              <p style={{ marginTop: "1rem" }}>
-                <Link className="rd-text-link" href="/retreat-organisers">Work with Solas</Link>
-              </p>
-            </article>
-            <article className="rd-feature">
-              {slot("H04", images)}
+            <article>
+              {picture("03", images)}
               <h3 className="rd-display">The practitioner guide</h3>
-              <p>Discover practitioners whose experience, training and approach we have taken the time to review.</p>
-              <p style={{ marginTop: "1rem" }}>
-                <Link className="rd-text-link" href="/practitioners">Explore the Guide</Link>
-              </p>
+              <p>Discover experienced practitioners whose training, professional experience and approach we have taken the time to review.</p>
+              <p><Link className="rd-text-link" href="/practitioners">Explore the Guide</Link></p>
             </article>
           </div>
         </section>
 
         <section className="rd-split rd-section" aria-labelledby="approach-heading">
-          <div className="rd-frame rd-split-inner">
-            <div>
-              <p className="rd-eyebrow">Our approach</p>
-              <h2 id="approach-heading" className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>
-                Finding someone isn&apos;t difficult.
-                <br />
-                Knowing who to trust is.
-              </h2>
-              <p className="rd-body" style={{ marginTop: "1rem" }}>
-                The Solas Guide was created to make it easier to find people doing good work.
-              </p>
-              <p className="rd-body" style={{ marginTop: "0.75rem" }}>
-                We take the time to understand our practitioners, review their professional experience and verify relevant credentials.
-              </p>
-              <p className="rd-body" style={{ marginTop: "0.75rem" }}>
-                That knowledge informs both the Guide and the programmes we create.
-              </p>
-              <p style={{ marginTop: "1.25rem" }}>
-                <Link className="rd-button rd-button-on-dark" href="/about#standards">
-                  How we review practitioners
-                </Link>
-              </p>
-            </div>
-            {slot("H05", images)}
-          </div>
-        </section>
-
-        <section className="rd-frame rd-section" aria-labelledby="work-heading">
-          <p className="rd-eyebrow">Selected work</p>
-          <h2 id="work-heading" className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>
-            Our work in practice.
-          </h2>
-          <p className="rd-body" style={{ marginTop: "1rem" }}>
-            Examples of the programmes, workshops and collaborations that inform our approach.
-          </p>
-          <div className="rd-work" style={{ marginTop: "2.5rem" }}>
-            {work.map((item) => (
-              <article key={item.title}>
-                {item.image.reference === "H06" ? (
-                  <span className="rd-org-logo">
-                    <Image src={item.logo.src} alt={item.logo.alt} width={253} height={96} />
-                  </span>
-                ) : (
-                  <>
-                    {slot(item.image.reference, images)}
-                    <span className={`rd-org-logo rd-org-logo-mark${"stack" in item.logo && item.logo.stack ? " rd-org-logo-stack" : ""}`} style={{ marginTop: "1rem" }}>
-                      <Image src={item.logo.src} alt="" width={220} height={120} />
-                    </span>
-                  </>
-                )}
-                <h3 className="rd-display">{item.title}</h3>
-                <p>{item.copy}</p>
-                <p style={{ marginTop: "1rem" }}>
-                  <Link className="rd-text-link" href={item.href}>Read about our work</Link>
-                </p>
-              </article>
-            ))}
+          <div className="rd-frame">
+            <p className="rd-eyebrow">Our approach</p>
+            <h2 id="approach-heading" className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>
+              Finding someone isn&apos;t difficult.
+              <br />
+              Knowing who to trust is.
+            </h2>
+            <p className="rd-body" style={{ marginTop: "1rem" }}>
+              We take the time to understand our practitioners, review their experience and verify relevant credentials.
+            </p>
+            <p className="rd-body">That knowledge informs both the Guide and the programmes we create.</p>
+            <p style={{ marginTop: "1.25rem" }}>
+              <Link className="rd-button rd-button-on-dark" href="/about#editorial-standards">Our editorial approach</Link>
+            </p>
           </div>
         </section>
 
@@ -182,64 +127,36 @@ export async function HomeRedesign() {
 
         <section className="rd-frame rd-section" aria-labelledby="community-heading">
           <div className="rd-split-inner">
-            {slot("H09", images)}
+            {picture("04", images)}
             <div>
-              <p className="rd-eyebrow">Our practitioner community</p>
+              <p className="rd-eyebrow">Our community</p>
               <h2 id="community-heading" className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>
                 Good work deserves to be recognised.
               </h2>
               <p className="rd-body" style={{ marginTop: "1rem" }}>
-                The Solas Guide is also a professional community.
-              </p>
-              <p className="rd-body" style={{ marginTop: "0.75rem" }}>
-                Through The Solas Table, workshops and opportunities to collaborate, we bring practitioners together to share experiences, learn from one another and support the development of their work.
+                The Solas Guide brings practitioners together through independent editorial recognition, professional connections, The Solas Table and opportunities to learn and collaborate.
               </p>
               <p style={{ marginTop: "1.25rem" }}>
-                <Link className="rd-button rd-button-primary" href="/membership">
-                  Explore membership
-                </Link>
+                <Link className="rd-button rd-button-primary" href="/membership">Explore membership</Link>
               </p>
             </div>
           </div>
         </section>
 
-        <section className="rd-on-dark rd-section" aria-labelledby="close-heading">
-          <div className="rd-frame">
-            <h2 id="close-heading" className="rd-display" style={{ margin: 0, fontSize: "clamp(2rem, 5vw, 3.25rem)" }}>
-              It starts with a conversation.
-            </h2>
-            <p className="rd-body" style={{ marginTop: "1rem" }}>
-              Tell us about your group, your plans and what you would like to achieve.
-            </p>
-            <p className="rd-body">We&apos;ll explore how we can help.</p>
-            <p style={{ marginTop: "1.5rem" }}>
-              <Link className="rd-button rd-button-on-dark" href={discussProgrammeHref}>
-                Discuss your programme
-              </Link>
-            </p>
-          </div>
-        </section>
+        <Closing title="It starts with a conversation.">
+          <p>Tell us about your group, your plans and what you would like to achieve.</p>
+        </Closing>
       </main>
     </RedesignShell>
   );
 }
 
-function Featured({
-  featured,
-  unavailable,
-}: {
-  featured: Practitioner[];
-  unavailable: boolean;
-}) {
+function Featured({ featured, unavailable }: { featured: Practitioner[]; unavailable: boolean }) {
   return (
     <section className="rd-frame rd-section" aria-label="Featured practitioners">
-      <p className="rd-eyebrow">The Guide</p>
-      <h2 id="guide-heading" className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>
+      <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>
         Meet the people behind the work.
       </h2>
-      <p className="rd-body" style={{ marginTop: "1rem" }}>
-        Our practitioners bring different perspectives, disciplines and experiences. What connects them is their commitment to the quality of their work.
-      </p>
       {unavailable ? (
         <p className="rd-note">[PLACEHOLDER: practitioner profiles could not be loaded.]</p>
       ) : (
@@ -255,9 +172,7 @@ function Featured({
                       fill
                       priority
                       className="object-cover"
-                      style={{
-                        objectPosition: portraitObjectPosition(practitioner.imageFocalX, practitioner.imageFocalY),
-                      }}
+                      style={{ objectPosition: portraitObjectPosition(practitioner.imageFocalX, practitioner.imageFocalY) }}
                       sizes="(max-width: 767px) 100vw, 25vw"
                     />
                   ) : (
@@ -272,9 +187,7 @@ function Featured({
         </div>
       )}
       <p style={{ marginTop: "1.75rem" }}>
-        <Link className="rd-button rd-button-secondary" href="/practitioners">
-          Explore the full Guide
-        </Link>
+        <Link className="rd-button rd-button-secondary" href="/practitioners">Explore the full Guide</Link>
       </p>
     </section>
   );

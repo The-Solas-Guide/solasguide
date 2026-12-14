@@ -1,12 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 
 async function fillProgrammeEnquiry(page: Page) {
-  await page.getByLabel("Your name", { exact: true }).fill("Programme Test");
-  await page.getByLabel("Email address", { exact: true }).fill("programme@example.com");
+  await page.getByLabel("Name", { exact: true }).fill("Programme Test");
+  await page.getByLabel("Email", { exact: true }).fill("programme@example.com");
   await page.getByLabel("Organisation", { exact: false }).fill("Synthetic Retreat");
-  await page.getByLabel("What are you planning?", { exact: true }).selectOption("retreat");
-  await page.getByLabel("When are you thinking?", { exact: true }).fill("October 2027");
-  await page.getByLabel("What would you like your group to take away?", { exact: true }).fill("A shared experience for twelve people.");
+  await page.getByLabel("Approximate dates", { exact: false }).fill("October 2027");
+  await page.getByLabel("Tell us about your plans", { exact: true }).fill("A shared experience for twelve people.");
 }
 
 for (const width of [1440, 390]) {
@@ -24,44 +23,41 @@ for (const width of [1440, 390]) {
       });
     });
     await page.goto("/programmes");
-    await expect(page.getByRole("heading", { level: 1, name: "Designed around your group." })).toBeVisible();
-    await expect(page).toHaveTitle(/Bespoke programmes/);
-    expect(await page.title()).not.toMatch(/Bali/i);
-    expect(await page.locator('meta[name="description"]').getAttribute("content")).not.toMatch(/Bali/i);
-    await expect(page.getByText("Workshop facilitation and practitioner sourcing for a YPO leadership retreat, a workshop for Green School parents and staff, and the Human Library at the Ubud Writers & Readers Festival with members Kartika Alexandra and Ibu Ida Resi Alit.")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Bespoke programmes for professional groups." })).toBeVisible();
+    await expect(page).toHaveTitle("Leadership Retreats & Bespoke Wellness Programmes in Bali | The Solas Guide");
     await expect(page.getByText("December 2024")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "How a three-day programme unfolds" })).toHaveCount(0);
     await expect(page.getByText("Sample timetable")).toHaveCount(0);
-    await expect(page.locator("#method")).toBeVisible();
+    await expect(page.locator("#enquire")).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("main")).toHaveCount(1);
     await expect(page.getByRole("link", { name: "Begin your enquiry" })).toHaveCount(0);
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    await page.locator("#contact").scrollIntoViewIfNeeded();
+    await page.locator("#enquire").scrollIntoViewIfNeeded();
     await expect(page.getByRole("form", { name: "Programme enquiry" })).toBeInViewport();
     const programmeHtml = await page.content();
     expect(programmeHtml).not.toContain("447793050098");
     expect(programmeHtml).not.toContain("6281330631030");
     expect(programmeHtml).not.toContain("wa.me");
-    await page.getByRole("button", { name: "Start a conversation", exact: true }).click();
-    expect(await page.getByLabel("Your name", { exact: true }).evaluate((input: HTMLInputElement) => input.validity.valueMissing)).toBe(true);
+    await page.getByRole("button", { name: "Discuss your programme", exact: true }).click();
+    expect(await page.getByLabel("Name", { exact: true }).evaluate((input: HTMLInputElement) => input.validity.valueMissing)).toBe(true);
     expect(submissions).toHaveLength(0);
     await fillProgrammeEnquiry(page);
-    await page.getByRole("button", { name: "Start a conversation", exact: true }).click();
+    await page.getByRole("button", { name: "Discuss your programme", exact: true }).click();
     expect(submissions).toHaveLength(0);
     await page.getByRole("checkbox", { name: /may contact me/ }).check();
-    await page.getByRole("button", { name: "Start a conversation", exact: true }).click();
+    await page.getByRole("button", { name: "Discuss your programme", exact: true }).click();
     await expect(page.getByRole("form", { name: "Programme enquiry" }).getByRole("alert")).toContainText("Please try again.");
-    await expect(page.getByLabel("Your name", { exact: true })).toHaveValue("Programme Test");
-    await expect(page.getByLabel("What would you like your group to take away?", { exact: true })).toHaveValue("A shared experience for twelve people.");
-    await page.getByRole("button", { name: "Start a conversation", exact: true }).click();
-    await expect(page.locator("#contact").getByRole("status")).toContainText("Thank you. Your enquiry is with us.");
+    await expect(page.getByLabel("Name", { exact: true })).toHaveValue("Programme Test");
+    await expect(page.getByLabel("Tell us about your plans", { exact: true })).toHaveValue("A shared experience for twelve people.");
+    await page.getByRole("button", { name: "Discuss your programme", exact: true }).click();
+    await expect(page.locator("#enquire").getByRole("status")).toContainText("Thank you. Your enquiry is with us.");
     expect(submissions).toHaveLength(2);
     expect(submissions[1]).toEqual(submissions[0]);
     expect(submissions[1]).toMatchObject({
       fullName: "Programme Test", email: "programme@example.com", organisation: "Synthetic Retreat",
-      experience: "retreat", dates: "October 2027", intention: "A shared experience for twelve people.", consentConfirmed: true,
+      experience: "other", dates: "October 2027", intention: "A shared experience for twelve people.", consentConfirmed: true,
     });
     expect(submissions[1]).not.toHaveProperty("answers");
     expect(submissions[1]).not.toHaveProperty("phone");
@@ -78,12 +74,11 @@ test("a changed saved submission requires an explicit new enquiry", async ({ pag
   await page.goto("/programmes");
   await fillProgrammeEnquiry(page);
   await page.getByRole("checkbox", { name: /may contact me/ }).check();
-  await page.getByRole("button", { name: "Start a conversation", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Start a conversation", exact: true })).toBeDisabled();
+  await page.getByRole("button", { name: "Discuss your programme", exact: true }).click();
   await page.getByRole("button", { name: "Start a new enquiry with these details" }).click();
-  await expect(page.getByLabel("Your name", { exact: true })).toHaveValue("Programme Test");
-  await page.getByRole("button", { name: "Start a conversation", exact: true }).click();
-  await expect(page.locator("#contact").getByRole("status")).toContainText("Your enquiry is with us");
+  await expect(page.getByLabel("Name", { exact: true })).toHaveValue("Programme Test");
+  await page.getByRole("button", { name: "Discuss your programme", exact: true }).click();
+  await expect(page.locator("#enquire").getByRole("status")).toContainText("Your enquiry is with us");
   expect(tokens[1]).not.toBe(tokens[0]);
 });
 

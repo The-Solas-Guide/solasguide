@@ -3,66 +3,40 @@ import {
   SOLAS_LETTER_SIGNUP_FORM_URL,
   SOLAS_TABLE_BOOKING_FORM_URL,
   isNextTableUpcoming,
-  membershipCommunityLead,
-  nextTableComingSoonDetail,
-  nextTableComingSoonTitle,
 } from "../../src/lib/membership-content";
 
 test("explains practitioner membership", async ({ page }) => {
   await page.goto("/become-a-practitioner");
   await expect(page).toHaveURL(/\/membership$/);
-  await expect(page).toHaveTitle("Practitioner membership · The Solas Guide, Bali");
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
-    "content",
-    "A small community of experienced wellness practitioners in Bali. Meet at Solas Tables, be considered for retreat and programme work, and see your profile before you pay. USD 350 a year.",
-  );
+  await expect(page).toHaveTitle("Wellness Practitioner Membership & Community | The Solas Guide");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "http://localhost:3000/membership");
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
     "content",
-    "Practitioner membership · The Solas Guide, Bali",
+    "Wellness Practitioner Membership & Community | The Solas Guide",
   );
   await expect(page.getByRole("heading", { level: 1, name: "For practitioners committed to the quality of their work." })).toBeVisible();
-  await expect(page.getByText("USD 350 a year, about USD 29 a month.")).toBeVisible();
-  await expect(page.getByText("You see and approve your profile before you pay. If you don't approve it, you pay nothing.")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Be considered for work" })).toBeVisible();
-  await expect(page.getByText("We can't promise introductions.")).toBeVisible();
-  await expect(page.getByText("Introductions aren't guaranteed.")).toHaveCount(1);
-  await expect(page.getByRole("heading", { name: "Meet the people doing good work here" })).toBeVisible();
-  await expect(page.getByText("A seat at every Solas Table")).toHaveCount(0);
+  await expect(page.getByText("USD $350 per year")).toBeVisible();
+  await expect(page.getByText("You see and approve your profile before you pay. If you don't approve it, you pay nothing.").first()).toBeVisible();
   await expect(page.getByText("USD 200")).toHaveCount(0);
-  if (isNextTableUpcoming()) {
-    await expect(page.getByText("Sari Hati School Warung, Sayan, Ubud").first()).toBeVisible();
-    await expect(page.getByText("Thursday 10 December 2026").first()).toBeVisible();
-    await expect(page.getByText("IDR 350k, including a welcome drink and dinner.").first()).toBeVisible();
-    await expect(page.getByText("All proceeds go to Sari Hati School for children with special needs.").first()).toBeVisible();
-  } else {
-    await expect(page.getByRole("heading", { name: nextTableComingSoonTitle })).toBeVisible();
-    await expect(page.getByText(nextTableComingSoonDetail)).toBeVisible();
-    await expect(page.getByText("Sari Hati School Warung, Sayan, Ubud")).toHaveCount(0);
-    await expect(page.getByText("IDR 350k, including a welcome drink and dinner.")).toHaveCount(0);
-  }
+  await expect(page.getByText("Sari Hati School Warung, Sayan, Ubud")).toHaveCount(0);
+  await expect(page.getByText("Thursday 10 December 2026")).toHaveCount(0);
+  await expect(page.getByText("IDR 350k, including a welcome drink and dinner.")).toHaveCount(0);
   await expect(page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Membership" })).toHaveAttribute("href", "/membership");
   await expect(page.getByText("Solas does not provide immigration, legal or permit services.")).toHaveCount(1);
   await expect(page.getByText("Where the work fits, members can host events and retreats and practise through our Indonesian company, PT PMA Lejit Connections Bali. We discuss this on a call.")).toHaveCount(1);
   await expect(page.getByText("It is not a visa or legal service.")).toHaveCount(0);
-  await expect(page.getByText(membershipCommunityLead)).toBeVisible();
-  await expect(page.getByText("Want to practise or host in Bali? Talk to us.")).toBeVisible();
   await expect(page.getByText("Open briefing · The Solas Guide × Trident Treehouse")).toHaveCount(0);
   await expect(page.getByText("Trident Treehouse")).toHaveCount(0);
 
-  const call = page.getByRole("link", { name: "Book a call with Jitesh" });
-  const apply = page.getByRole("link", { name: "Apply now", exact: true });
-  await expect(apply).toHaveCount(1);
+  const apply = page.getByRole("link", { name: "Apply for membership" });
+  await expect(apply.first()).toBeVisible();
   await expect(page.locator('a[href="https://cal.com/solasguide/solas-discovery-call"]').first()).toBeVisible();
   await expect(page.locator('a[href="https://cal.com/solassolas/30min-private-conversation"]')).toHaveCount(0);
-  await expect(call.first()).toBeVisible();
-  await expect(call.first()).toHaveAttribute("href", "https://cal.com/solasguide/solas-discovery-call");
-  await expect(call.first()).toHaveAttribute("target", "_blank");
-  await expect(apply).toHaveAttribute("href", "/membership/apply");
-  await expect(apply).not.toHaveAttribute("target", "_blank");
+  await expect(apply.first()).toHaveAttribute("href", "/membership/apply");
+  await expect(apply.first()).not.toHaveAttribute("target", "_blank");
   await expect(page.getByRole("link", { name: "Get in touch on WhatsApp" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "WhatsApp" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "WhatsApp", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Message us on WhatsApp" })).toBeVisible();
   const membershipHtml = await page.content();
   expect(membershipHtml).not.toContain("447793050098");
   expect(membershipHtml).not.toContain("6281330631030");
@@ -83,9 +57,7 @@ test("explains practitioner membership", async ({ page }) => {
     await expect(tableButton).toHaveCount(0);
   }
   await expect(page.getByText("The booking form is being set up.")).toHaveCount(0);
-  if (!isNextTableUpcoming()) {
-    await expect(page.getByRole("link", { name: "Subscribe to the newsletter", exact: true })).toHaveAttribute("href", SOLAS_LETTER_SIGNUP_FORM_URL);
-  }
+  await expect(page.getByRole("link", { name: "Newsletter", exact: true })).toHaveAttribute("href", SOLAS_LETTER_SIGNUP_FORM_URL);
 
   await page.goto("/working-in-bali");
   await expect(page).toHaveTitle("Working in Bali · The Solas Guide");
@@ -287,7 +259,7 @@ test("keeps the practitioner journey usable at 390px", async ({ page }) => {
   await page.goto("/membership");
 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  const cta = page.getByRole("link", { name: "Book a call with Jitesh" }).first();
+  const cta = page.getByRole("link", { name: "Apply for membership" }).first();
   expect((await cta.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   await page.goto("/membership/apply");
 

@@ -18,7 +18,7 @@ export default async function PreviewImagesPage() {
       <main id="main-content" className="rd-frame rd-section">
         <h1 className="rd-display" style={{ margin: 0, fontSize: "clamp(2rem, 5vw, 3.25rem)" }}>Add photographs</h1>
         <div className="rd-body" style={{ marginTop: "1rem" }}>
-          <p>Choose a slot, then upload a JPG, PNG, or WebP under 10MB. The site uses that photograph wherever the slot appears. Remove it to return to the description, or to the current homepage photograph for H01.</p>
+          <p>Choose a slot from IMAGE 01 to IMAGE 12, then upload a JPG, PNG, or WebP under 10MB. The site uses that photograph wherever the slot appears. Remove it to return to the description. IMAGE 01 returns to the current homepage hero.</p>
           <p>This page works on the preview only. It does not change practitioner portraits.</p>
           <p>If an upload says storage is not configured, the site-images bucket still needs to be created from the migration in this branch, and the preview needs its Supabase service role.</p>
         </div>

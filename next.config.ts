@@ -42,6 +42,11 @@ const nextConfig: NextConfig = {
         destination: "/membership/apply",
         permanent: true,
       },
+      { source: "/leadership-programmes", destination: "/programmes#leadership", permanent: true },
+      { source: "/retreat-organisers", destination: "/programmes#retreat-organisers", permanent: true },
+      { source: "/selected-work", destination: "/programmes#selected-experience", permanent: true },
+      { source: "/selected-work/:slug", destination: "/programmes#selected-experience", permanent: true },
+      { source: "/enquire", destination: "/programmes#enquire", permanent: true },
     ];
   },
   allowedDevOrigins: ["127.0.0.1"],

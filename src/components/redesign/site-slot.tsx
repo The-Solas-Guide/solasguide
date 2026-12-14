@@ -24,7 +24,7 @@ export function SiteSlot({
             src={src}
             alt=""
             fill
-            priority={slot.reference === "H01"}
+            priority={slot.reference === "01"}
             className="object-cover"
             style={{ objectPosition: position[image?.focal ?? "center"] }}
             sizes="(max-width: 900px) 100vw, 50vw"
@@ -33,6 +33,7 @@ export function SiteSlot({
       ) : (
         <ImagePlaceholder image={slot} />
       )}
+      {upload && slot.note ? <p className="rd-note" data-preview-note={slot.reference}>{slot.note}</p> : null}
       {upload ? (
         <Link href={`/preview/images#${slot.reference}`} className="rd-text-link" style={{ display: "inline-flex", minHeight: "2.75rem", alignItems: "center", fontSize: "0.8125rem" }}>
           Upload

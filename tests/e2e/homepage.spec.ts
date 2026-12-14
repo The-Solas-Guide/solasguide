@@ -29,7 +29,7 @@ test.describe("homepage", () => {
     await page.goto("/");
 
     await expect(page.getByRole("heading", { level: 1, name: /Trusted practitioners/ })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Discuss your programme" }).first()).toHaveAttribute("href", "/enquire");
+    await expect(page.getByRole("link", { name: "Discuss your programme" }).first()).toHaveAttribute("href", "/programmes#enquire");
     await expect(page.getByRole("link", { name: "Explore the Guide" }).first()).toHaveAttribute("href", "/practitioners");
     await expect(page.getByText("4.8")).toHaveCount(0);
     await expect(page.getByText("Dec 2024")).toHaveCount(0);
@@ -81,7 +81,7 @@ test.describe("homepage", () => {
     await page.goto("/");
     await page.getByRole("button", { name: "Open menu" }).click();
     const menu = page.getByRole("navigation", { name: "Mobile navigation" });
-    await expect(menu.getByRole("link", { name: "Discuss your programme" })).toHaveAttribute("href", "/enquire");
+    await expect(menu.getByRole("link", { name: "Discuss your programme" })).toHaveAttribute("href", "/programmes#enquire");
     await expect(menu.getByRole("link", { name: "Membership", exact: true })).toBeVisible();
     await expect(menu.getByRole("link", { name: "About", exact: true })).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);

@@ -14,11 +14,11 @@ export function PageHero({
   secondary,
 }: {
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   children: ReactNode;
   imageId: string;
   images: Record<string, SiteImageRecord>;
-  primary?: { href: string; label: string };
+  primary?: { href: string; label: string } | null;
   secondary?: { href: string; label: string };
 }) {
   const slot = siteSlot(imageId);
@@ -28,10 +28,12 @@ export function PageHero({
         <p className="rd-eyebrow">{eyebrow}</p>
         <h1 id="hero-heading" className="rd-display">{title}</h1>
         <div className="rd-body" style={{ marginTop: "1.25rem" }}>{children}</div>
-        <div className="rd-actions">
-          <Link className="rd-button rd-button-primary" href={primary.href}>{primary.label}</Link>
-          {secondary ? <Link className="rd-button rd-button-secondary" href={secondary.href}>{secondary.label}</Link> : null}
-        </div>
+        {primary ? (
+          <div className="rd-actions">
+            <Link className="rd-button rd-button-primary" href={primary.href}>{primary.label}</Link>
+            {secondary ? <Link className="rd-button rd-button-secondary" href={secondary.href}>{secondary.label}</Link> : null}
+          </div>
+        ) : null}
       </div>
       {slot ? <SiteSlot slot={slot} image={images[imageId]} /> : null}
     </section>

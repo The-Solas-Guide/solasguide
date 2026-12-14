@@ -15,17 +15,9 @@ export function ImagePlaceholder({ image }: { image: ImageBrief }) {
       className="rd-placeholder"
       style={{ aspectRatio: aspectRatio[image.aspect] ?? "4 / 3", margin: 0 }}
     >
-      <p>
-        <strong>{image.reference}</strong>
-        {" · "}
-        {image.orientation}
-        {" · "}
-        {image.aspect}
-      </p>
+      <p><strong>IMAGE {image.reference}</strong>{" · "}{image.aspect}</p>
       <p>{image.subject}</p>
-      <p>Composition: {image.composition}</p>
-      <p>Mood: {image.mood}</p>
-      <p>Crop: {image.crop}</p>
+      <p>Subject and composition: {image.composition}</p>
       <p>{image.authentic}</p>
     </figure>
   );
