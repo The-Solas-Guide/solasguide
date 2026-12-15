@@ -143,7 +143,7 @@ export default async function ProgrammesPage() {
               <p className="rd-eyebrow">Cultural &amp; professional collaboration</p>
               <h3 className="rd-display">Ubud Writers &amp; Readers Festival</h3>
               <p>Human Library · October 2026</p>
-              <p>Jitesh hosted Human Library conversations at the festival, bringing together Solas Guide members Kartika Alexandra and Ibu Ida Resi Alit for What we learn from each other, exploring their different approaches to wellness and what practitioners can learn from one another.</p>
+              <p>Jitesh hosted Human Library conversations at the festival, bringing together Solas Guide members Kartika Alexandra and Ibu Ida Resi Alit for a session titled “What we learn from each other”, exploring their different approaches to wellness and what practitioners can learn from one another.</p>
               <p>This was a festival contribution, not a commercial client engagement.</p>
             </article>
           </div>
