@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/redesign/blocks";
-import { PreviewNote } from "@/components/redesign/preview-note";
 import { EnquireForm } from "@/components/redesign/enquire-form";
 import { RedesignShell } from "@/components/redesign/shell";
 import { SiteSlot } from "@/components/redesign/site-slot";
@@ -28,10 +27,9 @@ function picture(id: string, images: Awaited<ReturnType<typeof getSiteImageMap>>
 
 function Quote({ quote }: { quote: string }) {
   return (
-    <figure className="rd-quote" data-verification="pending">
+    <figure className="rd-quote">
       <blockquote><p>{quote}</p></blockquote>
       <figcaption>— YPO Retreat Leadership Team</figcaption>
-      <PreviewNote>Publication permission is pending.</PreviewNote>
     </figure>
   );
 }
@@ -144,9 +142,8 @@ export default async function ProgrammesPage() {
               {picture("09", images)}
               <p className="rd-eyebrow">Cultural &amp; professional collaboration</p>
               <h3 className="rd-display">Ubud Writers &amp; Readers Festival</h3>
-              <p data-verification="session-title">Human Library · October 2026</p>
-              <PreviewNote>Check the session title against the approved festival listing.</PreviewNote>
-              <p>Jitesh hosted Human Library conversations at the festival, bringing together Solas Guide members Kartika Alexandra and Ibu Ida Resi Alit for What We Learn From Each Other, exploring their different approaches to wellness and what practitioners can learn from one another.</p>
+              <p>Human Library · October 2026</p>
+              <p>Jitesh hosted Human Library conversations at the festival, bringing together Solas Guide members Kartika Alexandra and Ibu Ida Resi Alit for What we learn from each other, exploring their different approaches to wellness and what practitioners can learn from one another.</p>
               <p>This was a festival contribution, not a commercial client engagement.</p>
             </article>
           </div>

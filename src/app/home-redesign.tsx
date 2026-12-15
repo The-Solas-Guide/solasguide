@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Closing } from "@/components/redesign/blocks";
-import { PreviewNote } from "@/components/redesign/preview-note";
 import { RedesignShell } from "@/components/redesign/shell";
 import { SiteSlot } from "@/components/redesign/site-slot";
 import { discussProgrammeHref, redesignDescription } from "@/lib/redesign-content";
@@ -18,12 +17,11 @@ function picture(id: string, images: Awaited<ReturnType<typeof getSiteImageMap>>
 
 function YpoQuote({ quote }: { quote: string }) {
   return (
-    <figure className="rd-quote" data-verification="pending">
+    <figure className="rd-quote">
       <blockquote>
         <p>{quote}</p>
       </blockquote>
       <figcaption>— YPO Retreat Leadership Team</figcaption>
-      <PreviewNote>Publication permission is pending.</PreviewNote>
     </figure>
   );
 }
