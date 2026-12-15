@@ -154,25 +154,15 @@ function publicObjectUrl(path: string) {
   return `${base}/storage/v1/object/public/site-images/${path}`;
 }
 
-export async function getSiteImageMap(): Promise<Record<string, SiteImageRecord>> {
-  const url = publicObjectUrl("manifest.json");
-  if (!url) return {};
-  try {
-    const response = await fetch(url, { cache: "no-store" });
-    if (!response.ok) return {};
-    const body = await response.json() as Record<string, { ext?: string; focal?: Focal }>;
-    const map: Record<string, SiteImageRecord> = {};
-    for (const [id, record] of Object.entries(body)) {
-      if (!siteSlot(id) || !record.ext) continue;
-      map[id] = {
-        url: publicObjectUrl(`${id}.${record.ext}`),
-        focal: record.focal === "top" || record.focal === "bottom" ? record.focal : "center",
-      };
-    }
-    return map;
-  } catch {
-    return {};
-  }
+function objectName(slotId: string, ext: string, focal: Focal) {
+  return focal === "center" ? `${slotId}.${ext}` : `${slotId}.${focal}.${ext}`;
+}
+
+function parseSlotFile(name: string) {
+  const match = /^(0[1-9]|1[0-2])(?:\.(top|bottom))?\.(jpg|png|webp)$/.exec(name);
+  if (!match) return null;
+  const focal: Focal = match[2] === "top" || match[2] === "bottom" ? match[2] : "center";
+  return { id: match[1], ext: match[3], focal };
 }
 
 function adminClient() {
@@ -182,14 +172,27 @@ function adminClient() {
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
 }
 
-async function readManifest(client: NonNullable<ReturnType<typeof adminClient>>) {
-  const downloaded = await client.storage.from("site-images").download("manifest.json");
-  if (downloaded.error || !downloaded.data) return {} as Record<string, { ext: string; focal: Focal }>;
-  try {
-    return JSON.parse(await downloaded.data.text()) as Record<string, { ext: string; focal: Focal }>;
-  } catch {
-    return {};
+type StorageClient = NonNullable<ReturnType<typeof adminClient>>;
+
+async function listSlotFiles(client: StorageClient) {
+  const listed = await client.storage.from("site-images").list("", { limit: 100 });
+  if (listed.error || !listed.data) return [];
+  return listed.data.flatMap((file) => {
+    const parsed = parseSlotFile(file.name);
+    return parsed ? [{ ...parsed, name: file.name }] : [];
+  });
+}
+
+export async function getSiteImageMap(): Promise<Record<string, SiteImageRecord>> {
+  const client = adminClient();
+  if (!client) return {};
+  const files = await listSlotFiles(client);
+  const map: Record<string, SiteImageRecord> = {};
+  for (const file of files) {
+    if (!siteSlot(file.id)) continue;
+    map[file.id] = { url: publicObjectUrl(file.name), focal: file.focal };
   }
+  return map;
 }
 
 export async function saveSiteImage(slotId: string, file: File, focal: Focal) {
@@ -200,22 +203,15 @@ export async function saveSiteImage(slotId: string, file: File, focal: Focal) {
   const client = adminClient();
   if (!client) return { error: "Image storage is not configured. The preview needs NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY, and the site-images bucket." };
   const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
-  const manifest = await readManifest(client);
-  const previous = manifest[slotId];
-  if (previous && previous.ext !== ext) {
-    await client.storage.from("site-images").remove([`${slotId}.${previous.ext}`]);
-  }
-  const uploaded = await client.storage.from("site-images").upload(`${slotId}.${ext}`, Buffer.from(await file.arrayBuffer()), {
+  const name = objectName(slotId, ext, focal);
+  const existing = await listSlotFiles(client);
+  const stale = existing.filter((item) => item.id === slotId && item.name !== name).map((item) => item.name);
+  if (stale.length) await client.storage.from("site-images").remove(stale);
+  const uploaded = await client.storage.from("site-images").upload(name, Buffer.from(await file.arrayBuffer()), {
     contentType: file.type,
     upsert: true,
   });
   if (uploaded.error) return { error: "The image could not be stored. The site-images bucket may not exist yet." };
-  manifest[slotId] = { ext, focal };
-  const saved = await client.storage.from("site-images").upload("manifest.json", JSON.stringify(manifest), {
-    contentType: "application/json",
-    upsert: true,
-  });
-  if (saved.error) return { error: "The image was stored, but the preview list could not be updated." };
   return { ok: true as const };
 }
 
@@ -224,15 +220,8 @@ export async function removeSiteImage(slotId: string) {
   if (!siteSlot(slotId)) return { error: "That image slot does not exist." };
   const client = adminClient();
   if (!client) return { error: "Image storage is not configured on this preview." };
-  const manifest = await readManifest(client);
-  const current = manifest[slotId];
-  if (current) {
-    await client.storage.from("site-images").remove([`${slotId}.${current.ext}`]);
-    delete manifest[slotId];
-    await client.storage.from("site-images").upload("manifest.json", JSON.stringify(manifest), {
-      contentType: "application/json",
-      upsert: true,
-    });
-  }
+  const existing = await listSlotFiles(client);
+  const names = existing.filter((item) => item.id === slotId).map((item) => item.name);
+  if (names.length) await client.storage.from("site-images").remove(names);
   return { ok: true as const };
 }
