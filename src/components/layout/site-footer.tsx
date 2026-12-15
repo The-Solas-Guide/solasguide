@@ -18,7 +18,7 @@ export function SiteFooter() {
           />
           <div className="mt-4 max-w-md space-y-3 text-sm leading-relaxed text-background/65">
             <p>
-              The Solas Guide is an independent editorial publication recognising exceptional wellness practitioners through a transparent review process combining independent due diligence with editorial judgement.
+              The Solas Guide is an independent guide to wellness practitioners. We check the claims we publish, and no one can pay to be ranked or endorsed.
             </p>
             <p>Volume One features practitioners recognised across Southeast Asia.</p>
             <p>Future editions will recognise practitioners in other regions.</p>
@@ -44,7 +44,7 @@ export function SiteFooter() {
               href="/membership"
               className={linkClassName}
             >
-              Practitioners can apply for membership
+              For practitioners: membership
             </TrackedPractitionerLink>
             <Link href="/working-in-bali" className={linkClassName}>
               Working in Bali briefing

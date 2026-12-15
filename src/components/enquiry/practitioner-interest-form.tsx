@@ -314,10 +314,9 @@ export function PractitionerInterestForm() {
       <main className="flex min-h-screen items-center overflow-x-hidden bg-muted/40 px-5 py-16">
         <section className="mx-auto w-full max-w-2xl rounded-md border border-border bg-card p-8 md:p-12" role="status">
           <Check className="size-8 text-accent" />
-          <p className="mt-8 text-xs uppercase tracking-[0.18em] text-muted-foreground">Application received</p>
-          <h1 className="mt-4 font-display text-4xl leading-tight md:text-5xl">Thank you. Your membership application has been received.</h1>
+          <h1 className="mt-8 font-display text-4xl leading-tight md:text-5xl">Application received.</h1>
           <p className="mt-6 max-w-xl leading-7 text-muted-foreground">
-            We have saved your membership application. We verify the claims we publish, and we will use your chosen contact details if we need anything further.
+            Thank you. Jitesh will contact you within 2 working days to arrange a call. There&apos;s nothing to pay at this stage.
           </p>
           <Button asChild className="mt-8"><Link href="/">Return to The Solas Guide</Link></Button>
         </section>
@@ -360,7 +359,7 @@ export function PractitionerInterestForm() {
         <section className="mt-3 flex min-h-[700px] flex-col border border-border bg-background md:mt-0 md:h-[min(920px,calc(100vh-128px))] md:border-0 md:border-b">
           <div className="px-5 py-5 sm:px-6 md:px-8 md:py-6">
             <h1 className="font-display text-2xl leading-tight tracking-tight sm:text-3xl">Introduce your practice</h1>
-            <p className="mt-2 text-sm text-muted-foreground">Volume One: Bali, expanding across Southeast Asia</p>
+            <p className="mt-2 text-sm text-muted-foreground">Volume One: Bali</p>
             <div className="mt-3" role="progressbar" aria-label="Membership application progress" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={index + 1}>
               <div className="h-1 overflow-hidden rounded-full bg-muted"><div className="h-full bg-accent transition-[width] duration-500 motion-reduce:transition-none" style={{ width: `${((index + 1) / steps.length) * 100}%` }} /></div>
               <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[10px] uppercase tracking-[0.16em] text-muted-foreground"><span>Step {index + 1} of {steps.length}</span><span className="text-right">{copy.eyebrow}</span></div>

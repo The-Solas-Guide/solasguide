@@ -42,7 +42,7 @@ export function RegistryStandards() {
             We look at professional standing, experience, training and contribution to practice, and verify the claims we publish where they can be independently corroborated.
           </p>
           <p className="border-l border-accent pl-5 text-foreground">
-            What we publish cannot be purchased. Every claim is verified, and our editorial judgement is independent.
+            What we publish can&apos;t be bought. We publish only the claims we&apos;ve checked, and our editorial judgement is independent.
           </p>
         </div>
       </div>

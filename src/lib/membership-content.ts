@@ -5,12 +5,13 @@ export const SOLAS_TABLE_BOOKING_FORM_URL = "https://tally.so/r/1W9rXp";
 export const SOLAS_LETTER_SIGNUP_FORM_URL = "https://tally.so/r/J1O22J";
 
 export const bookCallHref = "https://cal.com/solasguide/solas-discovery-call";
-export const applyHref = "https://tally.so/r/XxQvJz";
+export const applyHref = "/membership/apply";
 export const workshopReserveHref = "https://tally.so/r/bZqJ5o";
+export const edition03Href = "https://solas-guide-newsletter-nov26.netlify.app/";
 
 export const membershipTitle = "Practitioner membership · The Solas Guide, Bali";
 export const membershipDescription =
-  "A membership for experienced wellness practitioners in Bali. A verified editorial profile, consideration for introductions where there's a fit, help practising in Bali, and access to Solas Tables. Introductions aren't guaranteed. USD 350 a year.";
+  "A small community of experienced wellness practitioners in Bali. Meet at Solas Tables, be considered for retreat and programme work, and see your profile before you pay. USD 350 a year.";
 
 export const membershipNavLinks = [
   { label: "Why Solas", href: "/#why-solas" },
@@ -30,24 +31,48 @@ export const proofStats = [
   },
 ] as const;
 
+export const membershipCommunityLead =
+  "Members already work with each other on programmes and retreats. Solas Tables bring the community together every 6 to 8 weeks, and members led the Human Library at the Ubud Writers & Readers Festival.";
+
+export const membershipProofNotes = [
+  "Members already work with each other on programmes and retreats.",
+  "We hosted a panel at the Ubud Writers & Readers Festival with Solas Guide members.",
+] as const;
+
 export const membershipBenefits = [
   {
-    title: "Be represented properly",
-    copy: "Your Solas profile is independently written to give people a clearer sense of your experience, approach and the work you actually do. We check the claims behind it and publish only what we can verify.",
+    title: "Meet the people doing good work here",
+    copy: "Members get access to Solas Tables. Sometimes non-members are invited; at other times members contribute towards the cost too.",
   },
   {
-    title: "Be put forward for work",
-    copy: "Travel advisors, retreat organisers and organisations already come to Solas looking for practitioners, speakers and panellists. Members are considered for these introductions where the fit makes sense. Introductions aren't guaranteed.",
+    title: "Be considered for work",
+    copy: "We've done practitioner sourcing and a workshop for a YPO leadership retreat. We're working on one retreat now, and talking with two hotels and a wellness provider about programmes. When work like this comes in, members are considered where the fit makes sense. We can't promise introductions.",
   },
   {
-    title: "Access to Solas Tables",
-    copy: "Members get access to Solas Tables, an intimate gathering every 6–8 weeks. Sometimes non-members are invited; at other times members contribute towards the cost too.",
+    title: "A profile people can trust",
+    copy: "We write your profile to give people a clear sense of your experience, your approach and the work you actually do. We check the claims behind it and publish only what we can verify. You approve it before it goes live.",
+  },
+  {
+    title: "Your events shared",
+    copy: "We share members' events in the Solas Guide Letter and on Instagram at @solasguide.",
   },
   {
     title: "Build the business behind it",
-    copy: "Pricing. Positioning. Finding clients. Partnerships. Profitability. Regulation. Workshops and knowledge shares on the practical things that help us build stronger practices.",
+    copy: "Workshops on pricing, finding clients and running a practice, such as Nikki Heyder's Business Sustainability Blueprint, and offers from other members.",
   },
 ] as const;
+
+export const membershipPromises = [
+  "You see and approve your profile before you pay. If you don't approve it, you pay nothing.",
+  "If you've paid and we can't publish a profile you're happy with, we refund your fee in full within 7 days.",
+  "If after six months membership hasn't been worth it to you, tell Jitesh. He'll spend an hour with you on your practice and introduce you to three members whose work fits yours.",
+] as const;
+
+export const membershipPromiseClose =
+  "Once your profile is live, the fee for that year is final, because the checking and writing are done.";
+
+export const letterArchiveIntro =
+  "Edition 01 (September 2026), Edition 02 (October 2026) and Edition 03 (November 2026) have already gone out to members and non-members. Read them here. The sign-up is for future editions.";
 
 export const membershipFeeLine =
   "Your membership pays for your profile to be researched, written and kept up to date, for gatherings and workshops, and for the time it takes to consider introductions. It never buys a ranking, an endorsement, an introduction or what we write. We keep full editorial independence and only publish what we can verify.";
@@ -64,8 +89,9 @@ export const nextTableEvent = {
   welcome: "Members and non-members welcome.",
 } as const;
 
-export const nextTableComingSoonTitle = "Next Table coming soon";
-export const nextTableComingSoonDetail = "Tables run every 6 to 8 weeks.";
+export const nextTableComingSoonTitle = "To be announced";
+export const nextTableComingSoonDetail =
+  "Solas Tables run every 6–8 weeks. Subscribe to the Letter to hear about the next one first.";
 
 export function isNextTableUpcoming(now = new Date()) {
   return now.getTime() < new Date(nextTableEndsAt).getTime();
@@ -115,7 +141,7 @@ export const learningSessions: readonly LearningSession[] = [
     label: "Previous",
     title: "Practising in Bali: visas, permits and what practitioners need to know about working in Bali",
     href: "/working-in-bali",
-    disclaimer: "General information, not legal advice. Solas does not provide immigration, legal or permit services.",
+    disclaimer: "General information, not legal advice.",
   },
 ];
 
@@ -148,26 +174,28 @@ export const testimonials = [
 ] as const;
 
 export const membershipSteps = [
-  ["01", "Call with Jitesh", "Start with a conversation about your work."],
-  ["02", "Application and payment", "Apply and pay USD 350 a year. The application and verification fee is non-refundable."],
-  ["03", "Verify claims", "We check the training, credentials and evidence you share."],
-  ["04", "Publish verified claims only", "We publish your profile with the claims we can verify."],
+  ["01", "Call with Jitesh", "A short conversation about your work and whether the Guide fits."],
+  ["02", "Apply", "Send your training, credentials and any evidence you'd like us to check. There is nothing to pay at this stage."],
+  ["03", "We check and write", "We check your claims and write your draft profile. We send it to you within 7 days of receiving everything we need, in your intake month."],
+  ["04", "Approve, then pay", "Read your profile and ask for changes. If you're happy with it, you pay USD 350 for the year. If you're not, you pay nothing."],
+  ["05", "Published", "Your profile goes live with the claims we've checked, and only those."],
 ] as const;
 
 export const membershipFaqs = [
   {
     question: "What's included for USD 350 a year?",
     answer:
-      "A verified editorial profile, consideration for introductions where the fit makes sense, access to Solas Tables, workshops, the Solas Guide Letter (our newsletter), and help working out how to practise in Bali. Introductions aren't guaranteed. Solas Tables are an intimate gathering every 6–8 weeks. About USD 29 a month.",
+      "A place in a small community of practitioners who already work with each other, Solas Tables every 6–8 weeks, a profile we write and check (which you approve), consideration for retreat and programme work where the fit makes sense, your events shared in the Solas Guide Letter, workshops on running a practice, and a conversation about practising in Bali. Introductions aren't guaranteed. About USD 29 a month.",
   },
   {
     question: "Is the fee refundable?",
     answer:
-      "No. The application and verification fee is non-refundable. It pays for your profile to be researched, written and kept up to date, for gatherings and workshops, and for the time it takes to consider introductions. It never buys a ranking, an endorsement, an introduction or what we write.",
+      "You only pay once you've seen and approved your profile. If you've paid and we can't publish a profile you're happy with, we refund your fee in full within 7 days. Once your profile is live, the fee for that year is final, because the checking and writing are done.",
   },
   {
-    question: "Does paying guarantee a profile?",
-    answer: "No. We only publish what we can verify or corroborate, and the application fee is non-refundable.",
+    question: "Will I definitely get a profile?",
+    answer:
+      "We only publish what we can verify or corroborate. You don't pay until you've approved your profile. If we can't verify enough to publish one you're happy with, you pay nothing, or we refund you in full if you've already paid.",
   },
   {
     question: "What do you verify?",
@@ -177,7 +205,7 @@ export const membershipFaqs = [
   {
     question: "Can you help me practise in Bali?",
     answer:
-      "The Working in Bali briefing is general information for practitioners, not personal advice. Solas does not provide immigration, legal or permit services. A call with Jitesh is about membership and your practice.",
+      "The Working in Bali briefing is general information for practitioners, not personal advice. Solas does not provide immigration, legal or permit services. Where the work fits, members can host events and retreats and practise through our Indonesian company, PT PMA Lejit Connections Bali. We discuss this on a call. A call with Jitesh is about membership and your practice.",
   },
   {
     question: "Are events only for members?",
@@ -187,7 +215,7 @@ export const membershipFaqs = [
   {
     question: "Is the Bali briefing legal advice?",
     answer:
-      "No. The Working in Bali briefing is general information only, not personal immigration, legal, tax or professional advice. Solas does not provide those services. For your own situation, speak with a qualified immigration adviser.",
+      "No. The Working in Bali briefing is general information only, not personal advice. For your own situation, speak with a qualified immigration adviser.",
   },
 ] as const;
 
@@ -331,7 +359,7 @@ export const letters: readonly {
           "Bali already has something that's very difficult to recreate elsewhere: nature, culture, traditions of care, hospitality, community and some brilliant practitioners. What people want from wellness is changing.",
           "Which changes make sense here? What new skills will they require? Can regulation keep up? And how do we move forward without losing the things that make Bali, Bali?",
           "Kathryn put it another way: “How does Bali grow without becoming a wellness theme park?” And she finished with: “The opportunity isn't to create more wellness. It's to create better wellness businesses.” I agree. So what does better look like here?",
-          "Since this edition went out, those notes have been published separately as general information. They are not legal advice, and Solas does not provide immigration or permit services.",
+          "Since this edition went out, those notes have been published separately as general information. They are not legal advice.",
         ],
       },
     ],

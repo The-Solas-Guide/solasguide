@@ -9,20 +9,27 @@ const profileImageRemotePatterns = (() => {
     const url = new URL(configuredUrl);
     if (url.protocol !== "http:" && url.protocol !== "https:") return [];
 
-    return [
-      {
-        protocol: url.protocol.slice(0, -1) as "http" | "https",
-        hostname: url.hostname,
-        port: url.port,
-        pathname: "/storage/v1/object/public/profile-images/**",
-      },
-    ];
+    return ["profile-images", "site-images"].map((bucket) => ({
+      protocol: url.protocol.slice(0, -1) as "http" | "https",
+      hostname: url.hostname,
+      port: url.port,
+      pathname: `/storage/v1/object/public/${bucket}/**`,
+    }));
   } catch {
     return [];
   }
 })();
 
 const nextConfig: NextConfig = {
+  async headers() {
+    if (process.env.VERCEL_ENV !== "preview") return [];
+    return [
+      {
+        source: "/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       {
@@ -35,9 +42,15 @@ const nextConfig: NextConfig = {
         destination: "/membership/apply",
         permanent: true,
       },
+      { source: "/leadership-programmes", destination: "/programmes#leadership", permanent: true },
+      { source: "/retreat-organisers", destination: "/programmes#retreat-organisers", permanent: true },
+      { source: "/selected-work", destination: "/programmes#selected-experience", permanent: true },
+      { source: "/selected-work/:slug", destination: "/programmes#selected-experience", permanent: true },
+      { source: "/enquire", destination: "/programmes#enquire", permanent: true },
     ];
   },
   allowedDevOrigins: ["127.0.0.1"],
+  devIndicators: false,
   experimental: {
     serverActions: {
       bodySizeLimit: "6mb",
