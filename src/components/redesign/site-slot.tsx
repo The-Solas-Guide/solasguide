@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { PreviewNote } from "@/components/redesign/preview-note";
 import { ImagePlaceholder } from "@/components/redesign/image-placeholder";
 import { previewImagesAllowed, type SiteImageRecord, type SiteSlot as Slot } from "@/lib/site-images";
 
@@ -33,7 +34,7 @@ export function SiteSlot({
       ) : (
         <ImagePlaceholder image={slot} />
       )}
-      {upload && slot.note ? <p className="rd-note" data-preview-note={slot.reference}>{slot.note}</p> : null}
+      {upload && slot.note ? <PreviewNote>{slot.note}</PreviewNote> : null}
       {upload ? (
         <Link href={`/preview/images#${slot.reference}`} className="rd-text-link" style={{ display: "inline-flex", minHeight: "2.75rem", alignItems: "center", fontSize: "0.8125rem" }}>
           Upload

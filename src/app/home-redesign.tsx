@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Closing } from "@/components/redesign/blocks";
+import { PreviewNote } from "@/components/redesign/preview-note";
 import { RedesignShell } from "@/components/redesign/shell";
 import { SiteSlot } from "@/components/redesign/site-slot";
 import { discussProgrammeHref, redesignDescription } from "@/lib/redesign-content";
 import { getAbsoluteUrl } from "@/lib/site-config";
-import { getSiteImageMap, previewImagesAllowed, siteSlot } from "@/lib/site-images";
+import { getSiteImageMap, siteSlot } from "@/lib/site-images";
 import { selectProgrammeSessionLeads } from "@/lib/programme-practitioners";
 import { getPublishedPractitioners, portraitObjectPosition, type Practitioner } from "@/lib/practitioners";
 
@@ -22,7 +23,7 @@ function YpoQuote({ quote }: { quote: string }) {
         <p>{quote}</p>
       </blockquote>
       <figcaption>— YPO Retreat Leadership Team</figcaption>
-      {previewImagesAllowed() ? <p className="rd-verify">Publication permission pending</p> : null}
+      <PreviewNote>Publication permission is pending.</PreviewNote>
     </figure>
   );
 }
@@ -164,7 +165,7 @@ function Featured({ featured, unavailable }: { featured: Practitioner[]; unavail
           {featured.map((practitioner) => (
             <article key={practitioner.slug}>
               <Link href={`/practitioners/${practitioner.slug}`} style={{ display: "block" }}>
-                <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+                <div className="rd-portrait">
                   {practitioner.image ? (
                     <Image
                       src={practitioner.image}
@@ -173,7 +174,7 @@ function Featured({ featured, unavailable }: { featured: Practitioner[]; unavail
                       priority
                       className="object-cover"
                       style={{ objectPosition: portraitObjectPosition(practitioner.imageFocalX, practitioner.imageFocalY) }}
-                      sizes="(max-width: 767px) 100vw, 25vw"
+                      sizes="(max-width: 899px) 92vw, 400px"
                     />
                   ) : (
                     <p className="rd-note">[PLACEHOLDER: existing portrait not available]</p>

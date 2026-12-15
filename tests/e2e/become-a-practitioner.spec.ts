@@ -16,7 +16,8 @@ test("explains practitioner membership", async ({ page }) => {
   );
   await expect(page.getByRole("heading", { level: 1, name: "For practitioners committed to the quality of their work." })).toBeVisible();
   await expect(page.getByText("USD $350 per year")).toBeVisible();
-  await expect(page.getByText("You see and approve your profile before you pay. If you don't approve it, you pay nothing.").first()).toBeVisible();
+  await expect(page.getByText("You see it and approve it before you pay.")).toBeVisible();
+  await expect(page.getByText("we refund your fee in full within 7 days.").first()).toBeVisible();
   await expect(page.getByText("USD 200")).toHaveCount(0);
   await expect(page.getByText("Sari Hati School Warung, Sayan, Ubud")).toHaveCount(0);
   await expect(page.getByText("Thursday 10 December 2026")).toHaveCount(0);

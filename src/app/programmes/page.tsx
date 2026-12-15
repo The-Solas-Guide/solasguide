@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/redesign/blocks";
+import { PreviewNote } from "@/components/redesign/preview-note";
 import { EnquireForm } from "@/components/redesign/enquire-form";
 import { RedesignShell } from "@/components/redesign/shell";
 import { SiteSlot } from "@/components/redesign/site-slot";
-import { getSiteImageMap, previewImagesAllowed, siteSlot } from "@/lib/site-images";
+import { getSiteImageMap, siteSlot } from "@/lib/site-images";
 
 export const metadata: Metadata = {
   title: { absolute: "Leadership Retreats & Bespoke Wellness Programmes in Bali | The Solas Guide" },
@@ -30,7 +31,7 @@ function Quote({ quote }: { quote: string }) {
     <figure className="rd-quote" data-verification="pending">
       <blockquote><p>{quote}</p></blockquote>
       <figcaption>— YPO Retreat Leadership Team</figcaption>
-      {previewImagesAllowed() ? <p className="rd-verify">Publication permission pending</p> : null}
+      <PreviewNote>Publication permission is pending.</PreviewNote>
     </figure>
   );
 }
@@ -144,7 +145,7 @@ export default async function ProgrammesPage() {
               <p className="rd-eyebrow">Cultural &amp; professional collaboration</p>
               <h3 className="rd-display">Ubud Writers &amp; Readers Festival</h3>
               <p data-verification="session-title">Human Library · October 2026</p>
-              {previewImagesAllowed() ? <p className="rd-verify">Check the session title against the approved festival listing</p> : null}
+              <PreviewNote>Check the session title against the approved festival listing.</PreviewNote>
               <p>Jitesh hosted Human Library conversations at the festival, bringing together Solas Guide members Kartika Alexandra and Ibu Ida Resi Alit for What We Learn From Each Other, exploring their different approaches to wellness and what practitioners can learn from one another.</p>
               <p>This was a festival contribution, not a commercial client engagement.</p>
             </article>

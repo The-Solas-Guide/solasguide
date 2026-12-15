@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MembershipDisclosure } from "@/components/membership/disclosure";
 import { PageHero } from "@/components/redesign/blocks";
+import { PreviewNote } from "@/components/redesign/preview-note";
 import { RedesignShell } from "@/components/redesign/shell";
 import { SiteSlot } from "@/components/redesign/site-slot";
-import { applyHref, membershipPromiseClose, membershipPromises } from "@/lib/membership-content";
+import { applyHref, membershipPromises } from "@/lib/membership-content";
 import { getSiteImageMap, siteSlot } from "@/lib/site-images";
 
 const title = "Wellness Practitioner Membership & Community | The Solas Guide";
@@ -35,7 +36,7 @@ const faqs = [
   },
   {
     question: "What happens if my application is unsuccessful?",
-    answer: `${membershipPromises[0]} ${membershipPromises[1]} ${membershipPromiseClose}`,
+    answer: membershipPromises[1],
   },
   {
     question: "Can I apply if I am based outside Bali?",
@@ -88,7 +89,7 @@ export default async function MembershipPage() {
           <h2 className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>The Solas Table</h2>
           <p className="rd-body">Bringing together practitioners from different disciplines to share experiences, learn about one another&apos;s work and build professional relationships.</p>
           <p className="rd-body">Over a shared meal, conversations happen that might not otherwise take place.</p>
-          <p className="rd-note">[PLACEHOLDER: add verified captions for the last three Solas Tables from the attendance records. Do not list attendees or contact details. Do not show a table price.]</p>
+          <PreviewNote>Add verified captions for the last three Solas Tables from the attendance records. Do not list attendees or contact details. Do not show a table price.</PreviewNote>
           <div style={{ marginTop: "1.5rem" }}>
             {gathering ? <SiteSlot slot={gathering} image={images["11"]} /> : null}
           </div>
@@ -111,21 +112,21 @@ export default async function MembershipPage() {
           <p>Membership supports our independent editorial work, practitioner community and professional opportunities.</p>
           <p>It does not guarantee publication, favourable editorial coverage, introductions or work.</p>
           <ul style={{ marginTop: "1rem", paddingLeft: "1.1rem" }}>
-            {membershipPromises.map((promise) => <li key={promise} style={{ marginTop: "0.75rem" }}>{promise}</li>)}
+            <li style={{ marginTop: "0.75rem" }}>{membershipPromises[1]}</li>
+            <li style={{ marginTop: "0.75rem" }}>{membershipPromises[2]}</li>
           </ul>
-          <p style={{ marginTop: "1rem" }}>{membershipPromiseClose}</p>
           <p style={{ marginTop: "1.5rem" }}><Link className="rd-button rd-button-primary" href={applyHref}>Apply for membership</Link></p>
         </section>
 
         <section className="rd-frame rd-section">
           <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.5rem)" }}>Questions</h2>
-          <div style={{ marginTop: "1rem" }}>
+          <div className="rd-faq-list" style={{ marginTop: "1rem" }}>
             {faqs.map((item) => (
               <MembershipDisclosure key={item.question} title={item.question}><p>{item.answer}</p></MembershipDisclosure>
             ))}
           </div>
-          <p className="rd-body" style={{ marginTop: "1rem" }}>
-            <Link href="/working-in-bali">Working in Bali briefing</Link>
+          <p style={{ marginTop: "1.5rem" }}>
+            <Link className="rd-text-link" href="/working-in-bali">Working in Bali briefing</Link>
           </p>
         </section>
 
