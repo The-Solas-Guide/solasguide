@@ -181,7 +181,7 @@ function Featured({ featured, unavailable }: { featured: Practitioner[]; unavail
                       fill
                       className="object-cover"
                       style={{ objectPosition: portraitObjectPosition(practitioner.imageFocalX, practitioner.imageFocalY) }}
-                      sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 22vw"
+                      sizes="(max-width: 1023px) 46vw, 24vw"
                     />
                   ) : (
                     <p className="rd-note">[PLACEHOLDER: existing portrait not available]</p>
