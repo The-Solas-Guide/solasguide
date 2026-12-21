@@ -93,7 +93,6 @@ export default async function MembershipPage() {
             <div>
               <h3 className="rd-display" style={{ marginTop: 0 }}>Supporting the people who support others.</h3>
               <p>Through workshops, guest speakers and professional conversations, we create opportunities for practitioners to learn from people with relevant experience and from one another.</p>
-              <p>Nikki Heyder’s Business Sustainability Blueprint workshop is one example.</p>
             </div>
             {workshop ? <SiteSlot slot={workshop} image={images["12"]} /> : null}
           </div>
