@@ -6,8 +6,9 @@ import { SiteSlot } from "@/components/redesign/site-slot";
 import { discussProgrammeHref, redesignDescription } from "@/lib/redesign-content";
 import { getAbsoluteUrl } from "@/lib/site-config";
 import { getSiteImageMap, siteSlot } from "@/lib/site-images";
-import { selectProgrammeSessionLeads } from "@/lib/programme-practitioners";
-import { getPublishedPractitioners, portraitObjectPosition, type Practitioner } from "@/lib/practitioners";
+import { getFeaturedPractitioners, getPublishedPractitioners, portraitObjectPosition, type Practitioner } from "@/lib/practitioners";
+
+const HOMEPAGE_FEATURED_LIMIT = 8;
 
 function picture(id: string, images: Awaited<ReturnType<typeof getSiteImageMap>>) {
   const defined = siteSlot(id);
@@ -29,7 +30,7 @@ function YpoQuote({ quote }: { quote: string }) {
 export async function HomeRedesign() {
   const images = await getSiteImageMap();
   const result = await getPublishedPractitioners();
-  const featured = result.data ? selectProgrammeSessionLeads(result.data) : [];
+  const featured = result.data ? getFeaturedPractitioners(result.data).slice(0, HOMEPAGE_FEATURED_LIMIT) : [];
 
   return (
     <RedesignShell>
@@ -159,20 +160,19 @@ function Featured({ featured, unavailable }: { featured: Practitioner[]; unavail
       {unavailable ? (
         <p className="rd-note">[PLACEHOLDER: practitioner profiles could not be loaded.]</p>
       ) : (
-        <div className="rd-people" style={{ marginTop: "2.5rem" }}>
+        <div className="rd-people">
           {featured.map((practitioner) => (
             <article key={practitioner.slug}>
-              <Link href={`/practitioners/${practitioner.slug}`} style={{ display: "block" }}>
+              <Link href={`/practitioners/${practitioner.slug}`}>
                 <div className="rd-portrait">
                   {practitioner.image ? (
                     <Image
                       src={practitioner.image}
                       alt={practitioner.imageAlt ?? ""}
                       fill
-                      priority
                       className="object-cover"
                       style={{ objectPosition: portraitObjectPosition(practitioner.imageFocalX, practitioner.imageFocalY) }}
-                      sizes="(max-width: 899px) 92vw, 400px"
+                      sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 22vw"
                     />
                   ) : (
                     <p className="rd-note">[PLACEHOLDER: existing portrait not available]</p>
