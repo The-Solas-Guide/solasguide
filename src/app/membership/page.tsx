@@ -89,10 +89,14 @@ export default async function MembershipPage() {
           <p className="rd-body">Bringing together practitioners from different disciplines to share experiences, learn about one another&apos;s work and build professional relationships.</p>
           <p className="rd-body">Over a shared meal, conversations happen that might not otherwise take place.</p>
           <PreviewNote>Add verified captions for the last three Solas Tables from the attendance records. Do not list attendees or contact details. Do not show a table price.</PreviewNote>
-          <h3 className="rd-display" style={{ marginTop: "2.5rem" }}>Supporting the people who support others.</h3>
-          <p>Through workshops, guest speakers and professional conversations, we create opportunities for practitioners to learn from people with relevant experience and from one another.</p>
-          <p>Nikki Heyder’s Business Sustainability Blueprint workshop is one example.</p>
-          {workshop ? <div style={{ marginTop: "1.25rem" }}><SiteSlot slot={workshop} image={images["12"]} /></div> : null}
+          <div className="rd-split-inner" style={{ marginTop: "2.5rem" }}>
+            <div>
+              <h3 className="rd-display" style={{ marginTop: 0 }}>Supporting the people who support others.</h3>
+              <p>Through workshops, guest speakers and professional conversations, we create opportunities for practitioners to learn from people with relevant experience and from one another.</p>
+              <p>Nikki Heyder’s Business Sustainability Blueprint workshop is one example.</p>
+            </div>
+            {workshop ? <SiteSlot slot={workshop} image={images["12"]} /> : null}
+          </div>
         </section>
 
         <section className="rd-frame rd-section" id="membership-terms">
