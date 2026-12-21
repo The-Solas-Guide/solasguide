@@ -72,15 +72,24 @@ export async function HomeRedesign() {
             Selected experience
           </h2>
           <div className="rd-logo-strip">
-            <span className="rd-org-logo">
-              <Image src="/brand/proof/ypo.png" alt="YPO" width={253} height={96} />
-            </span>
-            <span className="rd-org-logo">
-              <Image src="/brand/proof/green-school.png" alt="Green School Bali" width={196} height={96} />
-            </span>
-            <span className="rd-org-logo rd-org-logo-stack">
-              <Image src="/brand/proof/ubud-writers-festival-wordmark.png" alt="Ubud Writers & Readers Festival" width={127} height={122} />
-            </span>
+            <figure className="rd-logo-item">
+              <span className="rd-org-logo">
+                <Image src="/brand/proof/ypo.png" alt="YPO" width={253} height={96} />
+              </span>
+              <figcaption>Facilitation &amp; practitioner curation</figcaption>
+            </figure>
+            <figure className="rd-logo-item">
+              <span className="rd-org-logo">
+                <Image src="/brand/proof/green-school.png" alt="Green School Bali" width={196} height={96} />
+              </span>
+              <figcaption>Relationship workshops</figcaption>
+            </figure>
+            <figure className="rd-logo-item">
+              <span className="rd-org-logo rd-org-logo-stack">
+                <Image src="/brand/proof/ubud-writers-festival-wordmark.png" alt="Ubud Writers & Readers Festival" width={127} height={122} />
+              </span>
+              <figcaption>Human Library collaboration</figcaption>
+            </figure>
           </div>
           <YpoQuote quote="“Two of the best sessions we’ve ever had in YPO.”" />
         </section>

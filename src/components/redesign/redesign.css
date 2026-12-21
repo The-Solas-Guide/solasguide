@@ -758,11 +758,33 @@
 }
 
 .rd-logo-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.25rem 2rem;
+  display: grid;
+  gap: 1.5rem;
   margin-top: 1.5rem;
+}
+
+.rd-logo-item {
+  display: grid;
+  grid-template-rows: 4.75rem auto;
+  gap: 0.55rem;
+  align-content: start;
+  margin: 0;
+  min-width: 0;
+}
+
+.rd-logo-item .rd-org-logo {
+  align-self: end;
+}
+
+.rd-logo-item figcaption {
+  margin: 0;
+  max-width: 14.5rem;
+  color: var(--brand-olive);
+  font-family: var(--rd-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
 }
 
 .rd-logo-strip .rd-org-logo {
@@ -773,6 +795,14 @@
 .rd-logo-strip .rd-org-logo-stack {
   width: 4.75rem;
   height: 4.75rem;
+}
+
+@media (min-width: 640px) {
+  .rd-logo-strip {
+    grid-template-columns: repeat(3, max-content);
+    gap: 1.5rem 2.75rem;
+    align-items: start;
+  }
 }
 
 .rd-quote {
