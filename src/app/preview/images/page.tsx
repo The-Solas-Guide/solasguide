@@ -18,8 +18,8 @@ export default async function PreviewImagesPage() {
       <main id="main-content" className="rd-frame rd-section">
         <h1 className="rd-display" style={{ margin: 0, fontSize: "clamp(2rem, 5vw, 3.25rem)" }}>Add photographs</h1>
         <div className="rd-body" style={{ marginTop: "1rem" }}>
-          <p>Each photograph is labelled IMAGE 01 to IMAGE 12, and the same number is used on the website.</p>
-          <p>Upload a JPG, PNG, or WebP under 10MB, and the site uses it wherever that image appears.</p>
+          <p>Each photograph has its own slot number matching the website.</p>
+          <p>Upload a JPG, PNG, or WebP under 10MB, and the site uses it wherever that slot appears.</p>
         </div>
         <ImageManager
           slots={siteSlots.map((slot) => {

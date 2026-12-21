@@ -63,7 +63,7 @@ export function ImageManager({ slots }: { slots: Row[] }) {
     <div className="rd-uploader">
       <div className="rd-uploader-filters" role="tablist" aria-label="Filter images by page">
         <button type="button" role="tab" aria-selected={page === "All"} className={page === "All" ? "rd-uploader-filter is-active" : "rd-uploader-filter"} onClick={() => setPage("All")}>
-          All (12)
+          All ({slots.length})
         </button>
         {pages.map((item) => (
           <button key={item} type="button" role="tab" aria-selected={page === item} className={page === item ? "rd-uploader-filter is-active" : "rd-uploader-filter"} onClick={() => setPage(item)}>

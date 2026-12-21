@@ -116,22 +116,16 @@ export default async function ProgrammesPage() {
           <p className="rd-eyebrow">Selected experience</p>
           <h2 className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Our work in practice.</h2>
           <p className="rd-body">Selected facilitation, programme contributions and collaborations by our founder and The Solas Guide.</p>
-          <article style={{ marginTop: "2.5rem" }}>
-            <div className="rd-split-inner">
-              {picture("07", images)}
-              <div>
-                <p className="rd-eyebrow">Professional groups</p>
-                <h3 className="rd-display" style={{ fontSize: "clamp(1.75rem, 3vw, 2.25rem)" }}>YPO</h3>
-                <p>Facilitation &amp; practitioner curation</p>
-                <p>Working with the retreat organisers, Jitesh facilitated a couples connection session and sourced specialist practitioners to contribute to the wider programme.</p>
-                <p>The experience brought relationship education and personal development into a professional retreat setting.</p>
-                <Quote quote="“There are absolutely wonderful comments on our group, even from the sceptics.”" />
-              </div>
-            </div>
+          <article style={{ marginTop: "2.5rem", maxWidth: "40rem" }}>
+            <p className="rd-eyebrow">Professional groups</p>
+            <h3 className="rd-display" style={{ fontSize: "clamp(1.75rem, 3vw, 2.25rem)" }}>YPO</h3>
+            <p>Facilitation &amp; practitioner curation</p>
+            <p>Working with the retreat organisers, Jitesh facilitated a couples connection session and sourced specialist practitioners to contribute to the wider programme.</p>
+            <p>The experience brought relationship education and personal development into a professional retreat setting.</p>
+            <Quote quote="“There are absolutely wonderful comments on our group, even from the sceptics.”" />
           </article>
           <div className="rd-features" style={{ marginTop: "2.5rem" }}>
             <article>
-              {picture("08", images)}
               <p className="rd-eyebrow">Relationships &amp; community</p>
               <h3 className="rd-display">Green School Bali</h3>
               <p>Lovers &amp; Fighters · Are We Good?</p>
@@ -139,7 +133,6 @@ export default async function ProgrammesPage() {
               <p>These were community contributions, not commercial Solas Guide engagements.</p>
             </article>
             <article>
-              {picture("09", images)}
               <p className="rd-eyebrow">Cultural &amp; professional collaboration</p>
               <h3 className="rd-display">Ubud Writers &amp; Readers Festival</h3>
               <p>Human Library · October 2026</p>

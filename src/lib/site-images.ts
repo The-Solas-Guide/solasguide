@@ -130,48 +130,6 @@ export const siteSlots: readonly SiteSlot[] = [
   },
   {
     ...slot(
-      "07",
-      "Programmes",
-      "An original approved photograph of Jitesh facilitating the couples connection session, or participants engaged in the actual YPO experience.",
-      "The photograph should be from the actual engagement. No YPO photograph is on file yet.",
-      "4:3",
-      "Authentic photograph required.",
-    ),
-    title: "YPO engagement",
-    placements: [
-      { page: "Programmes", section: "YPO", href: "/programmes#selected-experience", order: 4 },
-    ],
-  },
-  {
-    ...slot(
-      "08",
-      "Programmes",
-      "An original photograph from one of the Green School workshops, or an approved photograph of the relevant venue.",
-      "The workshop itself, not a stock classroom.",
-      "4:3",
-      "Authentic photograph required.",
-    ),
-    title: "Green School Bali",
-    placements: [
-      { page: "Programmes", section: "Green School Bali", href: "/programmes#selected-experience", order: 5 },
-    ],
-  },
-  {
-    ...slot(
-      "09",
-      "Programmes",
-      "An original photograph from the Human Library, featuring the practitioners and the audience or participants.",
-      "Kartika Alexandra and Ibu Ida Resi Alit, with the people they were in conversation with.",
-      "4:3",
-      "Authentic photograph required.",
-    ),
-    title: "Ubud Writers & Readers Festival",
-    placements: [
-      { page: "Programmes", section: "Ubud Writers & Readers Festival", href: "/programmes#selected-experience", order: 6 },
-    ],
-  },
-  {
-    ...slot(
       "10",
       "Programmes and about",
       "A professional environmental portrait of Jitesh Patel.",
@@ -181,22 +139,8 @@ export const siteSlots: readonly SiteSlot[] = [
     ),
     title: "Jitesh Patel portrait",
     placements: [
-      { page: "Programmes", section: "Your point of contact", href: "/programmes#enquire", order: 7 },
+      { page: "Programmes", section: "Your point of contact", href: "/programmes#enquire", order: 4 },
       { page: "About", section: "Jitesh Patel", href: "/about", order: 2 },
-    ],
-  },
-  {
-    ...slot(
-      "11",
-      "Membership",
-      "An authentic photograph from one of the previous Solas Table gatherings.",
-      "Genuine conversations, shared meals and practitioner interaction. Do not show private contact details.",
-      "4:3",
-      "Authentic photograph required.",
-    ),
-    title: "Solas Table gathering",
-    placements: [
-      { page: "Membership", section: "The Solas Table", href: "/membership", order: 2 },
     ],
   },
   {
@@ -210,7 +154,7 @@ export const siteSlots: readonly SiteSlot[] = [
     ),
     title: "Professional development workshop",
     placements: [
-      { page: "Membership", section: "Supporting the people who support others.", href: "/membership", order: 3 },
+      { page: "Membership", section: "Supporting the people who support others.", href: "/membership", order: 2 },
     ],
   },
 ];
