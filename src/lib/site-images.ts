@@ -177,10 +177,25 @@ function supabaseUrl() {
   return process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "") ?? "";
 }
 
-function publicObjectUrl(path: string) {
+function versionToken(file: {
+  updated_at?: string | null;
+  created_at?: string | null;
+  metadata?: { eTag?: string } | null;
+}) {
+  const stamp = file.updated_at || file.created_at || "";
+  const parsed = Date.parse(stamp);
+  const etag = file.metadata?.eTag?.replace(/[^a-zA-Z0-9]/g, "") ?? "";
+  if (Number.isFinite(parsed) && etag) return `${parsed}${etag}`;
+  if (Number.isFinite(parsed)) return String(parsed);
+  if (etag) return etag;
+  return String(Date.now());
+}
+
+function publicObjectUrl(path: string, version?: string) {
   const base = supabaseUrl();
   if (!base) return "";
-  return `${base}/storage/v1/object/public/site-images/${path}`;
+  const url = `${base}/storage/v1/object/public/site-images/${path}`;
+  return version ? `${url}?v=${version}` : url;
 }
 
 function objectName(slotId: string, ext: string, focal: Focal) {
@@ -208,7 +223,7 @@ async function listSlotFiles(client: StorageClient) {
   if (listed.error || !listed.data) return [];
   return listed.data.flatMap((file) => {
     const parsed = parseSlotFile(file.name);
-    return parsed ? [{ ...parsed, name: file.name }] : [];
+    return parsed ? [{ ...parsed, name: file.name, version: versionToken(file) }] : [];
   });
 }
 
@@ -219,7 +234,7 @@ export async function getSiteImageMap(): Promise<Record<string, SiteImageRecord>
   const map: Record<string, SiteImageRecord> = {};
   for (const file of files) {
     if (!siteSlot(file.id)) continue;
-    map[file.id] = { url: publicObjectUrl(file.name), focal: file.focal };
+    map[file.id] = { url: publicObjectUrl(file.name, file.version), focal: file.focal };
   }
   return map;
 }
