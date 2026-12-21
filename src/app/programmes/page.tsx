@@ -4,6 +4,7 @@ import { PageHero } from "@/components/redesign/blocks";
 import { EnquireForm } from "@/components/redesign/enquire-form";
 import { RedesignShell } from "@/components/redesign/shell";
 import { SiteSlot } from "@/components/redesign/site-slot";
+import { bookCallHref } from "@/lib/membership-content";
 import { getSiteImageMap, siteSlot } from "@/lib/site-images";
 
 export const metadata: Metadata = {
@@ -25,31 +26,38 @@ function picture(id: string, images: Awaited<ReturnType<typeof getSiteImageMap>>
   return <SiteSlot slot={defined} image={images[id]} />;
 }
 
+const expertise = [
+  ["Leadership & personal development", "Leadership styles, values and self-awareness."],
+  ["Relationships & group dynamics", "Communication, connection and facilitated conversations."],
+  ["Resilience & wellbeing", "Managing pressure, recovery and sustainable performance."],
+  ["Experiential learning", "Facilitated group activities and opportunities to explore new perspectives."],
+  ["Mind-body practices", "Movement, breathwork and meditation."],
+  ["Cultural experiences", "Selected experiences rooted in Bali's culture and traditions."],
+] as const;
+
 export default async function ProgrammesPage() {
   const images = await getSiteImageMap();
   return (
     <RedesignShell>
       <main id="main-content">
         <PageHero
-          eyebrow="Bespoke programmes"
-          title="Bespoke programmes for professional groups."
+          title="Programmes designed around your group."
           imageId="05"
           images={images}
           primary={{ href: "#enquire", label: "Discuss your programme" }}
           variant="banner"
         >
-          <p>From a single facilitated session to a multi-day retreat, we design programmes around your group&apos;s objectives, bringing together experienced practitioners and facilitators suited to the people taking part.</p>
+          <p>We design and coordinate bespoke programmes for leadership teams, YPO chapters and forums, corporate groups and retreat organisers. From a single workshop to a multi-day retreat, we bring together the expertise your group needs.</p>
         </PageHero>
 
         <section className="rd-frame rd-section">
-          <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Who we work with.</h2>
+          <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Who we work with</h2>
           <article id="leadership" style={{ marginTop: "2rem" }}>
             <div className="rd-split-inner">
               <div>
                 <h3 className="rd-display" style={{ fontSize: "clamp(1.5rem, 2vw, 2rem)" }}>Leadership &amp; professional groups</h3>
-                <p>For YPO chapters and forums, leadership teams, corporate groups and professional communities.</p>
-                <p>We design programmes that create space for personal development, stronger connections, new perspectives and conversations that are difficult to make time for in everyday life.</p>
-                <p>Each programme is shaped around the group&apos;s objectives and dynamics.</p>
+                <p>For leadership teams, YPO chapters and forums, corporate groups and professional communities.</p>
+                <p>We design programmes that give groups time to explore new perspectives, strengthen relationships and address the personal and professional challenges that matter to them.</p>
                 <p><Link className="rd-text-link" href="#enquire">Discuss your group&apos;s plans</Link></p>
               </div>
               {picture("02", images)}
@@ -59,9 +67,8 @@ export default async function ProgrammesPage() {
             <div className="rd-split-inner rd-split-flip">
               <div>
                 <h3 className="rd-display" style={{ fontSize: "clamp(1.35rem, 2vw, 1.75rem)" }}>Retreat organisers &amp; travel partners</h3>
-                <p>For retreat organisers, travel advisors and hospitality partners seeking trusted practitioners and distinctive experiences.</p>
-                <p>We can help design your programme, select suitable practitioners and coordinate agreed elements of the experience.</p>
-                <p>Whether you need support with one session or a wider programme, we shape our involvement around your needs.</p>
+                <p>We help retreat organisers, travel advisors and hospitality partners find suitable practitioners and develop programmes that reflect the needs of their guests.</p>
+                <p>Our involvement can range from sourcing a particular specialist to designing and coordinating the agreed programme.</p>
                 <p><Link className="rd-text-link" href="#enquire">Discuss your retreat</Link></p>
               </div>
               {picture("06", images)}
@@ -70,79 +77,91 @@ export default async function ProgrammesPage() {
         </section>
 
         <section className="rd-frame rd-section">
-          <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>The right expertise for your group.</h2>
-          <div className="rd-split-inner" style={{ marginTop: "1.5rem" }}>
-            <div>
-              <p>Depending on your objectives, a programme may draw on expertise across:</p>
-              <ul className="rd-plain-list">
-                <li>Leadership and personal development.</li>
-                <li>Relationships and group dynamics.</li>
-                <li>Resilience and sustainable performance.</li>
-                <li>Reflection and renewal.</li>
-                <li>Mind-body practices.</li>
-                <li>Cultural and experiential learning.</li>
-              </ul>
-            </div>
-            <div>
-              <p>The focus is not simply on filling a schedule. Each experience should contribute to what the group wants to achieve.</p>
-              <p style={{ marginTop: "1.25rem" }}>Single experiences · Full-day programmes · Multi-day retreats</p>
-            </div>
+          <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>What a programme can include</h2>
+          <p className="rd-body" style={{ marginTop: "1rem" }}>Depending on your group&apos;s interests and objectives, we can bring together expertise across a range of disciplines.</p>
+          <div className="rd-expertise">
+            {expertise.map(([heading, copy]) => (
+              <article key={heading}>
+                <h3 className="rd-display">{heading}</h3>
+                <p>{copy}</p>
+              </article>
+            ))}
           </div>
+          <p style={{ marginTop: "1.5rem" }}>Single experiences · Full-day programmes · Multi-day retreats</p>
         </section>
 
         <section className="rd-frame rd-section">
-          <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>How we work.</h2>
+          <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>How we work</h2>
           <ol className="rd-steps rd-steps-4">
-            <li><p className="rd-eyebrow">01</p><h3 className="rd-display">Understand</h3><p>We start by understanding your group, your plans and what you want to achieve.</p></li>
-            <li><p className="rd-eyebrow">02</p><h3 className="rd-display">Design</h3><p>We shape a programme around your objectives, considering its structure, experiences and pace.</p></li>
-            <li><p className="rd-eyebrow">03</p><h3 className="rd-display">Select</h3><p>We identify practitioners and facilitators whose expertise and approach are appropriate to the group.</p></li>
-            <li><p className="rd-eyebrow">04</p><h3 className="rd-display">Bring it together</h3><p>We brief practitioners, coordinate agreed elements and provide the level of support required.</p></li>
+            <li><p className="rd-eyebrow">01</p><h3 className="rd-display">Understand</h3><p>Establish your group&apos;s objectives, requirements, dates and budget.</p></li>
+            <li><p className="rd-eyebrow">02</p><h3 className="rd-display">Design</h3><p>Develop a programme around the time available and what you want to achieve.</p></li>
+            <li><p className="rd-eyebrow">03</p><h3 className="rd-display">Select</h3><p>Recommend and brief practitioners suited to your group&apos;s needs.</p></li>
+            <li><p className="rd-eyebrow">04</p><h3 className="rd-display">Coordinate</h3><p>Bring together the agreed programme elements and support delivery.</p></li>
           </ol>
-          <p className="rd-body" style={{ marginTop: "2rem" }}>We know the people behind the programmes.</p>
-          <p className="rd-body">Our recommendations are informed by the time we spend getting to know practitioners, reviewing their experience and understanding how they work.</p>
-          <p className="rd-body">This allows us to select people for their suitability to your group, rather than simply the services they offer.</p>
-          <p style={{ marginTop: "1.25rem" }}><Link className="rd-text-link" href="/practitioners">Explore our practitioners</Link></p>
+          <div className="rd-statement">
+            <p className="rd-display">We know the people behind the programmes.</p>
+            <p>Our recommendations are informed by our editorial review of practitioners, our conversations with them and our understanding of how they work.</p>
+            <p>We select people for their suitability to your group, not simply the services they offer.</p>
+            <p><Link className="rd-text-link" href="/practitioners">Meet our practitioners</Link></p>
+          </div>
         </section>
 
         <section id="selected-experience" className="rd-frame rd-section">
           <p className="rd-eyebrow">Selected experience</p>
           <h2 className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Our work in practice.</h2>
           <p className="rd-body">Selected facilitation, programme contributions and collaborations by our founder and The Solas Guide.</p>
-          <div className="rd-cases">
+          <article className="rd-case-feature">
+            <div className="rd-split-inner">
+              <div>
+                <p className="rd-eyebrow">Professional groups</p>
+                <h3 className="rd-display">YPO</h3>
+                <p>Facilitation &amp; practitioner curation</p>
+                <p>Jitesh facilitated a couples connection session for 30 couples at a YPO leadership retreat. His work with YPO has also included identifying and sourcing specialist practitioners.</p>
+                <figure className="rd-quote">
+                  <blockquote>
+                    <p>“There are absolutely wonderful comments on our group, even from the sceptics.”</p>
+                  </blockquote>
+                  <figcaption>— YPO Retreat Leadership Team</figcaption>
+                </figure>
+              </div>
+              {picture("07", images)}
+            </div>
+          </article>
+          <div className="rd-support-cases">
             <article>
-              <p className="rd-eyebrow">PROFESSIONAL GROUPS</p>
-              <h3 className="rd-display">YPO</h3>
-              <p>Couples connection &amp; practitioner sourcing</p>
-              <p>Facilitated a couples connection programme for 30 couples as part of a YPO leadership retreat. Additional work included identifying and sourcing specialist practitioners for a smaller couples programme.</p>
-            </article>
-            <article>
-              <p className="rd-eyebrow">COMMUNITY &amp; RELATIONSHIPS</p>
+              <p className="rd-eyebrow">Community &amp; relationships</p>
               <h3 className="rd-display">Green School Bali</h3>
               <p>Lovers &amp; Fighters · Are We Good?</p>
-              <p>Designed and facilitated relationship workshops for the Green School community, combining research-informed relationship tools with practical exercises to help couples better understand one another, navigate conflict and strengthen their connection.</p>
+              <p>Jitesh designed and facilitated two relationship workshops for the Green School community, exploring communication, conflict and connection through research-informed tools and practical exercises.</p>
             </article>
             <article>
-              <p className="rd-eyebrow">CULTURAL &amp; PROFESSIONAL COLLABORATION</p>
+              <p className="rd-eyebrow">Cultural collaboration</p>
               <h3 className="rd-display">Ubud Writers &amp; Readers Festival</h3>
               <p>Human Library · October 2026</p>
-              <p>Hosted Human Library conversations at the festival, bringing together Solas Guide members Kartika Alexandra and Ibu Ida Resi Alit for What We Learn From Each Other, a conversation exploring their different approaches to wellness and what practitioners can learn from one another.</p>
+              <p>Jitesh hosted Human Library conversations featuring Solas Guide members Kartika Alexandra and Ibu Ida Resi Alit, bringing their different perspectives and practices to the festival audience.</p>
             </article>
           </div>
         </section>
 
         <section id="enquire" className="rd-frame rd-section">
-          <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Discuss your next programme.</h2>
-          <p className="rd-body">Whether you have a clear brief or are still exploring ideas, we would be happy to discuss what might work for your group.</p>
+          <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Discuss your programme.</h2>
+          <p className="rd-body">Whether you have a clear brief or are still exploring ideas, we&apos;d be happy to discuss what might work for your group.</p>
           <div style={{ marginTop: "1.5rem" }}>
             <EnquireForm />
           </div>
+          <p style={{ marginTop: "1.25rem" }}>
+            Prefer to speak directly?{" "}
+            <a className="rd-text-link" href={bookCallHref} target="_blank" rel="noopener noreferrer">Book a discovery call.</a>
+          </p>
           <div className="rd-split-inner rd-contact-split">
             {picture("10", images)}
             <div>
               <p className="rd-eyebrow">Your point of contact</p>
-              <p>Jitesh Patel, founder of The Solas Guide, brings over 20 years of business and organisational change experience, including work with Chanel and leading international law firms.</p>
-              <p>A certified Gottman Seven Principles Leader and experienced facilitator, he combines his corporate background with an independently reviewed practitioner network to design programmes around the needs of professional groups.</p>
-              <p>Jitesh works directly with organisers from the initial conversation through to programme design and agreed delivery.</p>
+              <h3 className="rd-display">Jitesh Patel</h3>
+              <p>Founder, The Solas Guide</p>
+              <p>Jitesh brings over 20 years of experience in business and organisational change, having worked with international organisations across multiple sectors.</p>
+              <p>A Gottman Seven Principles Leader with experience in facilitation and practitioner curation, he combines his corporate background with an independently reviewed practitioner network.</p>
+              <p>He works directly with organisers from the initial conversation through to programme design and agreed delivery.</p>
             </div>
           </div>
         </section>

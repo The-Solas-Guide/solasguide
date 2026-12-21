@@ -16,6 +16,9 @@ export type SiteSlot = ImageBrief & {
   placements: SitePlacement[];
   defaultSrc?: string;
   note?: string;
+  placeholderTitle?: string;
+  placeholderDescription?: string;
+  placeholderAspect?: string;
 };
 
 const slot = (
@@ -43,14 +46,16 @@ export const siteSlots: readonly SiteSlot[] = [
     ...slot(
       "01",
       "Homepage",
-      "A small group of experienced professionals engaged in a facilitated conversation in a beautiful Bali setting.",
-      "Natural interaction, mature participants, thoughtful expressions and understated surroundings. Keep essential faces within the central area for cropping.",
+      "An experienced facilitator working with a small group of professionals in a refined Bali setting.",
+      "Genuine conversation, participation and natural interaction. Warm, sophisticated documentary photography. Avoid posed corporate imagery and conventional yoga retreat imagery.",
       "4:5",
       "Authentic photograph preferred.",
     ),
-    defaultSrc: "/images/editorial/solas-hero-pavilion.webp",
-    note: "IMAGE 01 is the intended final photograph. This frame currently shows the live homepage hero.",
-    title: "Homepage hero",
+    title: "Professional group experience",
+    placeholderTitle: "IMAGE 01 — Professional group experience",
+    placeholderDescription:
+      "An experienced facilitator working with a small group of professionals in a refined Bali setting. Genuine conversation, participation and natural interaction. Warm, sophisticated documentary photography. Avoid posed corporate imagery and conventional yoga retreat imagery.",
+    placeholderAspect: "Aspect ratio: 4:5 portrait. Authentic photograph preferred.",
     placements: [
       { page: "Homepage", section: "Trusted practitioners. Thoughtfully designed programmes.", href: "/", order: 1 },
     ],
@@ -74,12 +79,16 @@ export const siteSlots: readonly SiteSlot[] = [
     ...slot(
       "03",
       "Homepage and about",
-      "An environmental portrait of an experienced practitioner in their working space.",
-      "Natural light, individual character and quiet professional confidence.",
+      "An environmental portrait of an established Solas Guide practitioner in their own professional setting.",
+      "Natural light, individual character and quiet confidence. Approved existing practitioner photography may be used.",
       "4:3",
       "Authentic photograph preferred. Reuse existing approved practitioner photography where appropriate.",
     ),
     title: "Practitioner portrait",
+    placeholderTitle: "IMAGE 03 — Practitioner portrait",
+    placeholderDescription:
+      "An environmental portrait of an established Solas Guide practitioner in their own professional setting. Natural light, individual character and quiet confidence. Approved existing practitioner photography may be used.",
+    placeholderAspect: "Aspect ratio: 4:3 landscape.",
     placements: [
       { page: "Homepage", section: "The practitioner guide", href: "/", order: 3 },
       { page: "About", section: "Wellness has grown. Trust needs to keep pace.", href: "/about", order: 1 },
@@ -96,7 +105,7 @@ export const siteSlots: readonly SiteSlot[] = [
     ),
     title: "Solas Table",
     placements: [
-      { page: "Homepage", section: "Good work deserves to be recognised.", href: "/", order: 4 },
+      { page: "Homepage", section: "A community beyond the Guide.", href: "/", order: 4 },
       { page: "Membership", section: "For practitioners committed to the quality of their work.", href: "/membership", order: 1 },
     ],
   },
@@ -111,7 +120,7 @@ export const siteSlots: readonly SiteSlot[] = [
     ),
     title: "Programmes top banner",
     placements: [
-      { page: "Programmes", section: "Bespoke programmes for professional groups.", href: "/programmes", order: 1 },
+      { page: "Programmes", section: "Programmes designed around your group.", href: "/programmes", order: 1 },
     ],
   },
   {
@@ -130,6 +139,24 @@ export const siteSlots: readonly SiteSlot[] = [
   },
   {
     ...slot(
+      "07",
+      "Programmes",
+      "An original photograph of Jitesh facilitating the couples connection session or participants engaged in the actual experience.",
+      "The photograph should demonstrate professional facilitation and genuine participant involvement.",
+      "4:3",
+      "Authentic photograph required.",
+    ),
+    title: "YPO engagement",
+    placeholderTitle: "IMAGE 07 — YPO engagement",
+    placeholderDescription:
+      "An original photograph of Jitesh facilitating the couples connection session or participants engaged in the actual experience. The photograph should demonstrate professional facilitation and genuine participant involvement.",
+    placeholderAspect: "Aspect ratio: 4:3 landscape. Authentic photograph required.",
+    placements: [
+      { page: "Programmes", section: "YPO", href: "/programmes#selected-experience", order: 4 },
+    ],
+  },
+  {
+    ...slot(
       "10",
       "Programmes and about",
       "A professional environmental portrait of Jitesh Patel.",
@@ -139,22 +166,76 @@ export const siteSlots: readonly SiteSlot[] = [
     ),
     title: "Jitesh Patel portrait",
     placements: [
-      { page: "Programmes", section: "Your point of contact", href: "/programmes#enquire", order: 4 },
+      { page: "Programmes", section: "Your point of contact", href: "/programmes#enquire", order: 5 },
       { page: "About", section: "Jitesh Patel", href: "/about", order: 2 },
+    ],
+  },
+  {
+    ...slot(
+      "11a",
+      "Membership",
+      "An authentic photograph from an earlier Solas Table.",
+      "Practitioners engaged in conversation over a shared meal.",
+      "4:3",
+      "Authentic photograph required.",
+    ),
+    title: "Solas Table gathering",
+    placeholderTitle: "IMAGE 11A — Solas Table gathering",
+    placeholderDescription:
+      "An authentic photograph from an earlier Solas Table. Practitioners engaged in conversation over a shared meal.",
+    placeholderAspect: "Aspect ratio: 4:3 landscape.",
+    placements: [
+      { page: "Membership", section: "The Solas Table", href: "/membership", order: 2 },
+    ],
+  },
+  {
+    ...slot(
+      "11b",
+      "Membership",
+      "An authentic photograph from another gathering, showing different practitioners interacting naturally.",
+      "Different practitioners interacting naturally.",
+      "4:3",
+      "Authentic photograph required.",
+    ),
+    title: "Solas Table gathering",
+    placeholderTitle: "IMAGE 11B — Solas Table gathering",
+    placeholderDescription:
+      "An authentic photograph from another gathering, showing different practitioners interacting naturally.",
+    placeholderAspect: "Aspect ratio: 4:3 landscape.",
+    placements: [
+      { page: "Membership", section: "The Solas Table", href: "/membership", order: 3 },
+    ],
+  },
+  {
+    ...slot(
+      "11c",
+      "Membership",
+      "An authentic photograph from the December charity gathering showing the shared table, participants and atmosphere.",
+      "The shared table, participants and atmosphere.",
+      "4:3",
+      "Authentic photograph required.",
+    ),
+    title: "Solas Table at Sari Hati School",
+    placeholderTitle: "IMAGE 11C — Solas Table at Sari Hati School",
+    placeholderDescription:
+      "An authentic photograph from the December charity gathering showing the shared table, participants and atmosphere.",
+    placeholderAspect: "Aspect ratio: 4:3 landscape.",
+    placements: [
+      { page: "Membership", section: "The Solas Table", href: "/membership", order: 4 },
     ],
   },
   {
     ...slot(
       "12",
       "Membership",
-      "An original photograph or approved screenshot from the Nikki Heyder Business Sustainability Blueprint workshop, or another relevant Solas Guide learning event.",
-      "The workshop in progress, or an approved still from it.",
+      "An original photograph from a Solas Guide professional development gathering or learning event.",
+      "Practitioners in conversation or a learning session in progress. Do not imply a specific workshop unless the photograph is from that event.",
       "4:3",
       "Authentic photograph required.",
     ),
-    title: "Professional development workshop",
+    title: "Professional development",
     placements: [
-      { page: "Membership", section: "Supporting the people who support others.", href: "/membership", order: 2 },
+      { page: "Membership", section: "Learning from one another.", href: "/membership", order: 5 },
     ],
   },
 ];
@@ -203,7 +284,7 @@ function objectName(slotId: string, ext: string, focal: Focal) {
 }
 
 function parseSlotFile(name: string) {
-  const match = /^(0[1-9]|1[0-2])(?:\.(top|bottom))?\.(jpg|png|webp)$/.exec(name);
+  const match = /^(11[abc]|0[1-9]|1[0-2])(?:\.(top|bottom))?\.(jpg|png|webp)$/.exec(name);
   if (!match) return null;
   const focal: Focal = match[2] === "top" || match[2] === "bottom" ? match[2] : "center";
   return { id: match[1], ext: match[3], focal };

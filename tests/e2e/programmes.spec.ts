@@ -23,7 +23,7 @@ for (const width of [1440, 390]) {
       });
     });
     await page.goto("/programmes");
-    await expect(page.getByRole("heading", { level: 1, name: "Bespoke programmes for professional groups." })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Programmes designed around your group." })).toBeVisible();
     await expect(page).toHaveTitle("Leadership Retreats & Bespoke Wellness Programmes in Bali | The Solas Guide");
     await expect(page.getByText("December 2024")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "How a three-day programme unfolds" })).toHaveCount(0);
@@ -40,19 +40,19 @@ for (const width of [1440, 390]) {
     expect(programmeHtml).not.toContain("447793050098");
     expect(programmeHtml).not.toContain("6281330631030");
     expect(programmeHtml).not.toContain("wa.me");
-    await page.getByRole("button", { name: "Discuss your programme", exact: true }).click();
+    await page.getByRole("button", { name: "Send enquiry", exact: true }).click();
     expect(await page.getByLabel("Name", { exact: true }).evaluate((input: HTMLInputElement) => input.validity.valueMissing)).toBe(true);
     expect(submissions).toHaveLength(0);
     await fillProgrammeEnquiry(page);
-    await page.getByRole("button", { name: "Discuss your programme", exact: true }).click();
+    await page.getByRole("button", { name: "Send enquiry", exact: true }).click();
     expect(submissions).toHaveLength(0);
     await page.getByRole("checkbox", { name: /may contact me/ }).check();
-    await page.getByRole("button", { name: "Discuss your programme", exact: true }).click();
+    await page.getByRole("button", { name: "Send enquiry", exact: true }).click();
     await expect(page.getByRole("form", { name: "Programme enquiry" }).getByRole("alert")).toContainText("Please try again.");
     await expect(page.getByLabel("Name", { exact: true })).toHaveValue("Programme Test");
     await expect(page.getByLabel("Tell us about your plans", { exact: true })).toHaveValue("A shared experience for twelve people.");
-    await page.getByRole("button", { name: "Discuss your programme", exact: true }).click();
-    await expect(page.locator("#enquire").getByRole("status")).toContainText("Thank you. Your enquiry is with us.");
+    await page.getByRole("button", { name: "Send enquiry", exact: true }).click();
+    await expect(page.locator("#enquire").getByRole("status")).toContainText("Thank you for getting in touch. We'll be in touch to discuss your plans.");
     expect(submissions).toHaveLength(2);
     expect(submissions[1]).toEqual(submissions[0]);
     expect(submissions[1]).toMatchObject({
@@ -74,11 +74,11 @@ test("a changed saved submission requires an explicit new enquiry", async ({ pag
   await page.goto("/programmes");
   await fillProgrammeEnquiry(page);
   await page.getByRole("checkbox", { name: /may contact me/ }).check();
-  await page.getByRole("button", { name: "Discuss your programme", exact: true }).click();
+  await page.getByRole("button", { name: "Send enquiry", exact: true }).click();
   await page.getByRole("button", { name: "Start a new enquiry with these details" }).click();
   await expect(page.getByLabel("Name", { exact: true })).toHaveValue("Programme Test");
-  await page.getByRole("button", { name: "Discuss your programme", exact: true }).click();
-  await expect(page.locator("#enquire").getByRole("status")).toContainText("Your enquiry is with us");
+  await page.getByRole("button", { name: "Send enquiry", exact: true }).click();
+  await expect(page.locator("#enquire").getByRole("status")).toContainText("Thank you for getting in touch.");
   expect(tokens[1]).not.toBe(tokens[0]);
 });
 

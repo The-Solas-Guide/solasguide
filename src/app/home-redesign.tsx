@@ -23,6 +23,7 @@ function YpoQuote({ quote }: { quote: string }) {
         <p>{quote}</p>
       </blockquote>
       <figcaption>— YPO Retreat Leadership Team</figcaption>
+      <p className="rd-quote-note">Feedback on two sessions delivered by the retreat facilitation team.</p>
     </figure>
   );
 }
@@ -57,7 +58,7 @@ export async function HomeRedesign() {
               Thoughtfully designed programmes.
             </h1>
             <p className="rd-body" style={{ marginTop: "1.25rem" }}>
-              The Solas Guide independently reviews wellness practitioners and brings their expertise together to design bespoke programmes for leadership teams, professional groups and retreat organisers.
+              We independently review wellness practitioners and bring their expertise together to create bespoke programmes for leadership teams, professional groups and retreat organisers.
             </p>
             <div className="rd-actions">
               <Link className="rd-button rd-button-primary" href={discussProgrammeHref}>Discuss your programme</Link>
@@ -94,21 +95,18 @@ export async function HomeRedesign() {
           <YpoQuote quote="“Two of the best sessions we’ve ever had in YPO.”" />
         </section>
 
-        <section className="rd-frame rd-section" aria-labelledby="propositions-heading">
-          <h2 id="propositions-heading" className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>
-            The right people. The right experience.
-          </h2>
-          <div className="rd-features" style={{ marginTop: "2rem" }}>
+        <section className="rd-frame rd-section" aria-label="Bespoke programmes and the practitioner guide">
+          <div className="rd-features">
             <article>
               {picture("02", images)}
               <h3 className="rd-display">Bespoke programmes</h3>
-              <p>We design programmes for leadership teams, corporate groups and retreat organisers, selecting practitioners and experiences suited to your group&apos;s needs.</p>
+              <p>Programme design, practitioner selection and coordination for professional groups and retreat organisers.</p>
               <p><Link className="rd-text-link" href="/programmes">Explore programmes</Link></p>
             </article>
             <article>
               {picture("03", images)}
               <h3 className="rd-display">The practitioner guide</h3>
-              <p>Discover experienced practitioners whose training, professional experience and approach we have taken the time to review.</p>
+              <p>Discover practitioners whose experience, training and approach we have independently reviewed.</p>
               <p><Link className="rd-text-link" href="/practitioners">Explore the Guide</Link></p>
             </article>
           </div>
@@ -123,9 +121,8 @@ export async function HomeRedesign() {
               Knowing who to trust is.
             </h2>
             <p className="rd-body" style={{ marginTop: "1rem" }}>
-              We take the time to understand our practitioners, review their experience and verify relevant credentials.
+              We get to know each practitioner, review their professional experience and verify relevant credentials before publishing their profile. This informs who we recommend and how we design our programmes.
             </p>
-            <p className="rd-body">That knowledge informs both the Guide and the programmes we create.</p>
             <p style={{ marginTop: "1.25rem" }}>
               <Link className="rd-button rd-button-on-dark" href="/about#editorial-standards">Our editorial approach</Link>
             </p>
@@ -140,10 +137,10 @@ export async function HomeRedesign() {
             <div>
               <p className="rd-eyebrow">Our community</p>
               <h2 id="community-heading" className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>
-                Good work deserves to be recognised.
+                A community beyond the Guide.
               </h2>
               <p className="rd-body" style={{ marginTop: "1rem" }}>
-                The Solas Guide brings practitioners together through independent editorial recognition, professional connections, The Solas Table and opportunities to learn and collaborate.
+                Through The Solas Table, professional development workshops and collaborations, we bring practitioners together to learn about one another&apos;s work and build professional relationships.
               </p>
               <p style={{ marginTop: "1.25rem" }}>
                 <Link className="rd-button rd-button-primary" href="/membership">Explore membership</Link>

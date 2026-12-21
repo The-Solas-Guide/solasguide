@@ -19,16 +19,10 @@ export const metadata: Metadata = {
 };
 
 const standards = [
-  ["Considered selection", "We consider practitioners individually, taking into account their professional experience, training and approach."],
-  ["Professional verification", "We review relevant claims and credentials and seek supporting evidence where appropriate."],
-  ["Editorial independence", "The Solas Guide retains responsibility for the editorial content it publishes. Membership fees do not purchase favourable coverage or guarantee publication."],
-  ["Appropriate introductions", "When considering practitioners for programmes, we take into account the group's needs and the suitability of the practitioner's experience and approach."],
-] as const;
-
-const credentials = [
-  "Over 20 years of business and organisational change experience.",
-  "Certified Gottman Seven Principles Leader.",
-  "Selected previous professional experience: Chanel, Freshfields Bruckhaus Deringer, Norton Rose Fulbright and NHS England.",
+  ["Who we consider", "We consider practitioners individually, taking into account their professional experience, training and approach to their work."],
+  ["What we review", "We review relevant professional claims and credentials and seek supporting evidence where appropriate. The scope of our review reflects the nature of each practitioner's work."],
+  ["How we maintain independence", "Applications are reviewed before practitioners are invited to pay for membership. Practitioners can review their proposed profiles for accuracy, while The Solas Guide retains responsibility for its editorial content and publication decisions."],
+  ["How we recommend practitioners", "When considering practitioners for programmes, we look at their experience, approach and suitability for the needs of the group."],
 ] as const;
 
 export default async function AboutPage() {
@@ -44,15 +38,14 @@ export default async function AboutPage() {
           images={images}
           primary={null}
         >
-          <p>Finding a practitioner has become increasingly easy. Understanding their experience, training and suitability can be much more difficult.</p>
-          <p>The Solas Guide was created to make it easier to find people doing good work.</p>
-          <p>We take the time to understand practitioners, review their professional experience and verify relevant credentials.</p>
-          <p>The knowledge and relationships we develop also inform the programmes we create for organisations and groups.</p>
+          <p>Finding a wellness practitioner has become easier. Understanding their experience, training and suitability remains more difficult.</p>
+          <p>The Solas Guide was created to help people make better-informed choices and recognise practitioners whose work deserves to be better understood.</p>
+          <p>Our knowledge of these practitioners also informs the programmes we design for organisations and groups.</p>
         </PageHero>
 
         <section id="editorial-standards" className="rd-frame rd-section">
           <span id="standards" />
-          <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Our approach to independent review.</h2>
+          <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Our editorial standards</h2>
           <div className="rd-features" style={{ marginTop: "2rem" }}>
             {standards.map(([heading, copy]) => (
               <article key={heading}>
@@ -62,7 +55,7 @@ export default async function AboutPage() {
             ))}
           </div>
           <p className="rd-body" style={{ marginTop: "1.5rem" }}>
-            Our editorial review provides useful information and greater confidence. It does not guarantee individual outcomes or replace appropriate professional advice.
+            Our editorial review is intended to help people make better-informed decisions. It does not guarantee individual outcomes or replace appropriate professional advice.
           </p>
         </section>
 
@@ -73,15 +66,12 @@ export default async function AboutPage() {
               <p className="rd-eyebrow">The founder</p>
               <h2 className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Jitesh Patel</h2>
               <p>Founder, The Solas Guide</p>
-              <p>Originally from London and now based in Bali, Jitesh brings over 20 years of experience in business and organisational change, having worked with organisations including Chanel, Freshfields Bruckhaus Deringer, Norton Rose Fulbright and NHS England.</p>
-              <p>His work has centred on the people side of change, helping individuals, teams and organisations navigate new ways of working.</p>
-              <p>A certified Gottman Seven Principles Leader, Jitesh also designs and facilitates programmes focused on relationships, connection and personal development. His experience includes working with YPO, Green School Bali and the Ubud Writers &amp; Readers Festival.</p>
-              <p>He founded The Solas Guide to make trusted wellness expertise easier to discover and to bring experienced practitioners together through a professional community.</p>
-              <p>Today, he combines his corporate background, facilitation experience and practitioner relationships to design bespoke programmes for leadership groups, professional communities and retreat organisers.</p>
+              <p>Originally from London and now based in Bali, Jitesh brings over 20 years of experience in business and organisational change, with previous professional experience including Chanel, Freshfields Bruckhaus Deringer, Norton Rose Fulbright and NHS England.</p>
+              <p>His work has focused on people, teams and how organisations navigate change.</p>
+              <p>A Gottman Seven Principles Leader, Jitesh also designs and facilitates experiences focused on relationships, connection and personal development. His facilitation and collaborative work includes YPO, Green School Bali and the Ubud Writers &amp; Readers Festival.</p>
+              <p>He founded The Solas Guide to make trusted practitioner expertise easier to discover and develop a professional community around the quality of their work.</p>
+              <p>Today, he combines his corporate experience, facilitation skills and practitioner relationships to design bespoke programmes for leadership teams, professional groups and retreat organisers.</p>
               <p>Based in Bali. Available internationally.</p>
-              <ul className="rd-plain-list">
-                {credentials.map((item) => <li key={item}>{item}</li>)}
-              </ul>
             </div>
           </div>
         </section>

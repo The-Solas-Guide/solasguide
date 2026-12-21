@@ -48,7 +48,7 @@ export function EnquireForm() {
 
   if (done) {
     return (
-      <p role="status">Thank you. Your enquiry is with us.</p>
+      <p role="status">Thank you for getting in touch. We&apos;ll be in touch to discuss your plans.</p>
     );
   }
 
@@ -85,7 +85,7 @@ export function EnquireForm() {
         <span>I agree that The Solas Guide may contact me about this enquiry.</span>
       </label>
       <button className="rd-button rd-button-primary" type="submit" disabled={sending}>
-        {sending ? "Sending…" : "Discuss your programme"}
+        {sending ? "Sending…" : "Send enquiry"}
       </button>
       {conflict ? (
         <button

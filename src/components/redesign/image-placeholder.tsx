@@ -9,16 +9,26 @@ const aspectRatio: Record<string, string> = {
   "1:1": "1 / 1",
 };
 
-export function ImagePlaceholder({ image }: { image: ImageBrief }) {
+type PlaceholderImage = ImageBrief & {
+  title?: string;
+  placeholderTitle?: string;
+  placeholderDescription?: string;
+  placeholderAspect?: string;
+};
+
+export function ImagePlaceholder({ image }: { image: PlaceholderImage }) {
+  const title = image.placeholderTitle ?? `IMAGE ${image.reference}${image.title ? ` — ${image.title}` : ""}`;
+  const description = image.placeholderDescription ?? image.subject;
+  const aspect = image.placeholderAspect ?? `Aspect ratio: ${image.aspect} ${image.orientation.toLowerCase()}. ${image.authentic}`;
+
   return (
     <figure
       className="rd-placeholder"
       style={{ aspectRatio: aspectRatio[image.aspect] ?? "4 / 3", margin: 0 }}
     >
-      <p><strong>IMAGE {image.reference}</strong>{" · "}{image.aspect}</p>
-      <p>{image.subject}</p>
-      <p>Subject and composition: {image.composition}</p>
-      <p>{image.authentic}</p>
+      <p className="rd-placeholder-title">{title}</p>
+      <p>{description}</p>
+      <p className="rd-placeholder-meta">{aspect}</p>
     </figure>
   );
 }

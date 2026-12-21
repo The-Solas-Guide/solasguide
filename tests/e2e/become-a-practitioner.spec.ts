@@ -15,16 +15,19 @@ test("explains practitioner membership", async ({ page }) => {
     "Wellness Practitioner Membership & Community | The Solas Guide",
   );
   await expect(page.getByRole("heading", { level: 1, name: "For practitioners committed to the quality of their work." })).toBeVisible();
-  await expect(page.getByText("USD $350 per year")).toBeVisible();
-  await expect(page.getByText("You see it and approve it before you pay.")).toBeVisible();
-  await expect(page.getByText("we refund your fee in full within 7 days.").first()).toBeVisible();
+  await expect(page.getByText("USD 350 per year")).toBeVisible();
+  await expect(page.getByText("If accepted, review and approve your proposed editorial profile.")).toBeVisible();
+  await expect(page.getByText("we refund your fee in full within seven days.").first()).toBeVisible();
   await expect(page.getByText("USD 200")).toHaveCount(0);
   await expect(page.getByText("Sari Hati School Warung, Sayan, Ubud")).toHaveCount(0);
   await expect(page.getByText("Thursday 10 December 2026")).toHaveCount(0);
   await expect(page.getByText("IDR 350k, including a welcome drink and dinner.")).toHaveCount(0);
   await expect(page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Membership" })).toHaveAttribute("href", "/membership");
-  await expect(page.getByText("Solas does not provide immigration, legal or permit services.")).toHaveCount(1);
-  await expect(page.getByText("Where the work fits, members can host events and retreats and practise through our Indonesian company, PT PMA Lejit Connections Bali. We discuss this on a call.")).toHaveCount(1);
+  await expect(page.getByText("Solas does not provide immigration, legal or permit services.")).toHaveCount(0);
+  await expect(page.getByText("Where the work fits, members can host events and retreats and practise through our Indonesian company, PT PMA Lejit Connections Bali. We discuss this on a call.")).toHaveCount(0);
+  await page.getByRole("button", { name: "Can I apply if I am based outside Bali?" }).click();
+  await expect(page.getByText("Practitioners based outside Bali are welcome to get in touch about eligibility.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Working in Bali briefing" })).toHaveAttribute("href", "/working-in-bali");
   await expect(page.getByText("It is not a visa or legal service.")).toHaveCount(0);
   await expect(page.getByText("Open briefing · The Solas Guide × Trident Treehouse")).toHaveCount(0);
   await expect(page.getByText("Trident Treehouse")).toHaveCount(0);

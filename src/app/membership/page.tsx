@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MembershipDisclosure } from "@/components/membership/disclosure";
 import { PageHero } from "@/components/redesign/blocks";
-import { PreviewNote } from "@/components/redesign/preview-note";
 import { RedesignShell } from "@/components/redesign/shell";
 import { SiteSlot } from "@/components/redesign/site-slot";
-import { applyHref, membershipPromises } from "@/lib/membership-content";
+import { applyHref } from "@/lib/membership-content";
 import { getSiteImageMap, siteSlot } from "@/lib/site-images";
 
 const title = "Wellness Practitioner Membership & Community | The Solas Guide";
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     question: "Who is membership for?",
-    answer: "Practitioners with relevant training, experience and a professional approach who would like to be considered for inclusion in The Solas Guide.",
+    answer: "Practitioners with relevant training, professional experience and a commitment to the quality of their work who would like to be considered for inclusion in The Solas Guide.",
   },
   {
     question: "How are practitioners reviewed?",
@@ -32,20 +31,21 @@ const faqs = [
   },
   {
     question: "Does membership guarantee publication or work?",
-    answer: "No. Publication remains subject to independent editorial review, and membership does not guarantee introductions, bookings or employment.",
+    answer: "Publication is subject to successful editorial review. Membership does not guarantee paid work, bookings or commercial introductions.",
   },
   {
     question: "What happens if my application is unsuccessful?",
-    answer: membershipPromises[1],
+    answer: "There is nothing to pay when applying. If your application is unsuccessful, you will not be charged a membership fee.",
   },
   {
     question: "Can I apply if I am based outside Bali?",
-    answer: "You can apply if your practice is based in Bali, or you live elsewhere and reliably practise or facilitate work in Bali. The Working in Bali briefing is general information, not personal advice. Solas does not provide immigration, legal or permit services. Where the work fits, members can host events and retreats and practise through our Indonesian company, PT PMA Lejit Connections Bali. We discuss this on a call.",
+    answer: "Practitioners based outside Bali are welcome to get in touch about eligibility. Opportunities to participate in programmes and events are considered individually and are subject to the relevant requirements.",
   },
 ] as const;
 
 export default async function MembershipPage() {
   const images = await getSiteImageMap();
+  const tableSlots = ["11a", "11b", "11c"] as const;
   const workshop = siteSlot("12");
   return (
     <RedesignShell>
@@ -57,28 +57,29 @@ export default async function MembershipPage() {
           images={images}
           primary={{ href: applyHref, label: "Apply for membership" }}
           secondary={{ href: "#included", label: "What's included" }}
+          footnote="Free to apply. Review your profile before committing to membership."
         >
-          <p>The Solas Guide brings together experienced practitioners through independent editorial recognition, professional connections and opportunities to learn, collaborate and develop their practice.</p>
+          <p>Join a professional community built around independent editorial recognition, professional connections and opportunities to develop your practice.</p>
         </PageHero>
 
         <section id="included" className="rd-frame rd-section">
           <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>More than a listing.</h2>
           <div className="rd-features" style={{ marginTop: "2rem" }}>
             <article>
-              <h3 className="rd-display">Independent editorial recognition</h3>
-              <p>An editorial profile reflecting your experience, training and approach, independently researched and reviewed.</p>
+              <h3 className="rd-display">Editorial recognition</h3>
+              <p>An independently researched editorial profile reflecting your experience, training and approach.</p>
             </article>
             <article>
               <h3 className="rd-display">Professional opportunities</h3>
-              <p>Consideration for relevant programmes, introductions and collaborations aligned with your expertise.</p>
+              <p>Consideration for suitable retreats, programmes, introductions and collaborations.</p>
             </article>
             <article>
-              <h3 className="rd-display">Professional community</h3>
-              <p>Connections with fellow practitioners through The Solas Table and other opportunities to meet and collaborate.</p>
+              <h3 className="rd-display">Practitioner community</h3>
+              <p>Connect with fellow practitioners through The Solas Table and other professional gatherings.</p>
             </article>
             <article>
               <h3 className="rd-display">Learning &amp; development</h3>
-              <p>Relevant workshops, conversations and practical support for developing a sustainable practice.</p>
+              <p>Access workshops and conversations addressing the practical challenges of running an independent practice.</p>
             </article>
           </div>
         </section>
@@ -86,13 +87,22 @@ export default async function MembershipPage() {
         <section className="rd-frame rd-section">
           <p className="rd-eyebrow">Our community in practice</p>
           <h2 className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>The Solas Table</h2>
-          <p className="rd-body">Bringing together practitioners from different disciplines to share experiences, learn about one another&apos;s work and build professional relationships.</p>
-          <p className="rd-body">Over a shared meal, conversations happen that might not otherwise take place.</p>
-          <PreviewNote>Add verified captions for the last three Solas Tables from the attendance records. Do not list attendees or contact details. Do not show a table price.</PreviewNote>
+          <p className="rd-body">Practitioners from different disciplines come together over a shared meal to connect, learn about one another&apos;s work and explore opportunities to collaborate.</p>
+          <div className="rd-table-grid">
+            {tableSlots.map((id) => {
+              const slot = siteSlot(id);
+              return slot ? <SiteSlot key={id} slot={slot} image={images[id]} sizes="(max-width: 767px) 100vw, 33vw" /> : null;
+            })}
+          </div>
+        </section>
+
+        <section className="rd-frame rd-section">
+          <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Learning from one another.</h2>
+          <p className="rd-body">Through workshops, guest speakers and professional conversations, we explore the practical challenges of developing and sustaining an independent practice.</p>
           <div className="rd-split-inner rd-workshop-split">
             <div>
-              <h3 className="rd-display" style={{ marginTop: 0 }}>Supporting the people who support others.</h3>
-              <p>Through workshops, guest speakers and professional conversations, we create opportunities for practitioners to learn from people with relevant experience and from one another.</p>
+              <h3 className="rd-display" style={{ marginTop: 0 }}>The Business Sustainability Blueprint — with Nikki Heyder</h3>
+              <p>A professional development workshop exploring how practitioners can build more sustainable businesses around their work.</p>
             </div>
             {workshop ? <SiteSlot slot={workshop} image={images["12"]} /> : null}
           </div>
@@ -100,39 +110,43 @@ export default async function MembershipPage() {
 
         <section className="rd-frame rd-section" id="membership-terms">
           <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Becoming part of The Solas Guide.</h2>
-          <p className="rd-body">Membership is intended for practitioners with relevant training, professional experience and a commitment to the quality of their work.</p>
-          <p className="rd-body">Every application is considered individually.</p>
-          <ol className="rd-steps rd-steps-3">
-            <li><h3 className="rd-display">Apply</h3><p>Tell us about your work. There is nothing to pay at this stage.</p></li>
-            <li><h3 className="rd-display">Approve your profile</h3><p>We review your experience and write your profile. You see it and approve it before you pay.</p></li>
-            <li><h3 className="rd-display">Pay, then we publish</h3><p>If you are happy with the profile, you pay USD $350 for the year and we publish it.</p></li>
+          <p className="rd-body">Membership is intended for practitioners with relevant training, professional experience and a commitment to the quality of their work. Every application is considered individually.</p>
+          <p className="rd-display" style={{ marginTop: "1.75rem", fontSize: "1.75rem" }}>USD 350 per year</p>
+          <ol className="rd-steps rd-steps-4">
+            <li><p className="rd-eyebrow">01</p><h3 className="rd-display">Apply</h3><p>Tell us about your work. There is nothing to pay at this stage.</p></li>
+            <li><p className="rd-eyebrow">02</p><h3 className="rd-display">Review</h3><p>We review your professional background, experience and relevant credentials to determine suitability for inclusion.</p></li>
+            <li><p className="rd-eyebrow">03</p><h3 className="rd-display">Approve</h3><p>If accepted, review and approve your proposed editorial profile.</p></li>
+            <li><p className="rd-eyebrow">04</p><h3 className="rd-display">Join</h3><p>Pay your annual membership fee and we publish your profile.</p></li>
           </ol>
-          <p className="rd-display" style={{ marginTop: "2.5rem", fontSize: "1.75rem" }}>USD $350 per year</p>
-          <p>Membership supports our independent editorial work, practitioner community and professional opportunities.</p>
-          <p>It does not guarantee publication, favourable editorial coverage, introductions or work.</p>
-          <ul style={{ marginTop: "1rem", paddingLeft: "1.1rem" }}>
-            <li style={{ marginTop: "0.75rem" }}>{membershipPromises[1]}</li>
-            <li style={{ marginTop: "0.75rem" }}>{membershipPromises[2]}</li>
-          </ul>
+          <p style={{ marginTop: "1.75rem" }}>Membership supports our independent editorial work, practitioner community and professional opportunities.</p>
+          <p>Membership does not guarantee paid work, bookings or commercial introductions.</p>
+          <p style={{ marginTop: "1rem" }}>If you&apos;ve paid and we can&apos;t publish a profile you&apos;re happy with, we refund your fee in full within seven days.</p>
           <p style={{ marginTop: "1.5rem" }}><Link className="rd-button rd-button-primary" href={applyHref}>Apply for membership</Link></p>
+        </section>
+
+        <section className="rd-frame rd-section">
+          <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.5rem, 3vw, 2rem)" }}>A personal commitment</h2>
+          <p className="rd-body">If after six months membership hasn&apos;t been worth it to you, tell Jitesh. He&apos;ll spend an hour with you on your practice and introduce you to three members whose work fits yours.</p>
         </section>
 
         <section className="rd-frame rd-section">
           <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.5rem)" }}>Questions</h2>
           <div className="rd-faq-list" style={{ marginTop: "1rem" }}>
             {faqs.map((item) => (
-              <MembershipDisclosure key={item.question} title={item.question}><p>{item.answer}</p></MembershipDisclosure>
+              <MembershipDisclosure key={item.question} title={item.question}>
+                <p>{item.answer}</p>
+                {item.question === "Can I apply if I am based outside Bali?" ? (
+                  <p>Further information is available in our <Link className="rd-text-link" href="/working-in-bali">Working in Bali briefing</Link>.</p>
+                ) : null}
+              </MembershipDisclosure>
             ))}
           </div>
-          <p style={{ marginTop: "1.5rem" }}>
-            <Link className="rd-text-link" href="/working-in-bali">Working in Bali briefing</Link>
-          </p>
         </section>
 
         <section className="rd-on-dark rd-section">
           <div className="rd-frame">
             <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Interested in becoming part of The Solas Guide?</h2>
-            <p className="rd-body" style={{ marginTop: "1rem" }}>We would love to learn more about you and the work you do.</p>
+            <p className="rd-body" style={{ marginTop: "1rem" }}>Tell us about yourself, your experience and the work you do.</p>
             <p style={{ marginTop: "1.5rem" }}>
               <Link className="rd-button rd-button-on-dark" href={applyHref}>Apply for membership</Link>
             </p>
