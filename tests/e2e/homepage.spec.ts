@@ -54,22 +54,28 @@ test.describe("homepage", () => {
       "href",
       "/membership",
     );
+    await expect(page.getByRole("heading", { name: "Selected experience" })).toBeVisible();
+    await expect(page.getByText("Facilitation & practitioner curation")).toBeVisible();
+    await expect(page.getByText("Relationship workshops")).toBeVisible();
+    await expect(page.getByText("Human Library collaboration")).toBeVisible();
   });
 
-  test("shows the three featured practitioners", async ({ page }) => {
+  test("shows the featured practitioners", async ({ page }) => {
     await page.goto("/");
 
     const registry = page.getByRole("region", { name: "Featured practitioners" });
     await expect(registry).toBeVisible();
     await expect(registry.locator("article")).toHaveCount(3);
+    await expect(registry.getByRole("heading", { level: 3, name: "Kartika Alexandra" })).toBeVisible();
+    await expect(registry.getByRole("heading", { level: 3, name: "Indri Hapsari" })).toBeVisible();
     await expect(registry.getByRole("heading", { level: 3, name: "Sandra Echemendia" })).toBeVisible();
-    await expect(registry.getByRole("heading", { level: 3, name: "Rajiv Arapurakal" })).toBeVisible();
-    await expect(registry.getByRole("heading", { level: 3, name: "Cherlene Wilson" })).toBeVisible();
-    await expect(registry.getByRole("link", { name: /Sandra Echemendia/ })).toHaveAttribute(
+    await expect(registry.getByRole("heading", { name: "Rajiv Arapurakal" })).toHaveCount(0);
+    await expect(registry.getByRole("link", { name: /Kartika Alexandra/ })).toHaveAttribute(
       "href",
-      "/practitioners/sandra-echemendia",
+      "/practitioners/kartika-alexandra",
     );
-    await expect(registry.getByText("Supports entrepreneurs and organisations through growth, change and transformation with greater clarity, structure and alignment.")).toBeVisible();
+    await expect(registry.getByText("Works with subconscious patterns, trauma and nervous-system regulation to support lasting change in wellbeing, relationships and performance.")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Explore the full Guide" })).toHaveAttribute("href", "/practitioners");
     await expect(page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "The Guide" })).toHaveAttribute(
       "href",
       "/practitioners",
@@ -93,7 +99,8 @@ test.describe("homepage", () => {
     await page.goto("/");
     const registry = page.getByRole("region", { name: "Featured practitioners" });
     await expect(registry.locator("article")).toHaveCount(3);
-    await expect(registry.getByRole("heading", { name: "Sandra Echemendia" })).toBeVisible();
+    await expect(registry.getByRole("heading", { name: "Kartika Alexandra" })).toBeVisible();
+    await expect(page.getByText("Facilitation & practitioner curation")).toBeVisible();
     const hasOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
     );
