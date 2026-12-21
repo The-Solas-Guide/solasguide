@@ -10,17 +10,20 @@ export function SiteSlot({
   slot,
   image,
   className,
+  sizes = "(max-width: 900px) 100vw, 50vw",
 }: {
   slot: Slot;
   image?: SiteImageRecord;
   className?: string;
+  sizes?: string;
 }) {
   const src = image?.url || slot.defaultSrc;
   const upload = previewImagesAllowed();
+  const ratio = slot.aspect.replace(":", " / ");
   return (
     <div className={className} style={{ position: "relative" }}>
       {src ? (
-        <div style={{ position: "relative", width: "100%", aspectRatio: slot.aspect.replace(":", " / "), overflow: "hidden", background: "var(--muted)" }}>
+        <div className="rd-slot-frame" style={{ position: "relative", width: "100%", aspectRatio: ratio, overflow: "hidden", background: "var(--muted)" }}>
           <Image
             src={src}
             alt=""
@@ -28,7 +31,7 @@ export function SiteSlot({
             priority={slot.reference === "01"}
             className="object-cover"
             style={{ objectPosition: position[image?.focal ?? "center"] }}
-            sizes="(max-width: 900px) 100vw, 50vw"
+            sizes={sizes}
           />
         </div>
       ) : (

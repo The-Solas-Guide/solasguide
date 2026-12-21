@@ -67,7 +67,7 @@ export default async function AboutPage() {
         </section>
 
         <section className="rd-frame rd-section">
-          <div className="rd-split-inner">
+          <div className="rd-split-inner rd-founder-split">
             {portrait ? <SiteSlot slot={portrait} image={images["10"]} /> : null}
             <div>
               <p className="rd-eyebrow">The founder</p>

@@ -80,7 +80,7 @@ Body line height is 1.6. Headlines use weight 500. Two families only.
 - Content width: 1,280px
 - Mobile page margin: 20px
 - Desktop page margin: about 56px
-- Section padding: `clamp(2.5rem, 6vw, 6.5rem)`
+- Section padding: `clamp(2.5rem, 5vw, 4.5rem)`
 - Corner radius: the existing `--radius` (0.25rem)
 - Minimum target: 44px
 

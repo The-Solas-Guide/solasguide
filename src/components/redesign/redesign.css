@@ -33,7 +33,7 @@
   --rd-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --rd-sans: var(--font-admin), system-ui, sans-serif;
   --rd-measure: 38rem;
-  --rd-space: clamp(2.5rem, 6vw, 6.5rem);
+  --rd-space: clamp(2.5rem, 5vw, 4.5rem);
   background: var(--brand-ivory);
   color: var(--brand-pebble);
   font-family: var(--rd-sans);
@@ -299,12 +299,30 @@
 .rd-hero {
   display: grid;
   gap: 1.75rem;
-  padding-top: 1.75rem;
-  padding-bottom: 1.25rem;
+  padding-top: clamp(1.75rem, 4vw, 2.75rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .rd-hero + .rd-section {
-  padding-top: 1.5rem;
+  padding-top: var(--rd-space);
+}
+
+.rd-hero-banner {
+  gap: 1.5rem;
+}
+
+.rd-hero-banner .rd-hero-copy {
+  max-width: 42rem;
+}
+
+.rd-banner-slot .rd-slot-frame {
+  aspect-ratio: 16 / 7 !important;
+}
+
+@media (max-width: 767px) {
+  .rd-banner-slot .rd-slot-frame {
+    aspect-ratio: 16 / 10 !important;
+  }
 }
 
 .rd-hero h1 {
@@ -330,8 +348,15 @@
   .rd-hero {
     grid-template-columns: minmax(0, 0.48fr) minmax(0, 0.52fr);
     align-items: center;
-    gap: 2rem;
+    gap: 2.5rem;
     min-height: 0;
+    padding-bottom: 0.5rem;
+  }
+
+  .rd-hero-banner {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 2rem;
     padding-bottom: 0;
   }
 
@@ -443,12 +468,19 @@
   }
 }
 
+.rd-split-inner h2:first-child,
+.rd-split-inner h3:first-child,
+.rd-features article > h2:first-child,
+.rd-features article > h3:first-child {
+  margin-top: 0;
+}
+
 .solas-redesign h3,
 .rd-features h3,
 .rd-steps h3,
 .rd-work h3,
 .rd-people h3 {
-  margin: 1.35rem 0 0.4rem;
+  margin: 1.15rem 0 0.45rem;
   font-family: var(--rd-display);
   font-size: clamp(1.3125rem, 2.4vw, 1.5625rem);
   font-weight: 500;
@@ -498,20 +530,64 @@
 
 .rd-split-inner {
   display: grid;
-  gap: 1.75rem;
+  gap: 1.5rem;
+}
+
+.rd-follow {
+  margin-top: 2.25rem;
+}
+
+.rd-cases {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.rd-cases h3 {
+  margin-top: 0.55rem;
+}
+
+.rd-workshop-split,
+.rd-contact-split,
+.rd-founder-split {
+  margin-top: 2rem;
 }
 
 @media (min-width: 1024px) {
   .rd-split-inner {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: center;
-    column-gap: 1.5rem;
+    align-items: start;
+    column-gap: 2rem;
     row-gap: 2rem;
   }
 
   .rd-split-inner > * {
     grid-column: span 6;
   }
+
+  .rd-split-flip > :first-child {
+    order: 2;
+  }
+
+  .rd-split-flip > :last-child {
+    order: 1;
+  }
+
+  .rd-cases {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 2rem;
+    margin-top: 2.25rem;
+  }
+
+  .rd-contact-split {
+    grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+
+  .rd-contact-split > * {
+    grid-column: auto;
+  }
+
 }
 
 .rd-on-dark {
@@ -901,4 +977,9 @@
 
 .solas-redesign input[type="checkbox"] {
   accent-color: var(--brand-pebble);
+}
+
+.solas-redesign form[aria-label="Programme enquiry"] label:not(.sr-only):not(.flex) {
+  display: grid;
+  gap: 0.4rem;
 }

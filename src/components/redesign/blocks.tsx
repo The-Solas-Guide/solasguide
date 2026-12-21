@@ -12,6 +12,7 @@ export function PageHero({
   images,
   primary = { href: discussProgrammeHref, label: "Discuss your programme" },
   secondary,
+  variant = "split",
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -20,11 +21,12 @@ export function PageHero({
   images: Record<string, SiteImageRecord>;
   primary?: { href: string; label: string } | null;
   secondary?: { href: string; label: string };
+  variant?: "split" | "banner";
 }) {
   const slot = siteSlot(imageId);
   return (
-    <section className="rd-frame rd-hero" aria-labelledby="hero-heading">
-      <div>
+    <section className={`rd-frame rd-hero${variant === "banner" ? " rd-hero-banner" : ""}`} aria-labelledby="hero-heading">
+      <div className="rd-hero-copy">
         <p className="rd-eyebrow">{eyebrow}</p>
         <h1 id="hero-heading" className="rd-display">{title}</h1>
         <div className="rd-body" style={{ marginTop: "1.25rem" }}>{children}</div>
@@ -35,7 +37,7 @@ export function PageHero({
           </div>
         ) : null}
       </div>
-      {slot ? <SiteSlot slot={slot} image={images[imageId]} /> : null}
+      {slot ? <SiteSlot slot={slot} image={images[imageId]} className={variant === "banner" ? "rd-banner-slot" : undefined} sizes={variant === "banner" ? "100vw" : undefined} /> : null}
     </section>
   );
 }

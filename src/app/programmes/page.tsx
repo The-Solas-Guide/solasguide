@@ -25,15 +25,6 @@ function picture(id: string, images: Awaited<ReturnType<typeof getSiteImageMap>>
   return <SiteSlot slot={defined} image={images[id]} />;
 }
 
-function Quote({ quote }: { quote: string }) {
-  return (
-    <figure className="rd-quote">
-      <blockquote><p>{quote}</p></blockquote>
-      <figcaption>— YPO Retreat Leadership Team</figcaption>
-    </figure>
-  );
-}
-
 export default async function ProgrammesPage() {
   const images = await getSiteImageMap();
   return (
@@ -45,6 +36,7 @@ export default async function ProgrammesPage() {
           imageId="05"
           images={images}
           primary={{ href: "#enquire", label: "Discuss your programme" }}
+          variant="banner"
         >
           <p>From a single facilitated session to a multi-day retreat, we design programmes around your group&apos;s objectives, bringing together experienced practitioners and facilitators suited to the people taking part.</p>
         </PageHero>
@@ -63,9 +55,8 @@ export default async function ProgrammesPage() {
               {picture("02", images)}
             </div>
           </article>
-          <article id="retreat-organisers" style={{ marginTop: "3rem" }}>
-            <div className="rd-split-inner">
-              {picture("06", images)}
+          <article id="retreat-organisers" className="rd-follow">
+            <div className="rd-split-inner rd-split-flip">
               <div>
                 <h3 className="rd-display" style={{ fontSize: "clamp(1.35rem, 2vw, 1.75rem)" }}>Retreat organisers &amp; travel partners</h3>
                 <p>For retreat organisers, travel advisors and hospitality partners seeking trusted practitioners and distinctive experiences.</p>
@@ -73,6 +64,7 @@ export default async function ProgrammesPage() {
                 <p>Whether you need support with one session or a wider programme, we shape our involvement around your needs.</p>
                 <p><Link className="rd-text-link" href="#enquire">Discuss your retreat</Link></p>
               </div>
+              {picture("06", images)}
             </div>
           </article>
         </section>
@@ -116,28 +108,24 @@ export default async function ProgrammesPage() {
           <p className="rd-eyebrow">Selected experience</p>
           <h2 className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Our work in practice.</h2>
           <p className="rd-body">Selected facilitation, programme contributions and collaborations by our founder and The Solas Guide.</p>
-          <article style={{ marginTop: "2.5rem", maxWidth: "40rem" }}>
-            <p className="rd-eyebrow">Professional groups</p>
-            <h3 className="rd-display" style={{ fontSize: "clamp(1.75rem, 3vw, 2.25rem)" }}>YPO</h3>
-            <p>Facilitation &amp; practitioner curation</p>
-            <p>Working with the retreat organisers, Jitesh facilitated a couples connection session and sourced specialist practitioners to contribute to the wider programme.</p>
-            <p>The experience brought relationship education and personal development into a professional retreat setting.</p>
-            <Quote quote="“There are absolutely wonderful comments on our group, even from the sceptics.”" />
-          </article>
-          <div className="rd-features" style={{ marginTop: "2.5rem" }}>
+          <div className="rd-cases">
             <article>
-              <p className="rd-eyebrow">Relationships &amp; community</p>
-              <h3 className="rd-display">Green School Bali</h3>
-              <p>Lovers &amp; Fighters · Are We Good?</p>
-              <p>Jitesh designed and facilitated two relationship workshops for the Green School community, combining research-informed relationship tools with practical exercises to help couples better understand one another, navigate conflict and strengthen their connection.</p>
-              <p>These were community contributions, not commercial Solas Guide engagements.</p>
+              <p className="rd-eyebrow">PROFESSIONAL GROUPS</p>
+              <h3 className="rd-display">YPO</h3>
+              <p>Couples connection &amp; practitioner sourcing</p>
+              <p>Facilitated a couples connection programme for 30 couples as part of a YPO leadership retreat. Additional work included identifying and sourcing specialist practitioners for a smaller couples programme.</p>
             </article>
             <article>
-              <p className="rd-eyebrow">Cultural &amp; professional collaboration</p>
+              <p className="rd-eyebrow">COMMUNITY &amp; RELATIONSHIPS</p>
+              <h3 className="rd-display">Green School Bali</h3>
+              <p>Lovers &amp; Fighters · Are We Good?</p>
+              <p>Designed and facilitated relationship workshops for the Green School community, combining research-informed relationship tools with practical exercises to help couples better understand one another, navigate conflict and strengthen their connection.</p>
+            </article>
+            <article>
+              <p className="rd-eyebrow">CULTURAL &amp; PROFESSIONAL COLLABORATION</p>
               <h3 className="rd-display">Ubud Writers &amp; Readers Festival</h3>
               <p>Human Library · October 2026</p>
-              <p>Jitesh hosted Human Library conversations at the festival, bringing together Solas Guide members Kartika Alexandra and Ibu Ida Resi Alit for a session titled “What we learn from each other”, exploring their different approaches to wellness and what practitioners can learn from one another.</p>
-              <p>This was a festival contribution, not a commercial client engagement.</p>
+              <p>Hosted Human Library conversations at the festival, bringing together Solas Guide members Kartika Alexandra and Ibu Ida Resi Alit for What We Learn From Each Other, a conversation exploring their different approaches to wellness and what practitioners can learn from one another.</p>
             </article>
           </div>
         </section>
@@ -148,7 +136,7 @@ export default async function ProgrammesPage() {
           <div style={{ marginTop: "1.5rem" }}>
             <EnquireForm />
           </div>
-          <div className="rd-split-inner" style={{ marginTop: "3rem" }}>
+          <div className="rd-split-inner rd-contact-split">
             {picture("10", images)}
             <div>
               <p className="rd-eyebrow">Your point of contact</p>
