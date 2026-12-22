@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   SOLAS_LETTER_SIGNUP_FORM_URL,
   SOLAS_TABLE_BOOKING_FORM_URL,
+  applyHref,
   bookCallHref,
   isBusinessWorkshopUpcoming,
   isNextTableUpcoming,
@@ -19,7 +20,6 @@ import {
 
 const forbidden = [
   "solas-table-guest-contacts",
-  "Human Library",
   "27 Sep",
   "27 September",
   "September 27",
@@ -65,6 +65,7 @@ describe("membership public copy", () => {
   });
 
   it("names the form placeholders in one place and treats the sent letters as past editions", () => {
+    expect(applyHref).toBe("/membership/apply");
     expect(SOLAS_TABLE_BOOKING_FORM_URL).toBe("https://tally.so/r/1W9rXp");
     expect(SOLAS_LETTER_SIGNUP_FORM_URL).toBe("https://tally.so/r/J1O22J");
     expect(isPlaceholderFormUrl(SOLAS_TABLE_BOOKING_FORM_URL)).toBe(false);
@@ -75,14 +76,18 @@ describe("membership public copy", () => {
     ]);
     expect(letters.every((letter) => letter.sent === "Sent to members and non-members.")).toBe(true);
     expect(bookCallHref).toBe("https://cal.com/solasguide/solas-discovery-call");
-    expect(membershipDescription).toContain("Introductions aren't guaranteed");
-    expect(membershipBenefits[1]).toEqual({
-      title: "Be put forward for work",
-      copy: "Travel advisors, retreat organisers and organisations already come to Solas looking for practitioners, speakers and panellists. Members are considered for these introductions where the fit makes sense. Introductions aren't guaranteed.",
-    });
-    expect(membershipBenefits[2].title).toBe("Access to Solas Tables");
-    expect(membershipBenefits[2].copy).toContain("every 6–8 weeks");
-    expect(membershipBenefits[2].copy).not.toMatch(/IDR|USD|free/i);
+    expect(membershipDescription).toContain("see your profile before you pay");
+    expect(membershipDescription).not.toContain("Introductions aren't guaranteed");
+    expect(membershipBenefits.map((benefit) => benefit.title)).toEqual([
+      "Meet the people doing good work here",
+      "Be considered for work",
+      "A profile people can trust",
+      "Your events shared",
+      "Build the business behind it",
+    ]);
+    expect(membershipBenefits[1].copy).toContain("We can't promise introductions.");
+    expect(membershipBenefits[0].copy).not.toContain("every 6");
+    expect(membershipBenefits[0].copy).not.toMatch(/IDR|USD|free/i);
     expect(JSON.stringify(membershipFaqs)).not.toContain("IDR");
     expect(membershipDescription).toContain("USD 350 a year");
     expect(membershipDescription).not.toContain("USD $");
@@ -109,7 +114,13 @@ describe("membership public copy", () => {
       label: "Previous",
       href: "/working-in-bali",
     });
-    expect(learningSessions[1]?.disclaimer).toContain("does not provide immigration, legal or permit services");
+    expect(learningSessions[1]?.disclaimer).toBe("General information, not legal advice.");
+    expect(membershipFaqs.find((item) => item.question === "Can you help me practise in Bali?")?.answer).toContain(
+      "Solas does not provide immigration, legal or permit services.",
+    );
+    expect(membershipFaqs.find((item) => item.question === "Can you help me practise in Bali?")?.answer).toContain(
+      "Where the work fits, members can host events and retreats and practise through our Indonesian company, PT PMA Lejit Connections Bali. We discuss this on a call.",
+    );
   });
 
   it("keeps the 23 November workshop upcoming until it ends in Bali", () => {

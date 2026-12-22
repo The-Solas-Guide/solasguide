@@ -1,4 +1,12 @@
-export const programmeProof = [
+export type ProgrammeProof = {
+  line: string;
+  src?: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+};
+
+export const programmeProof: readonly ProgrammeProof[] = [
   {
     src: "/brand/proof/ypo.png",
     alt: "YPO",
@@ -20,7 +28,10 @@ export const programmeProof = [
     width: 127,
     height: 122,
   },
-] as const;
+  {
+    line: "YPO members at our first Solas Table, on how they'd use the Guide",
+  },
+];
 
 export const programmeOffers = [
   ["Group programmes", "Retreats, leadership groups and professional communities, designed, staffed and run on site."],

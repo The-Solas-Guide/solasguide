@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { RegistryPreview } from "@/components/home/registry-preview";
 import { RegistryStandards } from "@/components/home/registry-standards";
@@ -9,11 +10,25 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { RevealObserver } from "@/components/motion/reveal-observer";
 import { buttonVariants } from "@/components/ui/button";
 import { programmeOffers, programmeProof } from "@/lib/programme-proof";
+import { getPublishedPractitioners } from "@/lib/practitioners";
 import { discoveryCall, needHelpChoosing } from "@/lib/public-journeys";
 import { getAbsoluteUrl, homepageDescription, homepageMetadata } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = homepageMetadata;
+
+async function VolumeOneCount() {
+  await connection();
+  const result = await getPublishedPractitioners();
+  const figure = result.error ? "–" : String(result.data.length);
+
+  return (
+    <div className="bg-card px-6 py-8 text-center">
+      <p className="font-display text-4xl">{figure}</p>
+      <p className="review-label mt-3 text-balance text-accent">Practitioners in Volume One</p>
+    </div>
+  );
+}
 
 const navLinks = [
   { label: "Why Solas", href: "#why-solas" },
@@ -133,16 +148,18 @@ export default function HomePageV2() {
                 <ArrowRight className="size-3.5" aria-hidden="true" />
               </Link>
             </p>
-            <ul className="mt-14 grid gap-8 lg:grid-cols-3 lg:gap-10">
+            <ul className="mt-14 grid gap-8 sm:grid-cols-2 lg:gap-10">
               {programmeProof.map(({ src, alt, line, width, height }) => (
-                <li key={alt} className="flex items-start gap-4">
-                  <Image
-                    src={src}
-                    alt={alt}
-                    width={width}
-                    height={height}
-                    className={alt.includes("Ubud") ? "h-14 w-auto max-w-32 shrink-0 object-contain" : "h-10 w-auto max-w-32 shrink-0 object-contain"}
-                  />
+                <li key={line} className="flex items-start gap-4">
+                  {src && alt && width && height ? (
+                    <Image
+                      src={src}
+                      alt={alt}
+                      width={width}
+                      height={height}
+                      className={alt.includes("Ubud") ? "h-14 w-auto max-w-32 shrink-0 object-contain" : "h-10 w-auto max-w-32 shrink-0 object-contain"}
+                    />
+                  ) : null}
                   <p className="text-sm leading-6 text-foreground">{line}</p>
                 </li>
               ))}
@@ -193,10 +210,11 @@ export default function HomePageV2() {
               </div>
             </div>
             <div className="grid gap-px bg-border sm:grid-cols-3">
-              {[["20+", "Founding Practitioners"], ["8", "Practice Disciplines"], ["100%", "Independently Reviewed"]].map(([value, label]) => (
+              <VolumeOneCount />
+              {[["8", "Practice Disciplines"], ["100%", "Reviewed before publication"]].map(([value, label]) => (
                 <div key={label} className="bg-card px-6 py-8 text-center">
                   <p className="font-display text-4xl">{value}</p>
-                  <p className="review-label mt-3 text-accent">{label}</p>
+                  <p className="review-label mt-3 text-balance text-accent">{label}</p>
                 </div>
               ))}
             </div>
