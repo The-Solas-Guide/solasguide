@@ -51,6 +51,8 @@ export const siteSlots: readonly SiteSlot[] = [
       "4:5",
       "Authentic photograph preferred.",
     ),
+    defaultSrc: "/images/editorial/solas-hero-pavilion.webp",
+    note: "IMAGE 01 is the intended final photograph. This frame currently shows the live homepage hero.",
     title: "Professional group experience",
     placeholderTitle: "IMAGE 01 — Professional group experience",
     placeholderDescription:

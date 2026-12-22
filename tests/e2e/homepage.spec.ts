@@ -29,6 +29,8 @@ test.describe("homepage", () => {
     await page.goto("/");
 
     await expect(page.getByRole("heading", { level: 1, name: /Trusted practitioners/ })).toBeVisible();
+    await expect(page.locator('img[src*="solas-hero-pavilion"]')).toBeVisible();
+    await expect(page.getByText("IMAGE 01 — Professional group experience")).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Discuss your programme" }).first()).toHaveAttribute("href", "/programmes#enquire");
     await expect(page.getByRole("link", { name: "Explore the Guide" }).first()).toHaveAttribute("href", "/practitioners");
     await expect(page.getByText("4.8")).toHaveCount(0);
