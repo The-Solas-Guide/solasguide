@@ -82,6 +82,16 @@ test("a changed saved submission requires an explicit new enquiry", async ({ pag
   expect(tokens[1]).not.toBe(tokens[0]);
 });
 
+test("leadership uses its own image slot", async ({ page }) => {
+  await page.goto("/programmes");
+  await expect(page.locator("#leadership").getByRole("link", { name: "Upload" })).toHaveAttribute("href", "/preview/images#08");
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Bespoke programmes" }).locator("xpath=ancestor::article").getByRole("link", { name: "Upload" })).toHaveAttribute("href", "/preview/images#02");
+  await page.goto("/preview/images");
+  await expect(page.locator('[id="08"]')).toBeVisible();
+  await expect(page.getByText("Programmes — Leadership & professional groups")).toBeVisible();
+});
+
 test("programmes is discoverable and keeps its font scoped", async ({ page }) => {
   await page.goto("/");
   const homeFont = await page.getByRole("heading", { level: 1 }).evaluate((heading) => getComputedStyle(heading).fontFamily);

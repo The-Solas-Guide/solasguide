@@ -60,7 +60,7 @@ export default async function ProgrammesPage() {
                 <p>We design programmes that give groups time to explore new perspectives, strengthen relationships and address the personal and professional challenges that matter to them.</p>
                 <p><Link className="rd-text-link" href="#enquire">Discuss your group&apos;s plans</Link></p>
               </div>
-              {picture("02", images)}
+              {picture("08", images)}
             </div>
           </article>
           <article id="retreat-organisers" className="rd-follow">

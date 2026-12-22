@@ -65,7 +65,7 @@ export const siteSlots: readonly SiteSlot[] = [
   {
     ...slot(
       "02",
-      "Homepage and programmes",
+      "Homepage",
       "An experienced facilitator actively working with a professional group.",
       "Show participants listening, contributing or interacting rather than simply watching a presenter.",
       "4:3",
@@ -74,7 +74,6 @@ export const siteSlots: readonly SiteSlot[] = [
     title: "Facilitator with a professional group",
     placements: [
       { page: "Homepage", section: "Bespoke programmes", href: "/", order: 2 },
-      { page: "Programmes", section: "Leadership & professional groups", href: "/programmes#leadership", order: 2 },
     ],
   },
   {
@@ -155,6 +154,20 @@ export const siteSlots: readonly SiteSlot[] = [
     placeholderAspect: "Aspect ratio: 4:3 landscape. Authentic photograph required.",
     placements: [
       { page: "Programmes", section: "YPO", href: "/programmes#selected-experience", order: 4 },
+    ],
+  },
+  {
+    ...slot(
+      "08",
+      "Programmes",
+      "A speaker addressing a professional group in a facilitated session.",
+      "Show the speaker and participants in a professional setting. Keep essential faces within the central area for cropping.",
+      "4:3",
+      "Authentic photograph preferred.",
+    ),
+    title: "Programmes — Leadership & professional groups",
+    placements: [
+      { page: "Programmes", section: "Leadership & professional groups", href: "/programmes#leadership", order: 2 },
     ],
   },
   {
