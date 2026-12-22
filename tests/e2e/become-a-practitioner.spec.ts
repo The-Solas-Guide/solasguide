@@ -15,6 +15,18 @@ test("explains practitioner membership", async ({ page }) => {
     "Wellness Practitioner Membership & Community | The Solas Guide",
   );
   await expect(page.getByRole("heading", { level: 1, name: "For practitioners committed to the quality of their work." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The Solas Table" })).toBeVisible();
+  await expect(page.getByText("We've been bringing practitioners from different disciplines together over a shared meal to connect, learn about one another's work and build professional relationships.")).toBeVisible();
+  await expect(page.getByText("Since September 2026")).toHaveCount(0);
+  await expect(page.getByText("Our community in practice")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Developing your practice." })).toBeVisible();
+  await expect(page.getByText("Being good at what you do and building a sustainable practice require different skills. We bring in people with relevant expertise to help practitioners navigate both.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Practising in Bali" })).toBeVisible();
+  await expect(page.getByText("September 2026")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The Business Sustainability Blueprint" })).toBeVisible();
+  await expect(page.getByText("With Nikki Heyder")).toBeVisible();
+  await expect(page.getByText("November 2026")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Learning from one another." })).toHaveCount(0);
   await expect(page.getByText("USD 350 per year")).toBeVisible();
   await expect(page.getByText("If accepted, review and approve your proposed editorial profile.")).toBeVisible();
   await expect(page.getByText("we refund your fee in full within seven days.").first()).toBeVisible();

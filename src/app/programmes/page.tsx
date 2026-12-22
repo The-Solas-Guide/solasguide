@@ -5,6 +5,7 @@ import { EnquireForm } from "@/components/redesign/enquire-form";
 import { RedesignShell } from "@/components/redesign/shell";
 import { SiteSlot } from "@/components/redesign/site-slot";
 import { bookCallHref } from "@/lib/membership-content";
+import { redesignContact } from "@/lib/redesign-content";
 import { getSiteImageMap, siteSlot } from "@/lib/site-images";
 
 export const metadata: Metadata = {
@@ -153,6 +154,10 @@ export default async function ProgrammesPage() {
             Prefer to speak directly?{" "}
             <a className="rd-text-link" href={bookCallHref} target="_blank" rel="noopener noreferrer">Book a discovery call.</a>
           </p>
+          <div className="rd-direct-contact">
+            <a className="rd-button rd-button-secondary" href="https://wa.me/6281330631030" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
+            <a className="rd-button rd-button-secondary" href={`mailto:${redesignContact.email}`}>Email Jitesh</a>
+          </div>
           <div className="rd-split-inner rd-contact-split">
             {picture("10", images)}
             <div>

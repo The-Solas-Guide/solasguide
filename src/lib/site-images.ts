@@ -187,17 +187,16 @@ export const siteSlots: readonly SiteSlot[] = [
   },
   {
     ...slot(
-      "11a",
+      "11",
       "Membership",
-      "An authentic photograph from an earlier Solas Table.",
-      "Practitioners engaged in conversation over a shared meal.",
+      "Your strongest candid photograph from The Solas Table.",
+      "Your strongest candid photograph from The Solas Table.",
       "4:3",
       "Authentic photograph required.",
     ),
-    title: "Solas Table gathering",
-    placeholderTitle: "IMAGE 11A — Solas Table gathering",
-    placeholderDescription:
-      "An authentic photograph from an earlier Solas Table. Practitioners engaged in conversation over a shared meal.",
+    title: "The Solas Table",
+    placeholderTitle: "IMAGE 11 — The Solas Table",
+    placeholderDescription: "Your strongest candid photograph from The Solas Table.",
     placeholderAspect: "Aspect ratio: 4:3 landscape.",
     placements: [
       { page: "Membership", section: "The Solas Table", href: "/membership", order: 2 },
@@ -205,52 +204,36 @@ export const siteSlots: readonly SiteSlot[] = [
   },
   {
     ...slot(
-      "11b",
+      "12a",
       "Membership",
-      "An authentic photograph from another gathering, showing different practitioners interacting naturally.",
-      "Different practitioners interacting naturally.",
-      "4:3",
-      "Authentic photograph required.",
+      "Original photograph or screenshot from the Practising in Bali briefing.",
+      "Original photograph or screenshot from the Practising in Bali briefing.",
+      "16:10",
+      "Authentic photograph or screenshot required.",
     ),
-    title: "Solas Table gathering",
-    placeholderTitle: "IMAGE 11B — Solas Table gathering",
-    placeholderDescription:
-      "An authentic photograph from another gathering, showing different practitioners interacting naturally.",
-    placeholderAspect: "Aspect ratio: 4:3 landscape.",
+    title: "Practising in Bali",
+    placeholderTitle: "IMAGE 12A — Practising in Bali",
+    placeholderDescription: "Original photograph or screenshot from the Practising in Bali briefing",
+    placeholderAspect: "Aspect ratio: 16:10 landscape.",
     placements: [
-      { page: "Membership", section: "The Solas Table", href: "/membership", order: 3 },
+      { page: "Membership", section: "Developing your practice.", href: "/membership", order: 3 },
     ],
   },
   {
     ...slot(
-      "11c",
+      "12b",
       "Membership",
-      "An authentic photograph from the December charity gathering showing the shared table, participants and atmosphere.",
-      "The shared table, participants and atmosphere.",
-      "4:3",
-      "Authentic photograph required.",
+      "Original photograph or screenshot from Nikki Heyder's workshop.",
+      "Original photograph or screenshot from Nikki Heyder's workshop.",
+      "16:10",
+      "Authentic photograph or screenshot required.",
     ),
-    title: "Solas Table at Sari Hati School",
-    placeholderTitle: "IMAGE 11C — Solas Table at Sari Hati School",
-    placeholderDescription:
-      "An authentic photograph from the December charity gathering showing the shared table, participants and atmosphere.",
-    placeholderAspect: "Aspect ratio: 4:3 landscape.",
+    title: "The Business Sustainability Blueprint",
+    placeholderTitle: "IMAGE 12B — The Business Sustainability Blueprint",
+    placeholderDescription: "Original photograph or screenshot from Nikki Heyder's workshop",
+    placeholderAspect: "Aspect ratio: 16:10 landscape.",
     placements: [
-      { page: "Membership", section: "The Solas Table", href: "/membership", order: 4 },
-    ],
-  },
-  {
-    ...slot(
-      "12",
-      "Membership",
-      "An original photograph from a Solas Guide professional development gathering or learning event.",
-      "Practitioners in conversation or a learning session in progress. Do not imply a specific workshop unless the photograph is from that event.",
-      "4:3",
-      "Authentic photograph required.",
-    ),
-    title: "Professional development",
-    placements: [
-      { page: "Membership", section: "Learning from one another.", href: "/membership", order: 5 },
+      { page: "Membership", section: "Developing your practice.", href: "/membership", order: 4 },
     ],
   },
 ];
@@ -299,10 +282,10 @@ function objectName(slotId: string, ext: string, focal: Focal) {
 }
 
 function parseSlotFile(name: string) {
-  const match = /^(11[abc]|0[1-9]|1[0-2])(?:\.(top|bottom))?\.(jpg|png|webp)$/.exec(name);
+  const match = /^(12[ab]|0[1-9]|1[01])(?:\.(top|bottom))?\.(jpg|png|webp)$/i.exec(name);
   if (!match) return null;
-  const focal: Focal = match[2] === "top" || match[2] === "bottom" ? match[2] : "center";
-  return { id: match[1], ext: match[3], focal };
+  const focal: Focal = match[2]?.toLowerCase() === "top" || match[2]?.toLowerCase() === "bottom" ? (match[2].toLowerCase() as Focal) : "center";
+  return { id: match[1].toLowerCase(), ext: match[3].toLowerCase(), focal };
 }
 
 function adminClient() {

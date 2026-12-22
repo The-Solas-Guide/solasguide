@@ -45,8 +45,9 @@ const faqs = [
 
 export default async function MembershipPage() {
   const images = await getSiteImageMap();
-  const tableSlots = ["11a", "11b", "11c"] as const;
-  const workshop = siteSlot("12");
+  const tableSlot = siteSlot("11");
+  const baliBriefing = siteSlot("12a");
+  const nikkiWorkshop = siteSlot("12b");
   return (
     <RedesignShell>
       <main id="main-content">
@@ -85,26 +86,33 @@ export default async function MembershipPage() {
         </section>
 
         <section className="rd-frame rd-section">
-          <p className="rd-eyebrow">Our community in practice</p>
-          <h2 className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>The Solas Table</h2>
-          <p className="rd-body">Practitioners from different disciplines come together over a shared meal to connect, learn about one another&apos;s work and explore opportunities to collaborate.</p>
-          <div className="rd-table-grid">
-            {tableSlots.map((id) => {
-              const slot = siteSlot(id);
-              return slot ? <SiteSlot key={id} slot={slot} image={images[id]} sizes="(max-width: 767px) 100vw, 33vw" /> : null;
-            })}
+          <div className="rd-table-split">
+            {tableSlot ? <SiteSlot slot={tableSlot} image={images["11"]} sizes="(max-width: 767px) 100vw, 50vw" /> : null}
+            <div>
+              <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>The Solas Table</h2>
+              <p className="rd-body">We&apos;ve been bringing practitioners from different disciplines together over a shared meal to connect, learn about one another&apos;s work and build professional relationships.</p>
+            </div>
           </div>
         </section>
 
         <section className="rd-frame rd-section">
-          <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Learning from one another.</h2>
-          <p className="rd-body">Through workshops, guest speakers and professional conversations, we explore the practical challenges of developing and sustaining an independent practice.</p>
-          <div className="rd-split-inner rd-workshop-split">
-            <div>
-              <h3 className="rd-display" style={{ marginTop: 0 }}>The Business Sustainability Blueprint — with Nikki Heyder</h3>
-              <p>A professional development workshop exploring how practitioners can build more sustainable businesses around their work.</p>
-            </div>
-            {workshop ? <SiteSlot slot={workshop} image={images["12"]} /> : null}
+          <p className="rd-eyebrow">Professional development</p>
+          <h2 className="rd-display" style={{ margin: "0.75rem 0 0", fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}>Developing your practice.</h2>
+          <p className="rd-body">Being good at what you do and building a sustainable practice require different skills. We bring in people with relevant expertise to help practitioners navigate both.</p>
+          <div className="rd-events">
+            <article className="rd-event">
+              {baliBriefing ? <SiteSlot slot={baliBriefing} image={images["12a"]} sizes="(max-width: 767px) 100vw, 50vw" /> : null}
+              <p className="rd-event-date">September 2026</p>
+              <h3 className="rd-display">Practising in Bali</h3>
+              <p>Exploring the practical and regulatory considerations of working as a wellness practitioner in Bali.</p>
+            </article>
+            <article className="rd-event">
+              {nikkiWorkshop ? <SiteSlot slot={nikkiWorkshop} image={images["12b"]} sizes="(max-width: 767px) 100vw, 50vw" /> : null}
+              <p className="rd-event-date">November 2026</p>
+              <h3 className="rd-display">The Business Sustainability Blueprint</h3>
+              <p className="rd-event-with">With Nikki Heyder</p>
+              <p>Practical approaches to building a sustainable wellness business, from positioning and pricing to attracting and retaining clients.</p>
+            </article>
           </div>
         </section>
 

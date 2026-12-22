@@ -38,8 +38,11 @@ for (const width of [1440, 390]) {
     await expect(page.getByRole("form", { name: "Programme enquiry" })).toBeInViewport();
     const programmeHtml = await page.content();
     expect(programmeHtml).not.toContain("447793050098");
-    expect(programmeHtml).not.toContain("6281330631030");
-    expect(programmeHtml).not.toContain("wa.me");
+    const whatsapp = page.locator("#enquire").getByRole("link", { name: "Message on WhatsApp" });
+    await expect(whatsapp).toHaveAttribute("href", "https://wa.me/6281330631030");
+    await expect(whatsapp).toHaveAttribute("target", "_blank");
+    await expect(whatsapp).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(page.locator("#enquire").getByRole("link", { name: "Email Jitesh" })).toHaveAttribute("href", "mailto:jitesh@solassolas.com");
     await page.getByRole("button", { name: "Send enquiry", exact: true }).click();
     expect(await page.getByLabel("Name", { exact: true }).evaluate((input: HTMLInputElement) => input.validity.valueMissing)).toBe(true);
     expect(submissions).toHaveLength(0);
