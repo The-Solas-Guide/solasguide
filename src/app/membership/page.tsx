@@ -125,11 +125,6 @@ export default async function MembershipPage() {
         </section>
 
         <section className="rd-frame rd-section">
-          <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.5rem, 3vw, 2rem)" }}>A personal commitment</h2>
-          <p className="rd-body">If after six months membership hasn&apos;t been worth it to you, tell Jitesh. He&apos;ll spend an hour with you on your practice and introduce you to three members whose work fits yours.</p>
-        </section>
-
-        <section className="rd-frame rd-section">
           <h2 className="rd-display" style={{ margin: 0, fontSize: "clamp(1.75rem, 4vw, 2.5rem)" }}>Questions</h2>
           <div className="rd-faq-list" style={{ marginTop: "1rem" }}>
             {faqs.map((item) => (

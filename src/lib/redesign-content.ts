@@ -1,5 +1,4 @@
 import { bookCallHref, SOLAS_LETTER_SIGNUP_FORM_URL } from "@/lib/membership-content";
-import { guideEmail } from "@/lib/public-journeys";
 
 /** Programme conversations use the enquiry section on the programmes page. */
 export const discussProgrammeHref = "/programmes#enquire";
@@ -136,7 +135,7 @@ export const selectedWorkPageNotes = {
 } as const;
 
 export const redesignContact = {
-  email: guideEmail,
+  email: "jitesh@solassolas.com",
   call: bookCallHref,
   newsletter: SOLAS_LETTER_SIGNUP_FORM_URL,
 } as const;

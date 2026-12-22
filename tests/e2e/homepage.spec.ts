@@ -46,10 +46,11 @@ test.describe("homepage", () => {
     const popup = await popupPromise;
     await expect(popup).toHaveURL(/phone=6281330631030/);
     await popup.close();
-    await expect(page.locator("footer").getByRole("link", { name: "info@solassolas.com" })).toHaveAttribute(
+    await expect(page.locator("footer").getByRole("link", { name: "jitesh@solassolas.com" })).toHaveAttribute(
       "href",
-      "mailto:info@solassolas.com",
+      "mailto:jitesh@solassolas.com",
     );
+    await expect(page.locator("footer").getByRole("link", { name: "info@solassolas.com" })).toHaveCount(0);
     await expect(page.locator("footer").getByRole("link", { name: "Membership", exact: true })).toHaveAttribute(
       "href",
       "/membership",

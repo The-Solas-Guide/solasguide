@@ -43,7 +43,7 @@ export async function HomeRedesign() {
             "@type": "Organization",
             name: "The Solas Guide",
             url: getAbsoluteUrl("/"),
-            email: "info@solassolas.com",
+            email: "jitesh@solassolas.com",
             description: redesignDescription,
           }),
         }}

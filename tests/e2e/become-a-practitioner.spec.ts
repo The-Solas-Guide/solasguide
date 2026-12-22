@@ -18,6 +18,9 @@ test("explains practitioner membership", async ({ page }) => {
   await expect(page.getByText("USD 350 per year")).toBeVisible();
   await expect(page.getByText("If accepted, review and approve your proposed editorial profile.")).toBeVisible();
   await expect(page.getByText("we refund your fee in full within seven days.").first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "A personal commitment" })).toHaveCount(0);
+  await expect(page.getByText("If after six months membership hasn't been worth it to you")).toHaveCount(0);
+  await expect(page.locator("footer").getByRole("link", { name: "jitesh@solassolas.com" })).toHaveAttribute("href", "mailto:jitesh@solassolas.com");
   await expect(page.getByText("USD 200")).toHaveCount(0);
   await expect(page.getByText("Sari Hati School Warung, Sayan, Ubud")).toHaveCount(0);
   await expect(page.getByText("Thursday 10 December 2026")).toHaveCount(0);
